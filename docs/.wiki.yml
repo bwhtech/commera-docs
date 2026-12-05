@@ -1,0 +1,76 @@
+sidebar:
+  - label: "Set up your store"
+    slug: set-up-your-store
+    items:
+      - set-up-your-store/welcome.md
+      - set-up-your-store/first-product.md
+      - set-up-your-store/payments.md
+      - set-up-your-store/shipping.md
+      - set-up-your-store/theme.md
+      - set-up-your-store/test-order.md
+      - set-up-your-store/before-launch.md
+  - label: "Discounts"
+    slug: discounts
+    items:
+      - discounts/discounts-overview.md
+      - discounts/create-a-discount-code.md
+      - discounts/automatic-discounts.md
+      - discounts/free-shipping.md
+      - discounts/limits-and-rules.md
+      - discounts/see-how-a-discount-is-doing.md
+  - label: "Build a plugin"
+    slug: build-a-plugin
+    items:
+      - build-a-plugin/overview.md
+      - build-a-plugin/what-you-will-build.md
+      - build-a-plugin/create-the-app.md
+      - build-a-plugin/add-settings.md
+      - build-a-plugin/connect-to-qikink.md
+      - build-a-plugin/map-products.md
+      - build-a-plugin/block-unmapped-carts.md
+      - build-a-plugin/send-paid-orders.md
+      - build-a-plugin/create-drop-ship-orders.md
+      - build-a-plugin/order-card-and-actions.md
+      - build-a-plugin/keep-status-in-sync.md
+      - build-a-plugin/handle-cancellations.md
+      - build-a-plugin/qikink-orders-page.md
+      - build-a-plugin/add-a-palette-command.md
+      - build-a-plugin/test-and-ship.md
+  - label: "Plugin reference"
+    slug: plugin-reference
+    items:
+      - plugin-reference/events-and-hooks.md
+      - plugin-reference/events.md
+      - plugin-reference/hooks.md
+      - plugin-reference/dashboard-entries.md
+      - plugin-reference/sdk.md
+      - plugin-reference/testing.md
+      - plugin-reference/compatibility.md
+      - plugin-reference/gotchas.md
+  - label: "Build a section theme"
+    slug: build-a-section-theme
+    items:
+      - build-a-section-theme/what-you-will-build.md
+      - build-a-section-theme/get-the-starter-theme.md
+      - build-a-section-theme/change-a-section.md
+      - build-a-section-theme/add-sections.md
+      - build-a-section-theme/hand-it-to-your-client.md
+      - build-a-section-theme/ship-it.md
+      - build-a-section-theme/section-reference.md
+  - label: "Classic themes"
+    slug: build-a-theme
+    items:
+      - build-a-theme/overview.md
+      - build-a-theme/create-the-theme.md
+      - build-a-theme/add-a-layout.md
+      - build-a-theme/add-pages.md
+      - build-a-theme/add-styles.md
+      - build-a-theme/override-a-theme.md
+      - build-a-theme/preview-and-ship.md
+  - label: "Theme reference"
+    slug: theme-reference
+    items:
+      - theme-reference/architecture.md
+      - theme-reference/routes-and-pages.md
+      - theme-reference/templates.md
+      - theme-reference/gotchas.md
