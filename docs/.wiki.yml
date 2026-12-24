@@ -35,6 +35,14 @@ sidebar:
       - automations/abandoned-checkouts.md
       - automations/build-your-own.md
       - automations/test-and-check.md
+  - label: "Self-host Commera"
+    slug: self-host
+    items:
+      - self-host/what-you-need.md
+      - self-host/install-pilot.md
+      - self-host/go-live.md
+      - self-host/create-your-store.md
+      - self-host/back-up-and-update.md
   - label: "Build a plugin"
     slug: build-a-plugin
     items:
