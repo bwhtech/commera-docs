@@ -11,7 +11,10 @@ John adds a pair of jeans to his cart, types his email at checkout, and then get
 
 2. Scroll to **Abandoned checkout emails** and turn on **Send abandoned checkout emails**.
 
-   ![Abandoned checkout emails turned on](../images/automations-abandoned-settings.png)
+   <picture>
+     <source srcset="../images/automations-abandoned-settings-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/automations-abandoned-settings.png" alt="Abandoned checkout emails turned on">
+   </picture>
 
 3. In **Send to**, choose who gets the reminder:
 
@@ -32,7 +35,10 @@ Your choices are saved as you make them. There is no Save button.
 
 3. Click **Send test email** to send it to yourself.
 
-![The abandoned checkout email, with the Send test email button](../images/automations-abandoned-email.png)
+<picture>
+  <source srcset="../images/automations-abandoned-email-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/automations-abandoned-email.png" alt="The abandoned checkout email, with the Send test email button">
+</picture>
 
 ## Check it worked
 

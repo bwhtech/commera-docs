@@ -189,7 +189,10 @@ This logo is the default for every entry your plugin adds, such as its settings 
 4. Click **Sync now**. The toast shows "Updated … orders from Qikink".
 5. Open **Settings**. Under **Installed plugins**, the **Qikink** tab shows your logo.
 
-![The Qikink orders page with the sidebar group, the Sync now button and John Mathew's orders](../images/plugin-orders-page.png)
+<picture>
+  <source srcset="../images/plugin-orders-page-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-orders-page.png" alt="The Qikink orders page with the sidebar group, the Sync now button and John Mathew's orders">
+</picture>
 
 ## Next steps
 

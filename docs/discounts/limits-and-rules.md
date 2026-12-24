@@ -38,7 +38,10 @@ Create the discount first. See [Create a discount code](create-a-discount-code.m
    - **Budget**: "Stops once this much discount is given."
    - **Once per customer**: "Matched by customer, email or phone."
 
-   <img src="../images/discounts-limits-and-dates.png" alt="The Limits and dates tab: 1 to 31 January, 100 uses, budget 50,000, once per customer, with the rules listed on the right" width="944">
+   <picture>
+     <source srcset="../images/discounts-limits-and-dates-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/discounts-limits-and-dates.png" alt="The Limits and dates tab: 1 to 31 January, 100 uses, budget 50,000, once per customer, with the rules listed on the right">
+   </picture>
 
 7. Click **Save**. The panel on the right lists every rule in words, such as "First order only" and "Stops after ₹50,000 of discounts".
 
@@ -52,7 +55,10 @@ Meera also wants to email each new newsletter subscriber their own code, so a co
 
 10. Click **Download as CSV** to get the list of codes for your email tool. Each code works once and follows the same rules as the discount.
 
-    <img src="../images/discounts-unique-codes.png" alt="The Unique codes row showing 0 of 50 used and a Download as CSV link" width="944">
+    <picture>
+      <source srcset="../images/discounts-unique-codes-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="../images/discounts-unique-codes.png" alt="The Unique codes row showing 0 of 50 used and a Download as CSV link">
+    </picture>
 
 ## Check it worked
 

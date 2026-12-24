@@ -13,7 +13,10 @@ Every automation reads like one sentence:
 
 On screen, each part is a box, and you read them from left to right.
 
-![An automation with three boxes: order delivered, wait 2 days, send store email](../images/automations-three-boxes.png)
+<picture>
+  <source srcset="../images/automations-three-boxes-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/automations-three-boxes.png" alt="An automation with three boxes: order delivered, wait 2 days, send store email">
+</picture>
 
 | Box | What it means | Example |
 | --- | --- | --- |
@@ -25,7 +28,10 @@ On screen, each part is a box, and you read them from left to right.
 
 Click **Automations** in the left menu. Each row is one automation. The switch on the right turns it on or off. A new store starts with just one, **Abandoned checkout recovery**, switched off.
 
-![The Automations list, with a switch on each row](../images/automations-list.png)
+<picture>
+  <source srcset="../images/automations-list-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/automations-list.png" alt="The Automations list, with a switch on each row">
+</picture>
 
 ## Good to know
 

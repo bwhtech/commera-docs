@@ -21,7 +21,10 @@ Set up at least one delivery option. See [Set up shipping](../set-up-your-store/
 
 5. To keep costly options at full price, type an amount in **Skip rates above**. 0 means no limit.
 
-   <img src="../images/discounts-free-shipping.png" alt="An automatic free shipping discount on Express Delivery, 100 percent off, minimum subtotal 5,000" width="944">
+   <picture>
+     <source srcset="../images/discounts-free-shipping-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/discounts-free-shipping.png" alt="An automatic free shipping discount on Express Delivery, 100 percent off, minimum subtotal 5,000">
+   </picture>
 
 6. Open the **Conditions** tab. Under **Minimum purchase**, select **Minimum subtotal** and type 5000 in **Subtotal**.
 
@@ -31,7 +34,10 @@ Set up at least one delivery option. See [Set up shipping](../set-up-your-store/
 
 As a shopper, put products worth more than ₹5,000 in the cart and go to checkout. **Express Delivery** shows ₹199 crossed out, then **Free**. Pick it, and the **Order summary** shows "Delivery discount (Free express over ₹5,000)" with −₹199.
 
-<img src="../images/discounts-checkout-free-express.png" alt="Checkout with Express Delivery free, and the delivery discount of 199 in the order summary" width="944">
+<picture>
+  <source srcset="../images/discounts-checkout-free-express-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/discounts-checkout-free-express.png" alt="Checkout with Express Delivery free, and the delivery discount of 199 in the order summary">
+</picture>
 
 ## Good to know
 

@@ -83,7 +83,10 @@ The same is true of `header_group.json` and `footer_group.json`.
 
 You started from Commera Standard and made it your Diwali theme. You changed the hero, added three sections, and set the colours and fonts. Your client opened the editor and made it theirs: their words, their photos and their colour.
 
-<img src="../images/section-theme-client-result.png" alt="The store as the client left it: a pink hero with the heading Wear the lights this Diwali and a plum sale banner with two offers and photos" width="944">
+<picture>
+  <source srcset="../images/section-theme-client-result-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/section-theme-client-result.png" alt="The store as the client left it: a pink hero with the heading Wear the lights this Diwali and a plum sale banner with two offers and photos">
+</picture>
 
 ## Next steps
 

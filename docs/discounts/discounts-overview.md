@@ -31,13 +31,19 @@ Each discount works in one of two ways:
 
    The list shows every discount with its **Type**, **Method** (Code or Automatic), how many times it was **Used**, the **Discount given** so far, and its **Status**.
 
-   <img src="../images/discounts-discounts-list.png" alt="The Discounts list with six discounts, their type, method, uses and status" width="944">
+   <picture>
+     <source srcset="../images/discounts-discounts-list-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/discounts-discounts-list.png" alt="The Discounts list with six discounts, their type, method, uses and status">
+   </picture>
 
 2. Use the tabs above the list to filter it: **All**, **Active**, **Scheduled**, **Used up** and **Expired**. To find a discount, type in "Search titles and codes".
 
 3. To make a new discount, click **Create discount**. Pick one of the four kinds.
 
-   <img src="../images/discounts-discount-types.png" alt="The Create a discount box with the four kinds of discount" width="944">
+   <picture>
+     <source srcset="../images/discounts-discount-types-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/discounts-discount-types.png" alt="The Create a discount box with the four kinds of discount">
+   </picture>
 
 ## Check it worked
 

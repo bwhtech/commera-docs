@@ -9,95 +9,146 @@ Each folder under `commera/` fills one place in the dashboard. Most images show 
 
 ### Sidebar
 
-![The Plugins group in the sidebar, with Links, Analytics and Settings under Buy Links](../images/plugin-place-sidebar.png)
+<picture>
+  <source srcset="../images/plugin-place-sidebar-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-place-sidebar.png" alt="The Plugins group in the sidebar, with Links, Analytics and Settings under Buy Links">
+</picture>
 
 Your plugin gets one row under **Plugins**. With one page or one sidebar action, the row is that entry. With two or more, the row is a group named after your plugin that lists the pages first and then the sidebar actions. The group shows your logo. If your plugin has only one page and that page has its own `icon`, the group shows that icon. Folders: `commera/pages/<name>/index.vue`, `commera/plugin.config.ts` and `commera/plugin-icon.svg`. A sidebar action in `commera/plugin.config.ts` runs a function instead of opening a page, for example **Settings**.
 
 ### Plugin page
 
-![The Buy Links list page, with its title and the Create link button in the header](../images/plugin-place-page.png)
+<picture>
+  <source srcset="../images/plugin-place-page-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-place-page.png" alt="The Buy Links list page, with its title and the Create link button in the header">
+</picture>
 
 Commera draws the header. Your page sets the title, breadcrumbs and buttons with `usePage()`, and fills the rest. Folder: `commera/pages/<name>/index.vue`.
 
-![The page of one link, John's New Year picks, with its tabs, products, discount and QR code](../images/plugin-place-detail-page.png)
+<picture>
+  <source srcset="../images/plugin-place-detail-page-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-place-detail-page.png" alt="The page of one link, John's New Year picks, with its tabs, products, discount and QR code">
+</picture>
 
 A page can also have a page for each record. This is `commera/pages/links/[...id].vue`.
 
-![The Buy Links analytics page, with clicks, orders, conversion and sales for the last 7 days](../images/plugin-place-analytics.png)
+<picture>
+  <source srcset="../images/plugin-place-analytics-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-place-analytics.png" alt="The Buy Links analytics page, with clicks, orders, conversion and sales for the last 7 days">
+</picture>
 
 A plugin can have more than one page. This is `commera/pages/analytics/index.vue`.
 
 ### Order cards
 
-![The Buy link card in the right column of John Mathew's order](../images/plugin-place-order-card.png)
+<picture>
+  <source srcset="../images/plugin-place-order-card-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-place-order-card.png" alt="The Buy link card in the right column of John Mathew's order">
+</picture>
 
 Your card goes in the right column of the order page, below Commera's cards. Folder: `commera/order/cards/<name>/index.vue`.
 
 ### Order actions
 
-![The More actions menu on an order, with Send to Qikink in the Plugins group](../images/plugin-send-action.png)
+<picture>
+  <source srcset="../images/plugin-send-action-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-send-action.png" alt="The More actions menu on an order, with Send to Qikink in the Plugins group">
+</picture>
 
 Your action is a row in the **Plugins** group of the **More actions** menu. Folder: `commera/order/actions/<name>/index.vue`.
 
 ### Action dialog
 
-![The Create buy link dialog, with the product filled in](../images/plugin-place-dialog.png)
+<picture>
+  <source srcset="../images/plugin-place-dialog-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-place-dialog.png" alt="The Create buy link dialog, with the product filled in">
+</picture>
 
 An action with a template opens in a dialog. Commera draws the title, Cancel and the primary button, and your `index.vue` is the body. This one is a product action. Folder: `commera/product/actions/<name>/index.vue`.
 
 ### Failed delivery notice
 
-![An order page with the notice that Qikink couldn't process the order, and a Retry button](../images/plugin-failed-delivery.png)
+<picture>
+  <source srcset="../images/plugin-failed-delivery-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-failed-delivery.png" alt="An order page with the notice that Qikink couldn't process the order, and a Retry button">
+</picture>
 
 You do not write this one. When an event handler from `hooks.py` fails on every attempt, Commera shows this notice on the order with **Retry**.
 
 ### Product cards
 
-![The Qikink card on a product page, with a SKU for each size](../images/plugin-product-card-mapped.png)
+<picture>
+  <source srcset="../images/plugin-product-card-mapped-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-product-card-mapped.png" alt="The Qikink card on a product page, with a SKU for each size">
+</picture>
 
 Your card goes in the right column of the product page. Folder: `commera/product/cards/<name>/index.vue`.
 
 ### Product actions
 
-![The More actions menu on a product, with Create buy link in the Plugins group](../images/plugin-place-product-action.png)
+<picture>
+  <source srcset="../images/plugin-place-product-action-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-place-product-action.png" alt="The More actions menu on a product, with Create buy link in the Plugins group">
+</picture>
 
 Your action is a row in the **Plugins** group of the **More actions** menu, above **Open in ERPNext**. Folder: `commera/product/actions/<name>/index.vue`.
 
 ### Customer cards
 
-![The Gift wrap card in the right column of John Mathew's customer page](../images/plugin-place-customer-card.png)
+<picture>
+  <source srcset="../images/plugin-place-customer-card-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-place-customer-card.png" alt="The Gift wrap card in the right column of John Mathew's customer page">
+</picture>
 
 Your card goes in the right column of the customer page, below the address and note. This image shows the Gift Wrap plugin. Folder: `commera/customer/cards/<name>/index.vue`.
 
 ### Customer actions
 
-![The More actions menu on a customer, with Set default gift message in the Plugins group](../images/plugin-place-customer-action.png)
+<picture>
+  <source srcset="../images/plugin-place-customer-action-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-place-customer-action.png" alt="The More actions menu on a customer, with Set default gift message in the Plugins group">
+</picture>
 
 Your action is a row in the **Plugins** group of the **More actions** menu. This image also shows the Gift Wrap plugin. Folder: `commera/customer/actions/<name>/index.vue`.
 
 ### Settings tab
 
-![Commera settings with the Buy links tab open under Installed plugins](../images/plugin-place-settings-tab.png)
+<picture>
+  <source srcset="../images/plugin-place-settings-tab-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-place-settings-tab.png" alt="Commera settings with the Buy links tab open under Installed plugins">
+</picture>
 
 Your tab is listed under **Installed plugins** in Settings. Folder: `commera/settings/index.vue`.
 
 ### Settings > Plugins
 
-![The Plugins list in Settings, with Qikink, Gift Wrap and Buy Links](../images/plugin-plugins-list.png)
+<picture>
+  <source srcset="../images/plugin-plugins-list-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-plugins-list.png" alt="The Plugins list in Settings, with Qikink, Gift Wrap and Buy Links">
+</picture>
 
 **Settings > Plugins** lists each installed plugin, the number of things it adds and the number of failed deliveries. You do not write this page.
 
-![Buy Links in Settings > Plugins, with the storefront switch, what it adds and its recent deliveries](../images/plugin-plugin-detail.png)
+<picture>
+  <source srcset="../images/plugin-plugin-detail-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-plugin-detail.png" alt="Buy Links in Settings > Plugins, with the storefront switch, what it adds and its recent deliveries">
+</picture>
 
 Click **Open** to see each thing the plugin adds and its recent deliveries. A failed delivery has **Retry**. Commera builds this from your folders.
 
 A plugin with a storefront hook in `hooks.py`, `commera_storefront_include_js`, `commera_storefront_include_css` or `commera_storefront_blocks`, also gets a **Run on the storefront** switch here. Its scripts, styles and blocks load on store pages only while the switch is on. It starts off. Buy Links uses it for its popup:
 
-![The Buy Links popup over the store's home page](../images/plugin-buylink-popup.png)
+<picture>
+  <source srcset="../images/plugin-buylink-popup-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-buylink-popup.png" alt="The Buy Links popup over the store's home page">
+</picture>
 
 ### Search palette
 
-![The search palette with qikink typed, showing Qikink orders under Go to and Sync Qikink orders under Plugins](../images/plugin-palette.png)
+<picture>
+  <source srcset="../images/plugin-palette-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-palette.png" alt="The search palette with qikink typed, showing Qikink orders under Go to and Sync Qikink orders under Plugins">
+</picture>
 
 Your pages show under **Go to**, your settings tab under **Settings**, and your commands under **Plugins**. Folder for a command: `commera/commands/<name>/index.vue`.
 

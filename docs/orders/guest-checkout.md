@@ -11,7 +11,10 @@ John is in a hurry and buys a shirt without signing in. Later he wants to know w
 
 2. Turn **Allow guest checkout** on or off.
 
-![The checkout settings, with guest checkout turned on](../images/orders-checkout-settings-guest.png)
+<picture>
+  <source srcset="../images/orders-checkout-settings-guest-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-checkout-settings-guest.png" alt="The checkout settings, with guest checkout turned on">
+</picture>
 
 When it is off, customers must sign in before they pay. They type their email and get a code, so there is still no password to remember.
 
@@ -19,7 +22,10 @@ When it is off, customers must sign in before they pay. They type their email an
 
 The email they get after ordering has a **View your order** button. It opens the order page without signing in.
 
-![The order page John opens from his email](../images/orders-guest-order.png)
+<picture>
+  <source srcset="../images/orders-guest-order-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-guest-order.png" alt="The order page John opens from his email">
+</picture>
 
 After some days, the link hides the address and payment details to keep them private. It still shows the status and tracking. You choose how many days in **Order link shows full details for (days)**. Type **0** to always show everything.
 
@@ -29,7 +35,10 @@ After some days, the link hides the address and payment details to keep them pri
 
 2. They type their order number and the email they used, then click **Email me the link**.
 
-![The Track order page](../images/orders-track-order.png)
+<picture>
+  <source srcset="../images/orders-track-order-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-track-order.png" alt="The Track order page">
+</picture>
 
 They get a new link by email. The old link stops working.
 

@@ -5,9 +5,15 @@ A festive Diwali theme for a client's clothing store. You write it in code. Your
 
 You start from Commera Standard, the theme that comes with Commera. It is plain on purpose. Here it is, and here is the Diwali theme you make from it.
 
-<img src="../images/section-theme-before.png" alt="The home page of Commera Standard: a white page with a black heading, a black button and the store's products" width="944">
+<picture>
+  <source srcset="../images/section-theme-before-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/section-theme-before.png" alt="The home page of Commera Standard: a white page with a black heading, a black button and the store's products">
+</picture>
 
-<img src="../images/section-theme-after.png" alt="The Diwali theme: a warm yellow hero, a serif heading, a deep red button and a model in a yellow polka dot dress" width="944">
+<picture>
+  <source srcset="../images/section-theme-after-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/section-theme-after.png" alt="The Diwali theme: a warm yellow hero, a serif heading, a deep red button and a model in a yellow polka dot dress">
+</picture>
 
 The first picture is Commera Standard. The second is the Diwali theme, before the client touches it. You change the hero, the colours and the fonts, and you add three sections.
 
@@ -35,7 +41,10 @@ So the work is split in two:
 
 This is how the theme editor looks, here with Commera Standard open. The page's sections are on the left, the preview is in the middle, and the settings of the chosen section are on the right. Your client makes all their changes here.
 
-<img src="../images/section-theme-theme-editor.png" alt="The theme editor with Commera Standard open: the section list on the left, the store preview in the middle and the Hero settings on the right" width="944">
+<picture>
+  <source srcset="../images/section-theme-theme-editor-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/section-theme-theme-editor.png" alt="The theme editor with Commera Standard open: the section list on the left, the store preview in the middle and the Hero settings on the right">
+</picture>
 
 ## What you need
 

@@ -19,11 +19,17 @@ You need at least one order that used a discount. See [Place a test order](../se
    - **Sales**: the total value of those orders.
    - **Budget left**: what is left of the budget. It shows "—" when there is no budget.
 
-   <img src="../images/discounts-results.png" alt="NEWYEAR10 results: 1 order, 500 discount given, 6,498 sales, no budget" width="944">
+   <picture>
+     <source srcset="../images/discounts-results-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/discounts-results.png" alt="NEWYEAR10 results: 1 order, 500 discount given, 6,498 sales, no budget">
+   </picture>
 
 3. To see the discount on one order, go to **Orders** and open the order. Next to **Order total**, click **Breakdown**. The "Discount" line shows the code and the amount.
 
-   <img src="../images/discounts-order-discount.png" alt="John's order with the line Discount, NEWYEAR10, minus 500, and a total of 6,498" width="944">
+   <picture>
+     <source srcset="../images/discounts-order-discount-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/discounts-order-discount.png" alt="John's order with the line Discount, NEWYEAR10, minus 500, and a total of 6,498">
+   </picture>
 
 4. To see what one shopper has saved, go to **Customers** and open the customer. The **Discounts used** section lists each code, its order and the amount, with the total "saved all time".
 

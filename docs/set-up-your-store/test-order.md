@@ -15,23 +15,38 @@ You need one [product with stock](first-product.md), one [way to pay](payments.m
 
 2. Open your product, choose a size and click **Add to cart**.
 
-   ![The blazer with size M chosen](../images/setup-test-order-product.png)
+   <picture>
+     <source srcset="../images/setup-test-order-product-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/setup-test-order-product.png" alt="The blazer with size M chosen">
+   </picture>
 
 3. Open the cart and click **Check out**.
 
-   ![The cart with the blazer](../images/setup-test-order-cart.png)
+   <picture>
+     <source srcset="../images/setup-test-order-cart-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/setup-test-order-cart.png" alt="The cart with the blazer">
+   </picture>
 
 4. Fill in your email, name, address and phone number. Use an email you can open. Then click **Continue**.
 
-   ![John's details at checkout](../images/setup-test-order-checkout-details.png)
+   <picture>
+     <source srcset="../images/setup-test-order-checkout-details-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/setup-test-order-checkout-details.png" alt="John's details at checkout">
+   </picture>
 
 5. Choose a **Delivery option** and a way to pay. For a test, choose **Cash on Delivery**. Then click **Place order**.
 
-   ![The delivery option and payment](../images/setup-test-order-checkout-payment.png)
+   <picture>
+     <source srcset="../images/setup-test-order-checkout-payment-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/setup-test-order-checkout-payment.png" alt="The delivery option and payment">
+   </picture>
 
 You see **Thank you for your order** and the order number.
 
-![The order is placed](../images/setup-test-order-order-confirmed.png)
+<picture>
+  <source srcset="../images/setup-test-order-order-confirmed-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-test-order-order-confirmed.png" alt="The order is placed">
+</picture>
 
 ## Check it worked
 

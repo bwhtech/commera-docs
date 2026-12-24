@@ -171,7 +171,10 @@ Read [Compatibility](../plugin-reference/compatibility.md) before you publish. I
 2. Run `bench build --app commera_qikink`. It ends without an error.
 3. In Desk, open the **Commera Event** of an order that your plugin sent, for example `ORD-01010-order_paid`. In **Deliveries**, the `commera_qikink` row shows **Done**. In `/commera`, **Settings > Plugins** shows the same delivery as **Sent**, and the order page shows no red alert.
 
-![The Commera Event for an order_paid event in Desk, with the commera_qikink delivery marked Done](../images/plugin-event.png)
+<picture>
+  <source srcset="../images/plugin-event-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-event.png" alt="The Commera Event for an order_paid event in Desk, with the commera_qikink delivery marked Done">
+</picture>
 
 ## Next steps
 

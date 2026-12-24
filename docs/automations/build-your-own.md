@@ -19,13 +19,19 @@ Read [What automations do](what-automations-do.md). If a template is close to wh
 
 3. Click the **Start from scratch** box. In **Search triggers**, type "custom" and pick **Custom event**.
 
-   ![Typing "custom" in Search triggers shows Custom event](../images/automations-pick-trigger.png)
+   <picture>
+     <source srcset="../images/automations-pick-trigger-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/automations-pick-trigger.png" alt="Typing &quot;custom&quot; in Search triggers shows Custom event">
+   </picture>
 
 4. On the right, click **DocType** and pick **Sales Order**. That is the name used here for an order.
 
 5. Under **Event**, click the row that says **Custom event**. A list opens. Under **Activity**, pick **Order delivered**.
 
-   ![The order events you can pick](../images/automations-pick-event.png)
+   <picture>
+     <source srcset="../images/automations-pick-event-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/automations-pick-event.png" alt="The order events you can pick">
+   </picture>
 
    The box now says **Ready**.
 
@@ -35,7 +41,10 @@ Read [What automations do](what-automations-do.md). If a template is close to wh
 
 6. Click the **+** next to the box and pick **Wait**.
 
-   ![The list of blocks you can add](../images/automations-add-block.png)
+   <picture>
+     <source srcset="../images/automations-add-block-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/automations-add-block.png" alt="The list of blocks you can add">
+   </picture>
 
 7. Type 2 in **Wait** and pick **Days** in **Unit**.
 
@@ -53,7 +62,10 @@ Read [What automations do](what-automations-do.md). If a template is close to wh
 
    To add the shopper's name, type "Hi ", click **Insert field** under that box, and pick **Customer Name**. It goes at the end of what you have typed, so add it before you carry on. It looks like `{{ doc.customer_name }}`, but shoppers see their real name.
 
-   ![The email settings on the right](../images/automations-write-email.png)
+   <picture>
+     <source srcset="../images/automations-write-email-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/automations-write-email.png" alt="The email settings on the right">
+   </picture>
 
 10. Click **Save**. It is still switched off.
 

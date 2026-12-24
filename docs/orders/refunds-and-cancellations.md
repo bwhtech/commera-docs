@@ -13,7 +13,10 @@ Meera has John's items back, so she returns his ₹9,797. He paid in cash, so sh
 
 3. Check the amount, then click **Record refund**.
 
-![Recording the refund for John's order](../images/orders-refund.png)
+<picture>
+  <source srcset="../images/orders-refund-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-refund.png" alt="Recording the refund for John's order">
+</picture>
 
 Commera does not email the customer about this kind of refund. To tell them, click **⋯**, then **Email customer**.
 
@@ -31,7 +34,10 @@ Clicked **Refund** by mistake? Click **Keep the payment** and nothing changes.
 
 The order shows **Refunded**, and the refund appears under **Order total**.
 
-![John's order after the refund](../images/orders-refunded.png)
+<picture>
+  <source srcset="../images/orders-refunded-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-refunded.png" alt="John's order after the refund">
+</picture>
 
 ## Refund only part of an order
 
@@ -45,7 +51,10 @@ A customer can cancel their own order until you start packing it. John also orde
 
 2. He clicks **Cancel order**, then **Yes, cancel order**.
 
-![John cancelling his blazer order](../images/orders-john-cancel.png)
+<picture>
+  <source srcset="../images/orders-john-cancel-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-john-cancel.png" alt="John cancelling his blazer order">
+</picture>
 
 The order shows **Cancelled** in your **Orders** list, and John gets an email. If he had paid online, his money would go back to him automatically. With M-Pesa, the customer has to contact you to cancel.
 

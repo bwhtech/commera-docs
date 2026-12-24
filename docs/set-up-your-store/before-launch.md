@@ -12,7 +12,10 @@ Click your store name at the top left, then **Settings**. On the **General** pag
 - **Contact phone**: a number you answer.
 - **Working hours**: when customers can reach you.
 
-![The store details for Meera Store](../images/setup-before-launch-general-settings.png)
+<picture>
+  <source srcset="../images/setup-before-launch-general-settings-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-before-launch-general-settings.png" alt="The store details for Meera Store">
+</picture>
 
 ## Your information pages
 
@@ -34,11 +37,17 @@ For each page:
 
 4. Click **Create and publish**.
 
-![Writing the returns page](../images/setup-before-launch-create-page.png)
+<picture>
+  <source srcset="../images/setup-before-launch-create-page-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-before-launch-create-page.png" alt="Writing the returns page">
+</picture>
 
 Meera now has five pages.
 
-![The list of information pages](../images/setup-before-launch-info-pages.png)
+<picture>
+  <source srcset="../images/setup-before-launch-info-pages-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-before-launch-info-pages.png" alt="The list of information pages">
+</picture>
 
 Then go to **Menus** and add the pages to your footer, so customers can find them.
 
@@ -74,13 +83,19 @@ A new store is private. Visitors only see a coming soon page.
 
 1. Go to **Home** and click **Publish store**.
 
-   ![A private store, with the Publish store button](../images/setup-before-launch-publish-store.png)
+   <picture>
+     <source srcset="../images/setup-before-launch-publish-store-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/setup-before-launch-publish-store.png" alt="A private store, with the Publish store button">
+   </picture>
 
 2. Confirm it in the box that opens.
 
 **Home** now says **Your store is live**. Click **Copy link** and send it to your customers.
 
-![Meera's store is live](../images/setup-before-launch-store-live.png)
+<picture>
+  <source srcset="../images/setup-before-launch-store-live-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-before-launch-store-live.png" alt="Meera's store is live">
+</picture>
 
 To close your store for a while, click **Make private**.
 

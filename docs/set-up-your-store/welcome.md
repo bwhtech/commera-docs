@@ -9,7 +9,10 @@ This guide follows Meera, who sells clothes from her shop in Jagdalpur, Bastar. 
 
 Go to **/commera** on your store's address, for example `yourstore.com/commera`, and sign in. You land on **Home**.
 
-![The Home page of Meera's store](../images/setup-welcome-home.png)
+<picture>
+  <source srcset="../images/setup-welcome-home-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-welcome-home.png" alt="The Home page of Meera's store">
+</picture>
 
 A new store is private, so only you can see it. **Set up your store** lists the steps you still have to do. After you open your store, **Home** also shows your sales and the orders waiting to ship.
 
@@ -23,7 +26,10 @@ The menu on the left has three parts:
 
 Click your store name at the top left to open the store menu.
 
-![The store menu](../images/setup-welcome-store-menu.png)
+<picture>
+  <source srcset="../images/setup-welcome-store-menu-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-welcome-store-menu.png" alt="The store menu">
+</picture>
 
 - **Settings** has your store details, payments, shipping and checkout.
 - **View storefront** opens your store the way a customer sees it.

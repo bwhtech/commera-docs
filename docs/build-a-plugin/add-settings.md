@@ -71,7 +71,10 @@ Build the plugin with `bench build --app commera_qikink`, or keep `yarn dev` run
 5. Make sure that **Sandbox** is on.
 6. In the sidebar, **Qikink** is now a group that holds the starter page and **Settings**. Click **Settings**: this tab opens.
 
-![The Qikink tab in Commera settings](../images/plugin-settings-tab.png)
+<picture>
+  <source srcset="../images/plugin-settings-tab-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-settings-tab.png" alt="The Qikink tab in Commera settings">
+</picture>
 
 Your tab shows the placeholder logo until you replace it in step 11.
 

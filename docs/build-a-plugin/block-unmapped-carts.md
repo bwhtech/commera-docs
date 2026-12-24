@@ -99,7 +99,10 @@ Then restart the bench. On a development bench, stop `bench start` and run it ag
 5. Go to checkout. Fill in the address, click **Continue**, then choose a delivery option and **Cash on Delivery**. With an online payment method, the button in the next step reads **Pay** and the amount.
 6. Click **Place order**. A red message above the button shows "Classic Cotton T-Shirt - White - L can't be ordered right now. Please remove it from your cart to check out." Commera makes no order and opens no payment.
 
-![The refusal in red above the Place order button at checkout](../images/plugin-checkout-refused.png)
+<picture>
+  <source srcset="../images/plugin-checkout-refused-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-checkout-refused.png" alt="The refusal in red above the Place order button at checkout">
+</picture>
 
 7. Remove size L from the cart, add size S and place the order again. Checkout continues.
 

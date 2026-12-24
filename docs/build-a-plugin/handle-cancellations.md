@@ -186,11 +186,17 @@ The rest of `refresh_order_status` does not change.
 2. Place a COD order on the storefront as a shopper. Click **Confirm order** in `/commera`, and send it with **Send to Qikink**.
 3. As the shopper, open the order on the storefront and click **Cancel order** > **Yes, cancel order**. A red box at the top shows "This order is already being printed and can't be cancelled here. Contact the store."
 
-    ![The storefront order page with the refusal in a red box after the shopper cancels](../images/plugin-cancel-refused.png)
+   <picture>
+     <source srcset="../images/plugin-cancel-refused-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/plugin-cancel-refused.png" alt="The storefront order page with the refusal in a red box after the shopper cancels">
+   </picture>
 
 4. In `/commera`, open the order and click **More actions** > **Mark cancelled on Qikink**. Confirm. The toast shows "Marked cancelled on Qikink. You can cancel order … now."
 
-    ![The More actions menu on a sent order, with Mark cancelled on Qikink](../images/plugin-mark-cancelled-action.png)
+   <picture>
+     <source srcset="../images/plugin-mark-cancelled-action-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/plugin-mark-cancelled-action.png" alt="The More actions menu on a sent order, with Mark cancelled on Qikink">
+   </picture>
 
 5. The **Qikink** card shows **Cancelled**, and the Purchase Order row is gone.
 6. Open the order in Desk and click **Cancel**. The Sales Order and the Purchase Order are both cancelled.

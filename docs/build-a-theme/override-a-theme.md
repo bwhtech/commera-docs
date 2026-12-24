@@ -174,21 +174,33 @@ Open `/products?preview_theme=Acme%20Catalog`. The cards keep their names and di
 
 Before, with Commera Standard:
 
-<img src="../images/theme-standard-list.png" alt="Commera Standard product list with a price on each card" width="944">
+<picture>
+  <source srcset="../images/theme-standard-list-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/theme-standard-list.png" alt="Commera Standard product list with a price on each card">
+</picture>
 
 After, with Acme Catalog:
 
-<img src="../images/theme-catalog-list.png" alt="The same product list under Acme Catalog, with no card prices" width="944">
+<picture>
+  <source srcset="../images/theme-catalog-list-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/theme-catalog-list.png" alt="The same product list under Acme Catalog, with no card prices">
+</picture>
 
 Open a product with `?preview_theme=Acme%20Catalog&size=M`. The price is gone. **Add to cart** still works. The page source has no `og:price:amount` tag, and its JSON-LD has no `offers`.
 
 Before, with Commera Standard:
 
-<img src="../images/theme-standard-product.png" alt="Commera Standard product page with the price, the old price and a discount badge" width="944">
+<picture>
+  <source srcset="../images/theme-standard-product-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/theme-standard-product.png" alt="Commera Standard product page with the price, the old price and a discount badge">
+</picture>
 
 After, with Acme Catalog:
 
-<img src="../images/theme-catalog-product.png" alt="The same product page under Acme Catalog, without a price" width="944">
+<picture>
+  <source srcset="../images/theme-catalog-product-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/theme-catalog-product.png" alt="The same product page under Acme Catalog, without a price">
+</picture>
 
 :::caution[What this does not hide]
 

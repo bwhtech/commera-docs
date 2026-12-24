@@ -25,11 +25,17 @@ Read [Discounts overview](discounts-overview.md).
 
    Meera adds a shirt (₹2,599) and a pair of jeans (₹4,399). 10% of ₹6,998 is ₹699.80, so the limit holds the discount at ₹500.
 
-   <img src="../images/discounts-code-setup.png" alt="The NEWYEAR10 code with 10 percent off up to 500, and a test cart showing 500 off 6,998" width="944">
+   <picture>
+     <source srcset="../images/discounts-code-setup-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/discounts-code-setup.png" alt="The NEWYEAR10 code with 10 percent off up to 500, and a test cart showing 500 off 6,998">
+   </picture>
 
 5. Open the **Conditions** tab. Click **Minimum purchase**, select **Minimum subtotal**, and type 1999 in **Subtotal**.
 
-   <img src="../images/discounts-code-minimum.png" alt="The Conditions tab with Minimum subtotal set to 1,999" width="944">
+   <picture>
+     <source srcset="../images/discounts-code-minimum-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/discounts-code-minimum.png" alt="The Conditions tab with Minimum subtotal set to 1,999">
+   </picture>
 
 6. Click **Save** at the top right.
 
@@ -43,7 +49,10 @@ Try it as a shopper. Put products worth more than ₹1,999 in your cart. Type "N
 In the Commera Standard theme, the **Discount code** box is under **Order summary**, in the cart and on the checkout page. Other themes may show it in only one of the two.
 :::
 
-<img src="../images/discounts-cart-code.png" alt="The cart with NEWYEAR10 applied: 500 off a 6,998 subtotal, order total 6,498" width="944">
+<picture>
+  <source srcset="../images/discounts-cart-code-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/discounts-cart-code.png" alt="The cart with NEWYEAR10 applied: 500 off a 6,998 subtotal, order total 6,498">
+</picture>
 
 A code applied in the cart stays on through checkout. For a full run, see [Place a test order](../set-up-your-store/test-order.md).
 

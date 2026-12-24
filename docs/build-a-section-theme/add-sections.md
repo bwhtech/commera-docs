@@ -268,19 +268,34 @@ npm run build:diwali
 
 Open your store. The three sections are on the home page.
 
-<img src="../images/section-theme-sale-banner.png" alt="A deep red sale banner with two offers: blazers flat 20% off with a code, and festive dresses from ₹2,999" width="944">
+<picture>
+  <source srcset="../images/section-theme-sale-banner-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/section-theme-sale-banner.png" alt="A deep red sale banner with two offers: blazers flat 20% off with a code, and festive dresses from ₹2,999">
+</picture>
 
-<img src="../images/section-theme-festive-picks.png" alt="A row of four products on sale, with the old price crossed out" width="944">
+<picture>
+  <source srcset="../images/section-theme-festive-picks-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/section-theme-festive-picks.png" alt="A row of four products on sale, with the old price crossed out">
+</picture>
 
-<img src="../images/section-theme-offer-tiles.png" alt="Three coloured tiles: Under ₹1,999, Under ₹2,999 and Under ₹4,999" width="944">
+<picture>
+  <source srcset="../images/section-theme-offer-tiles-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/section-theme-offer-tiles.png" alt="Three coloured tiles: Under ₹1,999, Under ₹2,999 and Under ₹4,999">
+</picture>
 
 On a phone, the offers stack, and the image goes above the words:
 
-<img src="../images/section-theme-sale-banner-mobile.png" alt="The sale banner on a phone: each offer has its photo above the text" width="320">
+<picture>
+  <source srcset="../images/section-theme-sale-banner-mobile-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/section-theme-sale-banner-mobile.png" alt="The sale banner on a phone: each offer has its photo above the text" width="320">
+</picture>
 
 Now open the theme editor, at `/commera/storefront/theme/Diwali/editor`. Click the **+** next to **Home page**. The new sections are in the list. **Sale banner** and **Offer tiles** are under **Banners**, and **Festive picks** is under **Products**, because of each file's `category`.
 
-<img src="../images/section-theme-add-section.png" alt="The Add section list, with Offer tiles and Sale banner under Banners and Festive picks under Products" width="944">
+<picture>
+  <source srcset="../images/section-theme-add-section-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/section-theme-add-section.png" alt="The Add section list, with Offer tiles and Sale banner under Banners and Festive picks under Products">
+</picture>
 
 :::note[A section that is missing from the list]
 The file name must use letters, digits and underscores only, so `sale_banner.json` works and `sale-banner.json` does not. Each section needs both a `.json` and an `.html` file.

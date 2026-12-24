@@ -23,7 +23,10 @@ Read [Discounts overview](discounts-overview.md).
 
    "The best tier the subtotal reaches applies." A ₹11,997 cart gets 10%, not 5% plus 10%.
 
-   <img src="../images/discounts-spend-tiers.png" alt="An automatic order discount with two tiers, 5 percent from 5,000 and 10 percent from 10,000, and a test cart showing 1,199.70 off" width="944">
+   <picture>
+     <source srcset="../images/discounts-spend-tiers-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/discounts-spend-tiers.png" alt="An automatic order discount with two tiers, 5 percent from 5,000 and 10 percent from 10,000, and a test cart showing 1,199.70 off">
+   </picture>
 
 5. Click **Save**.
 
@@ -41,7 +44,10 @@ Read [Discounts overview](discounts-overview.md).
 
 6. In **Maximum uses per order**, keep 0 to give the reward as many times as the cart allows. Type 1 to give it once per order.
 
-   <img src="../images/discounts-buy-x-get-y.png" alt="A Buy X get Y discount: buy 2 of 4 shirts, get 1 free, with a test cart showing 2,399 off" width="944">
+   <picture>
+     <source srcset="../images/discounts-buy-x-get-y-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/discounts-buy-x-get-y.png" alt="A Buy X get Y discount: buy 2 of 4 shirts, get 1 free, with a test cart showing 2,399 off">
+   </picture>
 
 7. Click **Save**.
 
@@ -55,7 +61,10 @@ Both discounts show **Automatic** in the **Method** column of the **Discounts** 
 
 As a shopper, add products worth more than ₹5,000 to the cart. The **Order summary** shows the discount with its title. No code is needed.
 
-<img src="../images/discounts-cart-automatic.png" alt="The cart with the New Year discount taking 349.90 off a 6,998 subtotal, without a code" width="944">
+<picture>
+  <source srcset="../images/discounts-cart-automatic-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/discounts-cart-automatic.png" alt="The cart with the New Year discount taking 349.90 off a 6,998 subtotal, without a code">
+</picture>
 
 ## Good to know
 
