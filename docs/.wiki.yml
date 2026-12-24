@@ -9,6 +9,15 @@ sidebar:
       - set-up-your-store/theme.md
       - set-up-your-store/test-order.md
       - set-up-your-store/before-launch.md
+  - label: "Orders"
+    slug: orders
+    items:
+      - orders/your-orders.md
+      - orders/pack-and-ship.md
+      - orders/deliver-and-collect-cash.md
+      - orders/returns.md
+      - orders/refunds-and-cancellations.md
+      - orders/guest-checkout.md
   - label: "Discounts"
     slug: discounts
     items:
@@ -18,6 +27,14 @@ sidebar:
       - discounts/free-shipping.md
       - discounts/limits-and-rules.md
       - discounts/see-how-a-discount-is-doing.md
+  - label: "Automations"
+    slug: automations
+    items:
+      - automations/what-automations-do.md
+      - automations/start-from-a-template.md
+      - automations/abandoned-checkouts.md
+      - automations/build-your-own.md
+      - automations/test-and-check.md
   - label: "Self-host Commera"
     slug: self-host
     items:

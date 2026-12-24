@@ -1,7 +1,7 @@
 ---
 title: "Hooks"
 ---
-Hooks run inside the shopper's request, before Commera commits. Today every hook runs at checkout. They can refuse a cart, add a fee, hide or reprice a delivery option, or hide a payment method.
+Hooks run inside the shopper's request, before Commera commits. Most hooks run at checkout. They can refuse a cart, add a fee, hide or reprice a delivery option, or hide a payment method.
 
 Register them in one `commera_hooks` dict in `hooks.py`. Each key is a hook name, and each value is a list of handlers.
 
@@ -17,9 +17,20 @@ commera_hooks = {
 | Key | Arguments | Returns | Effect |
 | --- | --- | --- | --- |
 | `validate_cart` | the cart `Quotation` | `str` or `None` | A string refuses checkout and shows the string to the shopper |
+| `validate_discount_code` | the cart `Quotation`, the code | `str` or `None` | A string refuses the discount code and shows the string to the shopper |
 | `cart_fees` | the cart `Quotation` | `list[dict]` | Adds one charge row to the cart for each fee |
 | `delivery_options` | the cart `Quotation`, the delivery options | `list[dict]` | Hides, reprices or renames delivery options |
 | `payment_methods` | the cart `Quotation`, the payment method names | `list[str]` | Hides payment methods |
+
+Three more keys hold a list of names or settings, not functions:
+
+| Key | Each value | Effect |
+| --- | --- | --- |
+| `shipping_providers` | The settings DocType of a shipping company | Staff can connect it in **Settings > Shipping** |
+| `payment_connectors` | The settings DocType of a payment company | Staff can turn it on in **Settings > Payments** |
+| `translatable_resources` | A dict with `type`, `doctype`, `fields` and `label` | Staff can translate those fields on the **Translations** page |
+
+The rest of this page is about the hooks that run at checkout.
 
 ## Rules for every hook
 
@@ -28,7 +39,7 @@ commera_hooks = {
 - **Translate messages.** The shopper sees the string that you return. Wrap it in `frappe._()`.
 - **Do not raise to refuse.** An exception is a crash, not a refusal. See [When a hook raises](#when-a-hook-raises).
 
-When more than one plugin has a hook, Commera calls them in the order of `frappe.get_hooks`. For `validate_cart`, the first string wins. For the other two list hooks, each handler gets the list that the handler before it returned.
+When more than one plugin has a hook, Commera calls them in the order of `frappe.get_hooks`. For `validate_cart` and `validate_discount_code`, the first string wins. For `delivery_options` and `payment_methods`, each handler gets the list that the handler before it returned.
 
 ## validate_cart
 
@@ -59,7 +70,7 @@ Return `None` to allow the cart. An empty value such as `""` or `False` also all
 
 :::note[The shopper sees the refusal at the last click]
 
-Commera does not call this hook on the cart page or the address step. The shopper sees your message only when they click to place the order, as a toast. Write a message that names the item and says what to do.
+Commera does not call this hook on the cart page or the address step. The shopper sees your message only when they click **Place order** (or **Pay**, for an online payment), in red above the button. Write a message that names the item and says what to do.
 
 :::
 
@@ -118,7 +129,7 @@ Each option is a copy with the keys `title`, `amount`, `description`, `provider`
 
 You cannot add an option or change the order. An added or renamed option, a duplicate `title` or a negative amount counts as a crash.
 
-The hook runs only when `bwh_shipping` is installed, the cart has a shipping address and the order is not a store pickup. Commera calls it when it lists the options, when the shopper selects one, and at the start of checkout. If the hook hides the selected option at checkout, the shopper sees "Your delivery option is no longer available. Please choose another one."
+The hook runs only when the store has at least one delivery option, the cart has a shipping address and the order is not a store pickup. Commera calls it when it lists the options, when the shopper selects one, and at the start of checkout. If the hook hides the selected option at checkout, the shopper sees "Your delivery option is no longer available. Please choose another one."
 
 ## payment_methods
 

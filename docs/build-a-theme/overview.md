@@ -32,13 +32,13 @@ The same lookup applies to every `components/...` file that a page includes or i
 | --- | --- | --- |
 | Shop Base Theme | The foundation. It has no pages. It ships the HTML skeleton, `components/base.html`, and the brand logo macros. | The parent of a new theme that you design from zero |
 | Shop Default Theme | A Tailwind CSS storefront | A reference for a Tailwind build setup only. Its `components/base.html` is an older copy. Do not use it as a model for your layout. |
-| Summer Theme | A full storefront in plain CSS. A new Commera site uses it. | The parent of a theme that changes only a few parts |
+| Commera Standard | A full storefront, built from sections. A new Commera site uses it. | The parent of a theme that changes only a few parts |
 
 ## Always set a parent theme
 
-Set **Parent Theme** to **Shop Base Theme**, or to a theme that inherits from it, such as **Summer Theme**. Do not make a theme without a parent.
+For a **Classic** theme like Acme, set **Parent Theme** to **Shop Base Theme**. To change only a few parts of the standard storefront, set it to **Commera Standard**. A theme and its parent must have the same **Theme Type**. Only Shop Base Theme can be the parent of any type.
 
-Shop Base Theme gives every page these parts:
+Shop Base Theme gives every page of a Classic theme these parts:
 
 - The HTML skeleton, with the `lang` and `dir` attributes for English and Arabic
 - The SEO meta tags and the JSON-LD structured data
@@ -51,7 +51,7 @@ Your layout extends `components/base.html` and fills its blocks. Do not copy `ba
 ## What you'll build
 
 - **Acme**: a new theme in plain CSS, with Shop Base Theme as its parent. It has its own layout, home page and product page.
-- **Acme Catalog**: a child of Summer Theme that hides every price. It changes three templates, adds one controller, and inherits the rest.
+- **Acme Catalog**: a child of Commera Standard that hides every price. It changes three templates, adds one controller, and inherits the rest.
 
 Both themes live in one app, `acme_theme`.
 

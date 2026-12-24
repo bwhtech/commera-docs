@@ -1,55 +1,63 @@
 ---
 title: "Pick a theme"
 ---
-Choose a theme for your storefront and see it update with your own products.
+A theme decides how your store looks. Choose one, then add your own words, photos and logo.
 
-## Before you start
+Meera uses **Commera Standard**. She changes the big banner at the top of her home page to show her new clothes.
 
-Finish [Add your first product](first-product.md) so the preview shows real products instead of placeholders.
+## See your theme
 
-## Steps
+In the sidebar, under **Storefront**, click **Themes**.
 
-1. In the sidebar, under **Storefront**, click **Theme**. You will land on the **Theme** page.
+![The Themes page, with Commera Standard live](../images/setup-theme-themes.png)
 
-2. **Installed themes** lists every theme you have: the demo store ships with **Summer Theme** (badge **Live**), **Shop Base Theme** ("Base theme: the one every other theme builds on"), and **Shop Default Theme**. Click a theme's name to preview it. Nothing on your live storefront changes.
+**Current Theme** is the one customers see now. To use another one, find it under **Theme Library** and click **Switch Theme**.
 
-   <img src="../images/commera-theme-02-theme-preview-a30c08a3.png" alt="The preview pane titled Preview: Shop Default Theme over the rendered storefront" width="1185">
+## Change your home page
 
-3. The preview pane at the bottom shows **Preview: [theme name]**, with **LTR** / **RTL** toggles and a **Refresh** button, so you can check the theme before committing to it.
+1. Next to your theme, click **Customize**. The parts of your page are on the left, and your store is in the middle.
 
-4. When you are ready, click **Activate** on the theme you want live.
+2. Click **Hero**, which is the big banner at the top.
 
-   <img src="../images/commera-theme-01-installed-themes-d90afaf2.png" alt="The Installed themes list with the Live and Activate buttons" width="370">
+3. On the right, change the **Heading**, the **Text** and the **Button label**. You see the change straight away.
 
-:::caution[Activate switches your live store immediately]
-There is no confirmation step. As soon as you click **Activate**, shoppers see the new theme, and there is no undo besides activating a different theme.
-:::
+   ![Changing the words in the banner](../images/setup-theme-editor.png)
 
-5. Once a theme is live, its own settings appear on the right under **[Theme name] settings**. The demo's Summer Theme groups its settings as **Hero Slider**, **Category Strip**, **Products Grid**, **Deals and Offers**, and **Featured Block**.
+4. To add a photo, click the arrow next to **Hero**, then click **Slide**. Click **Upload** and choose a photo.
 
-   <img src="../images/commera-theme-03-theme-settings-b44337e6.png" alt="Summer Theme settings, content chips and Layout" width="800">
+5. In **Image description**, say what the photo shows. This helps people who cannot see it.
 
-6. Change any field to update it. Each field saves on its own as soon as you edit it. There is no **Save** button.
+   ![Adding a photo to the banner](../images/setup-theme-hero-image.png)
 
-7. Below the settings, **Content this theme lists** shows chips such as Hero Slides, Shop By Category, Best Picks, Collection Banners, Deal Picks, Offer Banners, and Featured Picks, so you can see at a glance how much content the theme is using.
+6. Click **Publish**, then **Publish theme**. Customers see the new page right away.
 
-8. The **Layout** section notes that header, footer and page content are covered in Storefront, with **Edit navigation** and **Edit pages** buttons to jump there. This Theme page only owns the live theme and the settings it ships with.
+To add another part, click **+** next to **Home page**.
+
+## Add your logo and colors
+
+1. At the bottom left, click **Theme settings**.
+
+2. Under **Brand**, upload your **Logo**. Under **Social Links**, add your links.
+
+3. Scroll down to **Style** and choose your **Brand Colour**. It fills your main buttons.
+
+4. Click **Save**.
+
+![The theme settings](../images/setup-theme-theme-settings.png)
+
+If you have no logo, your store name shows instead.
 
 ## Check it worked
 
-Open your storefront homepage. It shows the theme you activated, built from your own products and photos.
+Click your store name at the top left, then **View storefront**. Your home page shows your new banner.
 
-<img src="../images/commera-theme-04-storefront-home-ca34f953.png" alt="The live storefront homepage" width="1440">
+![Meera's home page with the new banner](../images/setup-theme-storefront-home.png)
 
 ## Good to know
 
-:::note[Ask your administrator]
-Your logo and brand colours are not set on this page. Ask your administrator to set them for you.
-:::
+**Not finished yet?** Click **Save draft** before you leave. Changes you did not save or publish are lost. Customers do not see a draft.
 
-:::tip[Preview before you activate]
-Click through each installed theme's preview first. Only the live theme's own settings can be edited, so it is worth comparing themes before you commit.
-:::
+**Check it on your phone too.** Most customers will open your store on a phone.
 
 ## Next
 

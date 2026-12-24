@@ -111,7 +111,7 @@ bench --site <site> set-config allow_tests true
 bench --site <site> run-tests --app commera_qikink
 ```
 
-The finished plugin has 28 tests in five modules: `test_orders.py`, `test_order_status.py`, `test_client.py`, `test_cancellations.py` and `test_order_dashboard.py`.
+The finished plugin has its tests in five modules: `test_orders.py`, `test_order_status.py`, `test_client.py`, `test_cancellations.py` and `test_order_dashboard.py`. Two of them test older code. If you copy them, read **Shipment** in place of **Shipping Request** in `test_order_status.py`, and expect "Contact the store" in `test_cancellations.py`.
 
 Read [Testing](../plugin-reference/testing.md) to fire Commera events inside a test.
 
@@ -139,7 +139,7 @@ When your handler raises, Commera writes an Error Log titled `commera_events["or
 
 1. Open **Error Log** in Desk and read the traceback.
 2. Fix the cause, for example a missing SKU or wrong Qikink keys.
-3. In `/commera`, open the order. A failed delivery shows a red alert, "<your plugin> couldn't process this order". It is also on the **Failed** tab of **Recent deliveries**.
+3. In `/commera`, open the order. A failed delivery shows a red alert, "<your plugin> could not process this order". It is also on the **Failed** tab of **Recent deliveries**.
 4. As a System Manager, click **Retry**.
 
 Your `send_order` adopts an order that Qikink already has, so a retry is safe.
@@ -167,11 +167,11 @@ Read [Compatibility](../plugin-reference/compatibility.md) before you publish. I
 
 ## Check it works
 
-1. Run `bench --site <site> run-tests --app commera_qikink`. The output ends with `Ran 28 tests` and `OK`.
+1. Run `bench --site <site> run-tests --app commera_qikink`. The output ends with `OK`.
 2. Run `bench build --app commera_qikink`. It ends without an error.
-3. In Desk, open the **Commera Event** of an order that your plugin sent, for example `SAL-ORD-2026-00077-order_paid`. In **Deliveries**, the `commera_qikink` row shows **Done**. In `/commera`, **Settings > Plugins** shows the same delivery as **Sent**, and the order page shows no red alert.
+3. In Desk, open the **Commera Event** of an order that your plugin sent, for example `ORD-01010-order_paid`. In **Deliveries**, the `commera_qikink` row shows **Done**. In `/commera`, **Settings > Plugins** shows the same delivery as **Sent**, and the order page shows no red alert.
 
-<img src="../images/commera-qk-apps-card-sent-e88c4e9b.png" alt="The Commera Event for an order_paid event in Desk, with the commera_qikink delivery marked Done" width="975">
+![The Commera Event for an order_paid event in Desk, with the commera_qikink delivery marked Done](../images/plugin-event.png)
 
 ## Next steps
 

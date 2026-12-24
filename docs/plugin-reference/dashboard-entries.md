@@ -5,89 +5,99 @@ Your plugin adds pages, cards, actions, palette commands and a Settings tab to t
 
 ## Where your plugin shows up
 
-Each folder under `commera/` fills one place in the dashboard. The images show the Qikink plugin. An orange box marks what the plugin adds when the image shows more than that.
+Each folder under `commera/` fills one place in the dashboard. Most images show [Buy Links](https://github.com/bwhtech/commera_buy_links), a finished plugin that makes checkout links. For the places that Buy Links does not use, the images show Qikink, the plugin that the [tutorial](../build-a-plugin/what-you-will-build.md) builds, and [Gift Wrap](https://github.com/Rl0007/commera_gift_wrap).
 
 ### Sidebar
 
-<img src="../images/commera-place-sidebar-apps-a0ee44c2.png" alt="The Plugins group in the sidebar, with the Qikink orders row" width="264">
+![The Plugins group in the sidebar, with Links, Analytics and Settings under Buy Links](../images/plugin-place-sidebar.png)
 
-Your plugin gets one row under **Plugins**. With one page or one sidebar action, the row is that entry. With two or more, the row is a group named after your plugin, with its logo, that lists the pages first and then the sidebar actions. Folders: `commera/pages/<name>/index.vue`, `commera/plugin.config.ts` and `commera/plugin-icon.svg`. A sidebar action in `commera/plugin.config.ts` runs a function instead of opening a page, for example **Settings**.
+Your plugin gets one row under **Plugins**. With one page or one sidebar action, the row is that entry. With two or more, the row is a group named after your plugin that lists the pages first and then the sidebar actions. The group shows your logo. If your plugin has only one page and that page has its own `icon`, the group shows that icon. Folders: `commera/pages/<name>/index.vue`, `commera/plugin.config.ts` and `commera/plugin-icon.svg`. A sidebar action in `commera/plugin.config.ts` runs a function instead of opening a page, for example **Settings**.
 
 ### Plugin page
 
-<img src="../images/commera-place-app-page-d73be1f7.png" alt="The Qikink orders page, with its title and Sync now button in the header" width="1440">
+![The Buy Links list page, with its title and the Create link button in the header](../images/plugin-place-page.png)
 
 Commera draws the header. Your page sets the title, breadcrumbs and buttons with `usePage()`, and fills the rest. Folder: `commera/pages/<name>/index.vue`.
 
+![The page of one link, John's New Year picks, with its tabs, products, discount and QR code](../images/plugin-place-detail-page.png)
+
+A page can also have a page for each record. This is `commera/pages/links/[...id].vue`.
+
+![The Buy Links analytics page, with clicks, orders, conversion and sales for the last 7 days](../images/plugin-place-analytics.png)
+
+A plugin can have more than one page. This is `commera/pages/analytics/index.vue`.
+
 ### Order cards
 
-<img src="../images/commera-place-order-cards-2a815f41.png" alt="The Qikink card in the right column of an order page" width="1216">
+![The Buy link card in the right column of John Mathew's order](../images/plugin-place-order-card.png)
 
 Your card goes in the right column of the order page, below Commera's cards. Folder: `commera/order/cards/<name>/index.vue`.
 
 ### Order actions
 
-<img src="../images/commera-place-order-actions-ece8d2dd.png" alt="The More actions menu on an order, with Send to Qikink in the Plugins group" width="687">
+![The More actions menu on an order, with Send to Qikink in the Plugins group](../images/plugin-send-action.png)
 
 Your action is a row in the **Plugins** group of the **More actions** menu. Folder: `commera/order/actions/<name>/index.vue`.
 
 ### Action dialog
 
-<img src="../images/commera-place-action-dialog-65b8c448.png" alt="The Set Qikink SKUs dialog, with one SKU field per size and Save SKUs" width="552">
+![The Create buy link dialog, with the product filled in](../images/plugin-place-dialog.png)
 
-An action with a template opens in a dialog. Commera draws the title, Cancel and the primary button, and your `index.vue` is the body. The Qikink order actions all use `method`, so this image shows its product action. Folder: `commera/product/actions/<name>/index.vue`.
+An action with a template opens in a dialog. Commera draws the title, Cancel and the primary button, and your `index.vue` is the body. This one is a product action. Folder: `commera/product/actions/<name>/index.vue`.
 
 ### Failed delivery notice
 
-<img src="../images/commera-place-delivery-notice-bb3a0567.png" alt="An order page with the notice &quot;Qikink couldn&#x27;t process this order&quot; and a Retry button" width="1220">
+![An order page with the notice that Qikink couldn't process the order, and a Retry button](../images/plugin-failed-delivery.png)
 
 You do not write this one. When an event handler from `hooks.py` fails on every attempt, Commera shows this notice on the order with **Retry**.
 
 ### Product cards
 
-<img src="../images/commera-place-product-cards-472cd75e.png" alt="The Qikink card on a product page, below Last 30 days and Needs attention" width="643">
+![The Qikink card on a product page, with a SKU for each size](../images/plugin-product-card-mapped.png)
 
 Your card goes in the right column of the product page. Folder: `commera/product/cards/<name>/index.vue`.
 
 ### Product actions
 
-<img src="../images/commera-place-product-actions-c7e31236.png" alt="The More actions menu on a product, with Set Qikink SKUs in the Plugins group at the bottom" width="784">
+![The More actions menu on a product, with Create buy link in the Plugins group](../images/plugin-place-product-action.png)
 
-Your action is a row in the **Plugins** group at the bottom of the **More actions** menu. Folder: `commera/product/actions/<name>/index.vue`.
+Your action is a row in the **Plugins** group of the **More actions** menu, above **Open in ERPNext**. Folder: `commera/product/actions/<name>/index.vue`.
 
 ### Customer cards
 
-<img src="../images/commera-place-customer-cards-581d93ff.png" alt="A Gift wrap card in the right column of a customer page" width="950">
+![The Gift wrap card in the right column of John Mathew's customer page](../images/plugin-place-customer-card.png)
 
-Your card goes in the right column of the customer page, below the address and note. Qikink has no customer card, so this image shows the Gift Wrap example plugin. Folder: `commera/customer/cards/<name>/index.vue`.
+Your card goes in the right column of the customer page, below the address and note. This image shows the Gift Wrap plugin. Folder: `commera/customer/cards/<name>/index.vue`.
 
 ### Customer actions
 
-<img src="../images/commera-place-customer-actions-820fb7ca.png" alt="The More actions menu on a customer, with Set default gift message in the Plugins group" width="732">
+![The More actions menu on a customer, with Set default gift message in the Plugins group](../images/plugin-place-customer-action.png)
 
-Your action is a row in the **Plugins** group of the **More actions** menu. This image also shows the Gift Wrap example plugin. Folder: `commera/customer/actions/<name>/index.vue`.
+Your action is a row in the **Plugins** group of the **More actions** menu. This image also shows the Gift Wrap plugin. Folder: `commera/customer/actions/<name>/index.vue`.
 
 ### Settings tab
 
-<img src="../images/commera-place-settings-tab-42131d2b.png" alt="Commera settings with the Qikink tab open under Installed plugins" width="920">
+![Commera settings with the Buy links tab open under Installed plugins](../images/plugin-place-settings-tab.png)
 
 Your tab is listed under **Installed plugins** in Settings. Folder: `commera/settings/index.vue`.
 
 ### Settings > Plugins
 
-<img src="../images/commera-place-settings-apps-980f3470.png" alt="The Plugins list in Settings, with the Qikink row and its 10 additions" width="920">
+![The Plugins list in Settings, with Qikink, Gift Wrap and Buy Links](../images/plugin-plugins-list.png)
 
 **Settings > Plugins** lists each installed plugin, the number of things it adds and the number of failed deliveries. You do not write this page.
 
-<img src="../images/commera-place-settings-app-detail-98d84dfe.png" alt="The Qikink detail in Settings &gt; Plugins, with what it adds and its recent deliveries" width="920">
+![Buy Links in Settings > Plugins, with the storefront switch, what it adds and its recent deliveries](../images/plugin-plugin-detail.png)
 
 Click **Open** to see each thing the plugin adds and its recent deliveries. A failed delivery has **Retry**. Commera builds this from your folders.
 
-A plugin with a storefront hook in `hooks.py`, `commera_storefront_include_js`, `commera_storefront_include_css` or `commera_storefront_blocks`, also gets a **Run on the storefront** switch here. Its scripts, styles and blocks load on store pages only while the switch is on. It starts off.
+A plugin with a storefront hook in `hooks.py`, `commera_storefront_include_js`, `commera_storefront_include_css` or `commera_storefront_blocks`, also gets a **Run on the storefront** switch here. Its scripts, styles and blocks load on store pages only while the switch is on. It starts off. Buy Links uses it for its popup:
+
+![The Buy Links popup over the store's home page](../images/plugin-buylink-popup.png)
 
 ### Search palette
 
-<img src="../images/commera-qk-palette-command-dc90cfb3.png" alt="The search palette with qikink typed, showing Qikink orders under Go to and Sync Qikink orders under Plugins" width="608">
+![The search palette with qikink typed, showing Qikink orders under Go to and Sync Qikink orders under Plugins](../images/plugin-palette.png)
 
 Your pages show under **Go to**, your settings tab under **Settings**, and your commands under **Plugins**. Folder for a command: `commera/commands/<name>/index.vue`.
 

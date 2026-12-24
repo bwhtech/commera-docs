@@ -11,8 +11,10 @@ Commera builds the context in this order. A later step can replace a value from 
 2. The named groups of the matched route, such as `lang` and `route`. Commera also puts them in `frappe.form_dict`.
 3. The Website Settings context from Frappe, including `boot`.
 4. `app_name` and `app_logo`, from **Website Settings**. `app_name` is "Commera" when it is not set.
-5. The values from every app's `update_website_context` hook.
-6. The page controller, `pages/<page>.py`, if one exists in the theme chain.
+5. `shop_name`, the store name from Commera's settings. Use this, and not `app_name`, when you print the store name.
+6. `theme`, the theme's settings, `localization`, the language and market of the page, and `commera`, the [product and cart functions](../build-a-section-theme/add-sections.md) for templates.
+7. The values from every app's `update_website_context` hook.
+8. The page controller, `pages/<page>.py`, if one exists in the theme chain.
 
 Frappe's usual Jinja globals also work, such as `frappe`, `_()` and `json`. Use `frappe.lang` for the page language.
 
@@ -34,6 +36,7 @@ Commera adds these methods to every template.
 | `shop_theme_asset_url(path)` | `str` | Get the URL of a file in the theme chain's public folders. `path` is relative to `public/themes/<folder>/`, such as `css/acme.css`. |
 | `shop_theme_config()` | The settings document, or an empty dict | Read the active theme's **Theme Settings** |
 | `format_theme_css()` | `str` | Print the merchant's `--ls-*` colours. `base.html` already calls it. |
+| `url(path)` | `str` | Link to a store page. It adds the language when the store has more than one: `url('/products')` gives `/products` or `/ar/products`. |
 | `get_currency_symbol()` | `str` | Get the store currency's symbol. For SAR it returns an HTML `<span>`. |
 | `get_brand_assets()` | A dict with `logo`, `footer_logo` and `favicon` | Get the store's brand images. Each falls back to a bundled default. |
 | `get_header_data()` | A dict, with `navigation_menu` | Build the header navigation |
@@ -68,7 +71,7 @@ A theme can have its own settings, which the merchant edits: hero slides, banner
     {% if settings.tagline %}<p>{{ settings.tagline }}</p>{% endif %}
     ```
 
-`shop_theme_config()` returns the **active** theme's settings, and not the parent's. With no **Theme Settings**, it returns an empty dict. A child of a theme that reads its settings must link the same settings, or its own copy of them. See [Step 5: Override a theme](../build-a-theme/override-a-theme.md).
+`shop_theme_config()` returns the active theme's settings. If the theme has no **Theme Settings**, it returns the parent's. If no theme in the chain has any, it returns an empty dict. Every page also gets the same settings as `theme`, for example `{{ theme.tagline }}`.
 
 :::caution[Read fields only]
 
@@ -76,7 +79,7 @@ In a template, `shop_theme_config()` gives the fields of the settings document. 
 
 :::
 
-The /commera dashboard's **Theme** screen shows the live theme's settings, so the merchant can edit them there.
+The /commera dashboard shows the live theme's settings, under **Themes**, so the merchant can edit them there.
 
 ## Render a themed template from Python
 

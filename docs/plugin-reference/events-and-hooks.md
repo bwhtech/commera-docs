@@ -1,7 +1,7 @@
 ---
 title: "Events and hooks"
 ---
-A plugin declares three entries in `hooks.py`. Together they give 13 handler names. A plugin can also set `commera_plugin_title`, the name Commera shows for it, and `commera_storefront_include_js`, `commera_storefront_include_css` and `commera_storefront_blocks`, which add scripts, styles and blocks to the storefront; none of these is a handler.
+A plugin declares three entries in `hooks.py`. A plugin can also set `commera_plugin_title`, the name Commera shows for it, and `commera_storefront_include_js`, `commera_storefront_include_css` and `commera_storefront_blocks`, which add scripts, styles and blocks to the storefront; none of these is a handler.
 
 ```python
 commera_api_version = [1]
@@ -15,7 +15,7 @@ commera_hooks = {"validate_cart": ["my_app.cart.get_cart_refusal"]}
 | --- | --- | --- |
 | `commera_api_version` | Names the Commera API versions that your plugin supports. See [Compatibility](compatibility.md) | Not a handler |
 | `commera_events` | Tells your plugin that something happened. Handlers run later, in a background job | Commera retries the delivery |
-| `commera_hooks` | Asks your plugin while an action runs. The answer changes the action. Today every hook runs at checkout | The checkout is blocked |
+| `commera_hooks` | Asks your plugin while an action runs. The answer changes the action. Most hooks run at checkout | The checkout is blocked |
 
 `bench migrate` prints a warning and writes an Error Log for a key that Commera does not know, for example `order_payed`.
 
@@ -29,22 +29,33 @@ Register them in `commera_events`. Each handler gets a `CommeraEvent`. See [Even
 | `order_paid` | A store order is paid |
 | `order_cancelled` | A store order is cancelled |
 | `order_fulfilled` | A store order is shipped, delivered or returned, whichever comes first |
+| `order_shipment_dispatched` | A parcel of a store order leaves the store |
 | `order_delivered` | A store order is delivered |
 | `order_returned` | A store order is partially or fully returned |
 | `order_refunded` | A refund for a store order is submitted |
+| `order_updated` | A submitted store order or its status changes |
+| `discount_used` | A store order uses a discount |
+| `cart_created` | A shopper's cart is created |
 | `product_updated` | A product on the storefront changes |
 | `inventory_changed` | Stock of a product on the storefront changes in the store warehouse |
+| `collection_updated` | A collection changes |
+| `page_updated` | An info page changes |
+| `menu_updated` | The menu, the footer or the store settings change |
 
 ## Hooks
 
-Register them in `commera_hooks`. Each handler gets the cart `Quotation`. See [Hooks](hooks.md).
+Register them in `commera_hooks`. Each checkout handler gets the cart `Quotation`. See [Hooks](hooks.md).
 
 | Key | What it can do |
 | --- | --- |
 | `validate_cart` | Refuse the checkout, with a message for the shopper |
+| `validate_discount_code` | Refuse a discount code, with a message for the shopper |
 | `cart_fees` | Add a charge row to the cart, which adds to the total |
 | `delivery_options` | Hide, reprice or rename delivery options |
 | `payment_methods` | Hide payment methods |
+| `shipping_providers` | Add a shipping company to Commera |
+| `payment_connectors` | Add a payment company to Commera |
+| `translatable_resources` | Add your own records to the **Translations** page |
 
 No hook changes an item price, gives a discount or sets the cart total directly.
 

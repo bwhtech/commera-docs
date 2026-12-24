@@ -37,13 +37,9 @@ The hero is two files in `apps/acme_themes/acme_themes/themes/diwali/sections/`:
    { "id": "primary_label", "type": "text", "label": "Button label", "default": "Shop the festive edit" },
    ```
 
-2. Add your photos. This guide uses `hero.webp` here and `suit.webp` on the next page. Any portrait photos work. Copy them into your theme's images folder:
+2. Add a photo. The theme's images folder, `acme_themes/public/themes/diwali/images/`, already has a few photos. This guide uses two of them: `collection-3.webp` here and `banner-banner-media2.webp` on the next page. To use your own, copy a portrait photo into that folder.
 
-   ```bash
-   cp hero.webp suit.webp acme_themes/public/themes/diwali/images/
-   ```
-
-   The home page layout, `themes/diwali/layouts/index.json`, says which photo each slide shows. Commera Starter has three slides. Keep one, and point it at your photo:
+   The home page layout, `themes/diwali/layouts/index.json`, says which photo each slide shows. The hero has one slide with no photo. Give it one:
 
    ```json
    {
@@ -52,12 +48,12 @@ The hero is two files in `apps/acme_themes/acme_themes/themes/diwali/sections/`:
    	"hidden": false,
    	"settings": { "background": "warm" },
    	"blocks": [
-   		{ "id": "slide-1", "type": "slide", "settings": { "image": "images/hero.webp", "alt": "A model in a floral dress against a yellow wall" } }
+   		{ "id": "slide-1", "type": "slide", "settings": { "image": "images/collection-3.webp", "alt": "A model in a yellow polka dot dress against a yellow wall" } }
    	]
    }
    ```
 
-   `images/hero.webp` is a path inside `public/themes/diwali/`. The `background` line is for the next step.
+   `images/collection-3.webp` is a path inside `public/themes/diwali/`. The `background` line is for the next step.
 
 ## Add a Background setting
 
@@ -77,17 +73,19 @@ You want the merchant to pick the hero's background. A merchant cannot write CSS
 
    The editor shows it as a drop-down called **Background** with Plain, Warm and Blush.
 
-2. In `hero.html`, turn each option into a Tailwind class, and put the class on the outer tag. Add this line at the top:
+2. In `hero.html`, turn each option into a Tailwind class, and put the class on the outer tag. Add this line under the first line, `{% from ... %}`:
 
    ```jinja
    {% set backgrounds = {"plain": "bg-surface-base", "warm": "bg-surface-amber-3", "blush": "bg-surface-red-2"} %}
    ```
 
-   and add the class to the `<section>` tag:
+   Then find the `<section>` tag. Its `class` starts with `section-x`. Put the new class, and `pb-12` for some space below the photo, in front of it:
 
    ```jinja
-   <section x-data="hero({{ slides | length }})" class="{{ backgrounds[section.settings.background] }} grid items-center gap-10 px-5 pb-20 pt-4 md:grid-cols-2 md:px-12">
+   <section … class="{{ backgrounds[section.settings.background] }} pb-12 section-x {{ …
    ```
+
+   Leave the rest of the tag as it is.
 
    The class names are written out in full on purpose. Tailwind finds them by reading the file as text.
 
@@ -174,7 +172,7 @@ You want these to be right on day one, and to come with the app when you move it
 3. Check that the variables are on the page:
 
    ```bash
-   curl -s http://127.0.0.1:8000/en | grep -o -- '--theme-[a-z-]*: [^;]*'
+   curl -sL http://127.0.0.1:8000/ | grep -o -- '--theme-[a-z-]*: [^;]*'
    ```
 
    ```
@@ -186,11 +184,11 @@ You want these to be right on day one, and to come with the app when you move it
 
 Reload the store. The hero is the Diwali hero.
 
-<img src="../images/commera-01-what-you-will-build-after-07cec249.png" alt="The Diwali hero: warm yellow background, serif heading, a deep red button" width="944">
+<img src="../images/section-theme-after.png" alt="The Diwali theme: a warm yellow hero, a serif heading, a deep red button and a model in a yellow polka dot dress" width="944">
 
 A default shows until the merchant saves a value of their own. They can change all four in the editor, under **Theme settings**, on the **Style** part of the panel.
 
-<img src="../images/commera-03-change-a-section-theme-settings-style-5a21d45b.png" alt="The Theme settings panel, Style part, with Brand Colour, Text on Brand Colour, Font and Heading Font filled in" width="320">
+<img src="../images/section-theme-theme-settings-style.png" alt="The Theme settings panel, Style part, with Brand Colour, Text on Brand Colour, Font and Heading Font filled in" width="944">
 
 :::note[Fonts are Google Fonts names]
 Type a family name exactly as Google Fonts writes it, for example `Playfair Display`.

@@ -3,7 +3,7 @@ title: "See how a discount is doing"
 ---
 See how many orders used a discount, how much it gave away, and which orders it touched.
 
-The first Diwali orders are in. Meera wants to know if DIWALI10 is working, and how much it has cost her.
+The first New Year order is in. John Mathew bought a shirt and a pair of jeans with NEWYEAR10. Meera wants to know if NEWYEAR10 is working, and how much it has cost her.
 
 ## Before you start
 
@@ -19,17 +19,17 @@ You need at least one order that used a discount. See [Place a test order](../se
    - **Sales**: the total value of those orders.
    - **Budget left**: what is left of the budget. It shows "—" when there is no budget.
 
-   <img src="../images/commera-discounts-see-how-a-discount-is-doing-discount-results-2x.png" alt="DIWALI10 results: 1 order, 200 discount given, 1,949 sales, no budget" width="340">
+   <img src="../images/discounts-results.png" alt="NEWYEAR10 results: 1 order, 500 discount given, 6,498 sales, no budget" width="944">
 
-3. To see the discount on one order, go to **Orders** and open the order. Under **Items**, the totals show a "Discount" line with the code and the amount.
+3. To see the discount on one order, go to **Orders** and open the order. Next to **Order total**, click **Breakdown**. The "Discount" line shows the code and the amount.
 
-   <img src="../images/commera-discounts-see-how-a-discount-is-doing-order-discount-line-2x.png" alt="An order with the line Discount, DIWALI10, minus 200, and a total of 1,949" width="890">
+   <img src="../images/discounts-order-discount.png" alt="John's order with the line Discount, NEWYEAR10, minus 500, and a total of 6,498" width="944">
 
 4. To see what one shopper has saved, go to **Customers** and open the customer. The **Discounts used** section lists each code, its order and the amount, with the total "saved all time".
 
 ## Check it worked
 
-The numbers on the discount match the orders. For Meera: 1 order, ₹200 given, ₹1,949 in sales.
+The numbers on the discount match the orders. For Meera: 1 order, ₹500 given, ₹6,498 in sales.
 
 ## Good to know
 
@@ -37,8 +37,8 @@ The numbers on the discount match the orders. For Meera: 1 order, ₹200 given, 
 A use is counted when the order is created, also for cash on delivery orders that wait for confirmation. It stays counted if the order is later cancelled, so a cancelled order still uses up one of the discount's uses.
 :::
 
-:::note[Ask your administrator]
-For campaign reports, open the **Reporting** tab of a discount. **Campaign** tags every order that uses the discount. **Discount account** is used when Discount Accounting is on in the ERP. Your administrator sets up both lists.
+:::note[For your accounts]
+The **Reporting** tab of a discount is for campaign reports and accounts. **Campaign** tags every order that uses the discount. Ask the person who looks after your ERPNext before you fill in **Campaign** or **Discount account**.
 :::
 
 ## Next

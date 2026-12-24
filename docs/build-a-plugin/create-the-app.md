@@ -100,7 +100,7 @@ Turn on developer mode on your site, and log in on the port 8080 address. A logi
 2. In the sidebar, find **Qikink** under **Plugins**.
 3. Click **Qikink**. The starter page opens at `/commera/plugins/commera_qikink/commera-qikink`. It shows "Your awesome plugin", or the count of today's store orders.
 
-<img src="../images/commera-qikink-starter-page-07a9de98.png" alt="The Qikink row in the Commera sidebar and the starter page" width="700">
+![The Qikink row in the Commera sidebar and the starter page](../images/plugin-starter-page.png)
 
 You replace this starter page with your own page of Qikink orders in step 11. Until then, keep it as a check that your plugin builds.
 

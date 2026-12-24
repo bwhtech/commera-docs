@@ -20,7 +20,7 @@ Everything you wrote is in the app: the section files, the layouts, the photos, 
 
 3. Open `/commera` on the new site and finish its setup.
 
-4. Open **Storefront**, then **Themes**, and click **Switch Theme** next to Diwali.
+4. Open **Storefront**, then **Themes**, and click **Switch Theme** next to Diwali. Click **Switch Theme** again to confirm.
 
 5. On the **Home** page, click **Publish store**. Until then, visitors see "We're getting the store ready."
 
@@ -50,7 +50,7 @@ Try it. The client has published the home page, with the heading "Wear the light
 Load the store:
 
 ```bash
-curl -s http://127.0.0.1:8000/en | grep -o 'Wear the lights this Diwali\.\|Edited in the file\.\|Light up the festival in something new\.' | head -1
+curl -sL http://127.0.0.1:8000/ | grep -o 'Wear the lights this Diwali\.\|Edited in the file\.\|Light up the festival in something new\.' | head -1
 ```
 
 ```
@@ -81,9 +81,9 @@ The same is true of `header_group.json` and `footer_group.json`.
 
 ## What you did
 
-You started from Commera Starter and made it your Diwali theme. You changed the hero, added three sections, and set the colours and fonts. Your client opened the editor and made it theirs: their words, their photos and their colour.
+You started from Commera Standard and made it your Diwali theme. You changed the hero, added three sections, and set the colours and fonts. Your client opened the editor and made it theirs: their words, their photos and their colour.
 
-<img src="../images/commera-06-ship-it-client-result-b770e41f.png" alt="The store as the client left it: a pink hero with the heading Wear the lights this Diwali and a plum sale banner with two offers and photos" width="944">
+<img src="../images/section-theme-client-result.png" alt="The store as the client left it: a pink hero with the heading Wear the lights this Diwali and a plum sale banner with two offers and photos" width="944">
 
 ## Next steps
 

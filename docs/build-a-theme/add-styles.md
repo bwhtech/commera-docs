@@ -173,11 +173,11 @@ The layout from step 2 loads this file after Commera's `tailwind.css`. Plain CSS
 
 Open `/en?preview_theme=Acme`. The home page has the Acme header, a hero in the merchant's primary colour, and the eight newest products:
 
-<img src="../images/commera-first-theme-acme-home-1a116280.png" alt="The Acme home page in preview" width="720">
+<img src="../images/theme-acme-home.png" alt="The Acme home page in preview" width="944">
 
 Open a product with `?preview_theme=Acme&size=M`. Click **Add to cart**. The toast shows, and the header shows **Cart (1)**.
 
-<img src="../images/commera-first-theme-acme-product-85e31c15.png" alt="The Acme product page with the M size selected" width="720">
+<img src="../images/theme-acme-product.png" alt="The Acme product page with the M size selected" width="944">
 
 ## Optional: build Tailwind for your theme
 

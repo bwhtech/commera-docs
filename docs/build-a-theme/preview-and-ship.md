@@ -35,10 +35,10 @@ Use one of these two ways. Both save the same setting.
 ### In the /commera dashboard
 
 1. Open `/commera`.
-2. Under **Storefront**, click **Theme**.
-3. In **Installed themes**, click **Activate** next to your theme. Its row then shows **Live**.
+2. Under **Storefront**, click **Themes**.
+3. In **Theme Library**, click **Switch Theme** next to your theme, then click **Switch Theme** again to confirm. The theme moves to **Current Theme** and shows **Live**.
 
-<img src="../images/commera-theme-01-installed-themes-d90afaf2.png" alt="Installed themes in the /commera dashboard, with a Live badge and Activate buttons" width="370">
+<img src="../images/theme-themes-library.png" alt="The Themes page: Commera Standard is live, and Acme and Acme Catalog are in the Theme Library with Switch Theme buttons" width="944">
 
 ### In Desk
 
@@ -46,9 +46,9 @@ Use one of these two ways. Both save the same setting.
 2. In **Active Theme**, select `Acme`.
 3. Click **Save**.
 
-<img src="../images/commera-activate-shop-theme-settings-active-theme-b8c786a6.png" alt="Shop Theme Settings with Active Theme set to Acme" width="720">
+<img src="../images/theme-active-theme.png" alt="Shop Theme Settings with Active Theme set to Acme" width="944">
 
-Shoppers get the new theme on their next page load. To go back, select the old theme, such as `Summer Theme`. If **Active Theme** is empty, the storefront has no theme, and Commera's core pages serve every URL.
+Shoppers get the new theme on their next page load. To go back, select the old theme, such as `Commera Standard`. If **Active Theme** is empty, the storefront has no theme, and Commera's core pages serve every URL.
 
 :::caution[Save the setting from Desk or the dashboard]
 
@@ -75,7 +75,7 @@ Your theme is a normal Frappe app. Its files and its theme records are in the ap
 
 3. On the target site, make the theme live, as in section 2.
 
-Commera registers Shop Theme as an importable DocType. So `bench install-app` and `bench migrate` import each `shop_theme/<folder>/<folder>.json` file in your app, and the bench serves the files from the app. Check that the theme shows in **Installed themes**.
+Commera registers Shop Theme as an importable DocType. So `bench install-app` and `bench migrate` import each `shop_theme/<folder>/<folder>.json` file in your app, and the bench serves the files from the app. Check that the theme shows in **Theme Library**.
 
 If a theme uses its own **Theme Settings** DocType, made with the **Scaffold Theme Settings** button in developer mode, that DocType is in your app's module too, and ships the same way.
 
