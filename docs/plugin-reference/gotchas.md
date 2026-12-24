@@ -5,9 +5,9 @@ These are the traps that the other reference pages do not cover at the point of 
 
 ## Orders
 
-- **A COD order stays a draft.** Commera saves a cash on delivery order as a draft Sales Order. `/commera` has no button to submit it: staff open the order in Desk (**View in ERP**) and submit it there. If your action has a `condition` that needs a submitted order, the action stays hidden until then. Say so in your plugin's own help text.
+- **A COD order stays a draft.** Commera saves a cash on delivery order as a draft Sales Order. It is submitted when staff click **Confirm order** on the order page in `/commera`. If your action has a `condition` that needs a submitted order, the action stays hidden until then. Say so in your plugin's own help text.
 - **Every store order has a delivery date.** Commera sets **Delivery Date** on the order and on each line at placement, from the transaction date. ERPNext needs it to make a drop-ship Purchase Order from the order.
-- **Drop-ship lines are not fulfilled by the store.** A line with **Supplier delivers to Customer** set is left out of the dashboard's **Fulfil** action. Your plugin, or the supplier, ships it. Use [`record_shipment`](sdk.md#record_shipment) to show the shipment on the order.
+- **Drop-ship lines are not fulfilled by the store.** A line with **Supplier delivers to Customer** set is left out of **To ship** on the order page. Your plugin, or the supplier, ships it. Use [`record_shipment`](sdk.md#record_shipment) to show the shipment on the order.
 - **Some items sell without stock.** An Item with **Delivered by Supplier (Drop Ship)** set, or with **Maintain Stock** cleared, is always in stock on the storefront. `get_items` still returns the warehouse quantity in `available_qty`, which can be 0 for these items.
 
 ## Outbound API calls

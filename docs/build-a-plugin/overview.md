@@ -60,7 +60,15 @@ bench --site <site> migrate
 
 After `migrate`, Commera checks every plugin that has a `commera_` hook. It prints a warning, and writes an Error Log, when a plugin does not support this Commera API version or adds Custom Fields without its app name as the prefix. See [Compatibility](../plugin-reference/compatibility.md).
 
-To see working plugins, read the public example repositories, for example [commera_gift_wrap](https://github.com/Rl0007/commera_gift_wrap) and [commera_loyalty](https://github.com/Rl0007/commera_loyalty).
+## See a finished plugin
+
+[Buy Links](https://github.com/bwhtech/commera_buy_links) is a complete plugin that uses most of the parts on this page. Staff make a link that opens checkout with the products, the discount and the shopper's address already filled in. The plugin adds two pages, an order card, a product action, a settings tab, a popup on the storefront and an `order_placed` handler.
+
+![A Buy Links page in the Commera dashboard, with the link's products, discount, QR code and sales](../images/plugin-place-detail-page.png)
+
+![The popup that John sees on the store when he opens his buy link](../images/plugin-buylink-popup.png)
+
+Other public examples are [commera_gift_wrap](https://github.com/Rl0007/commera_gift_wrap) and [commera_loyalty](https://github.com/Rl0007/commera_loyalty).
 
 ## Build your own
 

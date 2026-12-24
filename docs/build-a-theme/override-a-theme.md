@@ -1,29 +1,29 @@
 ---
 title: "Step 5: Override a theme"
 ---
-In this step, you make **Acme Catalog**, a child of Summer Theme that hides every price. Use this pattern for a catalogue store, a trade showroom, or a store that shows prices only on request. Acme Catalog changes three templates, adds one controller, and gets all other files from Summer Theme.
+In this step, you make **Acme Catalog**, a child of Commera Standard that hides every price. Use this pattern for a catalogue store, a trade showroom, or a store that shows prices only on request. Acme Catalog changes three templates, adds one controller, and gets all other files from Commera Standard.
 
 ## What you'll build
 
-- The **Acme Catalog** theme record, with Summer Theme as its parent
+- The **Acme Catalog** theme record, with Commera Standard as its parent
 - Three override files that remove the price from product cards, the product page and search results
 - A product page controller that removes the price from the page head
 
 ## The override rule
 
-A file in the child theme at the same `components/...` or `pages/...` path as a file in the parent replaces the parent's file. Every file that the child does not have comes from the parent.
+A file in the child theme at the same path as a file in the parent replaces the parent's file. This works for `components/...`, `pages/...`, `sections/...` and `layouts/...`. Every file that the child does not have comes from the parent.
 
 - You copy the whole file. There is no partial override of one block or one macro in a file.
-- Only files under `components/` and `pages/` can be overridden. Commera's core files, under `templates/...`, cannot.
+- Commera's core files, under `templates/...`, cannot be overridden.
 
 ## Why a template override, not CSS
 
-You could hide the prices with one CSS rule, such as `.shop-card-price { display: none; }`. Do not do this:
+You could hide the prices with one CSS rule. Do not do this:
 
 - The prices stay in the HTML. Search engines, scrapers, reader views and screen readers still get them.
-- The rule depends on class names. A Summer Theme update can rename them, and the prices come back.
+- The rule depends on class names. A Commera update can rename them, and the prices come back.
 
-A template override removes the price from the HTML. With Acme Catalog, the home page, the product list and the product page show no price on the page.
+A template override removes the price from the HTML.
 
 ## 1. Create the theme record
 
@@ -33,162 +33,175 @@ A template override removes the price from the HTML. With Acme Catalog, the home
     | Field | Value |
     | --- | --- |
     | Theme Name | `Acme Catalog` |
+    | Theme Type | `Sections`, the same type as Commera Standard |
     | Module | `Acme Theme`, not the default `Shop Themes` |
     | Is Standard | Ticked |
-    | Parent Theme | `Summer Theme` |
-    | Theme Settings | `Summer Theme Settings` |
+    | Parent Theme | `Commera Standard` |
+    | Theme Settings | Leave it empty. The theme then uses Commera Standard's settings: the store's logo, colours and fonts. |
 
 3. Click **Save**.
 
-Commera makes the empty folders in `acme_theme/themes/acme_catalog/` and `acme_theme/public/themes/acme_catalog/`.
+Commera makes the folders in `acme_theme/themes/acme_catalog/` and `acme_theme/public/themes/acme_catalog/`.
 
-:::caution[Set Theme Settings to the parent's settings]
+:::caution[Delete the sample home page]
 
-A child theme does not inherit its parent's **Theme Settings**. Summer Theme's home page reads its slides, banners and sections from **Summer Theme Settings**. With **Theme Settings** empty, the home page fails with a server error (HTTP 500), but the other pages work. Set **Theme Settings** to `Summer Theme Settings`.
+Commera adds a small sample home page to a new theme. In a child theme, those files replace the parent's home page. Delete these five files, so that Acme Catalog shows Commera Standard's home page:
+
+```bash
+cd apps/acme_theme/acme_theme/themes/acme_catalog
+rm pages/index.html pages/index.py layouts/index.json
+rm sections/rich_text.html sections/rich_text.json
+```
 
 :::
 
 ## 2. Find the files that print a price
 
-Summer Theme's files are in the Commera app, in its theme folder named `summer_theme`. Read them and look for each place that prints a price. Summer Theme prints a price in three files:
+Commera Standard's files are in the Commera app, in `apps/commera/commera/themes/commera_standard/`. Before checkout, three files print a price:
 
 | File | What it prints |
 | --- | --- |
-| `components/macros/product_card.html` | The `card_price` macro. Every product card calls it: list, featured, deals, related, recently added and similar products. |
-| `components/sections/product_info.html` | The **You save** and **Total** table on the product page |
-| `components/overlays/search_canvas.html` | The price on each search result |
+| `components/macros/price.html` | The `price` macro. Every product card calls it: the home page, the product list and similar products. |
+| `sections/main_product.html` | The price on the product page, and in the bar at the bottom of a phone screen |
+| `components/search_results.html` | The price on each search result |
 
-## 3. Override the product card
+## 3. Override the product card price
 
-1. Copy Summer Theme's `components/macros/product_card.html` to `acme_theme/themes/acme_catalog/components/macros/product_card.html`.
-2. Make the `card_price` macro print nothing:
+1. Copy Commera Standard's `components/macros/price.html` to `acme_theme/themes/acme_catalog/components/macros/price.html`.
+2. Make the `price` macro print nothing:
 
 ```diff
--{% macro card_price(amount, original_amount=0, discount=0) -%}
--{{- get_currency_symbol() }}{{ frappe.utils.fmt_money(amount or 0, precision=2) -}}
--{%- if discount %}<del>{{ get_currency_symbol() }}{{ frappe.utils.fmt_money(original_amount or 0, precision=2) }}</del>{% endif -%}
+-{% macro price(product) %}
+-{%- if product.price is none -%}
+-<span class="text-ink-gray-6">{{ _("Unavailable") }}</span>
+-{%- else -%}
+-{%- set on_sale = product.compare_at_price and product.compare_at_price > product.price -%}
+-<span class="tabular inline-flex flex-wrap items-baseline gap-x-2">
+-	<span class="{{ 'font-semibold' if on_sale else 'font-medium' }} text-ink-gray-9">{% if on_sale %}<span class="sr-only">{{ _("Sale price") }}</span>{% endif %}{{ commera.format.money_html(product.price, product.currency) }}</span>
+-	{%- if product.unit %}
+-	<span class="text-base text-ink-gray-6">{{ _("per {0}").format(_(product.unit)) }}</span>
+-	{%- endif %}
+-	{%- if on_sale %}
+-	<span class="text-base text-ink-gray-6 line-through"><span class="sr-only">{{ _("Regular price") }}</span>{{ commera.format.money_html(product.compare_at_price, product.currency) }}</span>
+-	{%- endif %}
+-</span>
+-{%- endif -%}
 -{%- endmacro %}
-+{# Acme Catalog is a catalogue without prices: every card that calls card_price renders nothing. #}
-+{% macro card_price(amount, original_amount=0, discount=0) -%}{%- endmacro %}
++{# Acme Catalog is a catalogue without prices: every card that calls price() prints nothing. #}
++{% macro price(product) -%}{%- endmacro %}
 ```
 
-Keep the macro and its arguments. The other files call `card_price(...)`, and a missing macro breaks them.
+Keep the macro and its argument, and keep the `discount_percent` macro above it. Other files import both, and a missing macro breaks them.
 
-## 4. Override the product page's price table
+## 4. Override the product page
 
-1. Copy Summer Theme's `components/sections/product_info.html` to `acme_theme/themes/acme_catalog/components/sections/product_info.html`.
-2. Remove the price table above the wishlist button:
+1. Copy Commera Standard's `sections/main_product.html` to `acme_theme/themes/acme_catalog/sections/main_product.html`.
+2. Remove the price block and the tax line under the product title. Then remove the price in the bar at the bottom of the file:
 
 ```diff
- 				{% endif %}
--				<table>
--					<tbody>
--						{% if discount_percent %}
--						<tr>
--							<td><h6 class="mb-0">{{ _("You save") }}</h6></td>
--							<td class="price">{{ get_currency_symbol() }}<span x-text="(qty * (default_price - price)).toFixed(2)">{{ "%.2f" | format(default_price - selected_price) }}</span></td>
--						</tr>
--						{% endif %}
--						<tr class="total">
--							<td><h6 class="mb-0">{{ _("Total") }}</h6></td>
--							<td class="price">
--								{{ get_currency_symbol() }}<span x-text="(qty * price).toFixed(2)">{{ "%.2f" | format(selected_price or 0) }}</span>
--								{% if discount_percent %}<del>{{ get_currency_symbol() }}<span x-text="(qty * default_price).toFixed(2)">{{ "%.2f" | format(default_price or 0) }}</span></del>{% endif %}
--							</td>
--						</tr>
--					</tbody>
--				</table>
- 				<button type="button" class="btn btn-outline-secondary btn-icon m-b20 w-100" @click="toggle_wishlist()">
+-			<p class="tabular mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+-				<span class="text-4xl font-semibold text-ink-gray-9"><span x-show="compare_at_price" class="sr-only">{{ _("Sale price") }}</span><span x-show="!compare_at_price" class="sr-only">{{ _("Price") }}</span><span x-html="money(price)">{{ commera.format.money_html(shown_price, product.currency) if shown_price is not none }}</span></span>
+-				{% if b2b.wholesale_available %}<span x-show="price !== null">{{ wholesale_pill(_("Wholesale price")) }}</span>{% endif %}
+-				{% if product.unit %}<span class="text-lg text-ink-gray-6">{{ _("per {0}").format(_(product.unit)) }}</span>{% endif %}
+-				<span x-cloak x-show="compare_at_price" class="text-lg text-ink-gray-6 line-through"><span class="sr-only">{{ _("Regular price") }}</span><span x-html="money(compare_at_price)"></span></span>
+-				<span x-cloak x-show="compare_at_price" x-text="'−' + discount + '%'" dir="ltr" class="inline-flex h-6 items-center rounded-full bg-surface-red-2 px-2 text-xs font-semibold text-ink-red-7"></span>
+-			</p>
+-			{% set store_tax = get_store_tax_context() %}
+-			<p class="mt-1.5 text-base text-ink-gray-6">{% if store_tax.prices_include_tax %}{{ _("Inclusive of all taxes. Shipping calculated at checkout.") }}{% elif store_tax.taxes_enabled %}{{ _("Shipping and taxes calculated at checkout.") }}{% else %}{{ _("Shipping calculated at checkout.") }}{% endif %}</p>
+…
+-			<p class="tabular text-md font-semibold text-ink-gray-9" x-html="money(price)">{{ commera.format.money_html(shown_price, product.currency) if shown_price is not none }}</p>
 ```
 
-Keep `price` and `default_price` in the `x-data` at the top of the file. The **Add To Cart** button sends them to the cart.
+Keep `price` in the `payload` line at the top of the file. The page's script needs it.
 
 ## 5. Override the search results
 
-1. Copy Summer Theme's `components/overlays/search_canvas.html` to `acme_theme/themes/acme_catalog/components/overlays/search_canvas.html`.
-2. Remove the price block from the result card:
+1. Copy Commera Standard's `components/search_results.html` to `acme_theme/themes/acme_catalog/components/search_results.html`.
+2. Remove the two lines that print the price. One is for phones and one is for wider screens:
 
 ```diff
- 								<h5 class="title"><a :href="get_product_url(product)" x-text="get_product_name(product)"></a></h5>
--								{# Concatenating the currency symbol into x-text would escape it, so Jinja stamps it beside the amount. #}
--								<h5 class="price">
--									{{ get_currency_symbol() }}<span x-text="format_amount(product.effective_price)"></span>
--									<template x-if="product.has_discount">
--										<del>{{ get_currency_symbol() }}<span x-text="format_amount(product.default_price)"></span></del>
--									</template>
--								</h5>
- 							</div>
+-					<span class="tabular block text-base font-medium text-ink-gray-9 sm:hidden" x-html="money(product)"></span>
+…
+-				<span class="tabular hidden whitespace-nowrap text-md font-medium text-ink-gray-9 sm:block" x-html="money(product)"></span>
 ```
-
-This file loads `shop_theme_asset_url('js/summer_search.js')`. Acme Catalog has no such script, so the helper returns Summer Theme's copy.
 
 ## 6. Remove the price from the page head
 
-Commera's product controller adds the price to the page head: to the JSON-LD for search engines, and to the `og:price:amount` meta tag. No template prints these values, so a template override cannot remove them. Remove them in a controller.
+Commera Standard's product controller also adds the price to the page head: to the `og:price:amount` tag, to the picture that shows when someone shares the link, and to the JSON-LD for search engines. Remove them in a controller.
 
 Create `acme_theme/themes/acme_catalog/pages/products/details.py`:
 
 ```python
-from commera.www.products import details
+from commera.themes.commera_standard.pages.products import details
+
+cacheable_ssr = details.cacheable_ssr
+ssr_query_params = details.ssr_query_params
 
 
 def get_context(context):
 	details.get_context(context)
 	context.seo["price"] = None
 	context.seo["currency"] = None
+	if "/og-image/" in context.seo["image"]:
+		context.seo["image"] = context.seo["image"].split("?")[0] + "?price=none"
 	for json_ld in context.json_ld:
-		json_ld.pop("offers", None)
+		for product in (json_ld, *json_ld.get("hasVariant", [])):
+			product.pop("offers", None)
 	return context
 ```
 
-The controller calls Commera's product controller first, then removes the price from `context.seo` and the `offers` entry from each JSON-LD block. Acme Catalog has no `details.html`, so Summer Theme's template renders the page with the context from this controller.
+The controller calls Commera Standard's controller first, then removes the price. A product with more than one size has an `offers` entry for each size, in `hasVariant`, so the loop removes those too. The two lines at the top keep the page as fast as Commera Standard's, because Commera can store the finished page.
+
+Acme Catalog has no `details.html`, so Commera Standard's template renders the page with the context from this controller.
 
 Your theme now has these files:
 
 ```
 acme_theme/themes/acme_catalog/
+├── README.md
 ├── components/
-│   ├── macros/product_card.html
-│   ├── overlays/search_canvas.html
-│   └── sections/product_info.html
-└── pages/
-    └── products/details.py
+│   ├── macros/price.html
+│   └── search_results.html
+├── pages/
+│   └── products/details.py
+└── sections/
+    └── main_product.html
 ```
 
 ## Check it works
 
-Open `/en/products?preview_theme=Acme%20Catalog`. The cards keep their names, ratings and discount badges, and have no prices.
+Open `/products?preview_theme=Acme%20Catalog`. The cards keep their names and discount badges, and have no prices.
 
-Before, with Summer Theme:
+Before, with Commera Standard:
 
-<img src="../images/commera-override-a-theme-summer-list-before-319a3125.png" alt="Summer Theme product list with a price on each card" width="720">
-
-After, with Acme Catalog:
-
-<img src="../images/commera-override-a-theme-acme-catalog-list-after-160472be.png" alt="The same product list under Acme Catalog, with no card prices" width="720">
-
-Open a product with `?preview_theme=Acme%20Catalog&size=M`. The **You save** and **Total** table is gone. **Add To Cart** still works. The page source has no `og:price:amount` tag, and its JSON-LD has no `offers`.
-
-Before, with Summer Theme:
-
-<img src="../images/commera-override-a-theme-summer-product-before-678913da.png" alt="Summer Theme product page with the You save and Total table" width="720">
+<img src="../images/theme-standard-list.png" alt="Commera Standard product list with a price on each card" width="944">
 
 After, with Acme Catalog:
 
-<img src="../images/commera-override-a-theme-acme-catalog-product-after-f1ab0522.png" alt="The same product page under Acme Catalog, without the price table" width="720">
+<img src="../images/theme-catalog-list.png" alt="The same product list under Acme Catalog, with no card prices" width="944">
+
+Open a product with `?preview_theme=Acme%20Catalog&size=M`. The price is gone. **Add to cart** still works. The page source has no `og:price:amount` tag, and its JSON-LD has no `offers`.
+
+Before, with Commera Standard:
+
+<img src="../images/theme-standard-product.png" alt="Commera Standard product page with the price, the old price and a discount badge" width="944">
+
+After, with Acme Catalog:
+
+<img src="../images/theme-catalog-product.png" alt="The same product page under Acme Catalog, without a price" width="944">
 
 :::caution[What this does not hide]
 
-These overrides remove every price that a shopper sees on the home page, product list, product page and search. They do not remove:
+These overrides remove every price that a shopper sees on product cards, on the product page and in search. They do not remove:
 
-- **The price in the product page's script.** The `x-data` keeps `price`, because the cart needs it.
-- **The price in the analytics events.** Summer Theme's product page sends the price in the `view_item` and `ViewContent` events.
-- **The Price filter in the product list sidebar.** It shows the lowest and highest price in the catalogue. To remove it, override `components/sections/shop_filter_sidebar.html`.
-- **The cart, checkout, cart drawer, wishlist and order pages.** These still show prices, because a shopper must see what they pay.
+- **The price in the product page's script and analytics events.** The page still sends the price in the `view_item` and `ViewContent` events.
+- **The Price filter in the product list.** It shows the lowest and highest price in the store. To remove it, override `components/product_grid.html`.
+- **The pages for AI tools and shopping feeds.** Add `.md` to a product address, or open `/llms-full.txt` or `/feeds/google-merchant.xml`, and the price is there.
+- **The cart, checkout and order pages.** These still show prices, because a shopper must see what they pay.
 
 :::
 
-When Summer Theme changes one of the three templates in a Commera update, your copy does not get the change. After each update, compare your copies with the new parent files.
+When Commera Standard changes one of the three templates in a Commera update, your copy does not get the change. After each update, compare your copies with the new parent files.
 
 ## Next steps
 

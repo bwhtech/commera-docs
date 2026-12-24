@@ -3,7 +3,7 @@ title: "Limits and rules"
 ---
 Control who can use a discount, when, how often, and how much it can cost you.
 
-Meera wants to win new tea drinkers. She makes "FIRSTCUP", an **Amount off order** code: 15% off a first order, up to ₹150, paid online only. It runs from 1 to 12 November, for the first 100 orders, and stops once it has given ₹10,000 away.
+Meera wants to win new customers. She makes "WELCOME15", an **Amount off order** code: 15% off a first order, up to ₹750, paid online only. It runs from 1 to 31 January, for the first 100 orders, and stops once it has given ₹50,000 away.
 
 ## Before you start
 
@@ -27,7 +27,7 @@ Create the discount first. See [Create a discount code](create-a-discount-code.m
 
 4. Still on **Conditions**, click **Combinations**. Tick the kinds this discount can stack with: **Product discounts**, **Order discounts**, **Shipping discounts**.
 
-   "Two discounts stack only when each allows the other." To stack DIWALI10 with the spend tiers, tick **Order discounts** on both.
+   "Two discounts stack only when each allows the other." To stack NEWYEAR10 with the spend tiers, tick **Order discounts** on both.
 
 ### Dates and limits
 
@@ -38,9 +38,9 @@ Create the discount first. See [Create a discount code](create-a-discount-code.m
    - **Budget**: "Stops once this much discount is given."
    - **Once per customer**: "Matched by customer, email or phone."
 
-   <img src="../images/commera-discounts-limits-and-rules-limits-and-dates-2x.png" alt="The Limits and dates tab: 1 to 12 November, 100 uses, budget 10,000, once per customer, with the rules listed on the right" width="944">
+   <img src="../images/discounts-limits-and-dates.png" alt="The Limits and dates tab: 1 to 31 January, 100 uses, budget 50,000, once per customer, with the rules listed on the right" width="944">
 
-7. Click **Save**. The panel on the right lists every rule in words, such as "First order only" and "Stops after ₹10,000 of discounts".
+7. Click **Save**. The panel on the right lists every rule in words, such as "First order only" and "Stops after ₹50,000 of discounts".
 
 ### Unique single-use codes
 
@@ -48,11 +48,11 @@ Meera also wants to email each new newsletter subscriber their own code, so a co
 
 8. Save the discount first. Then, on the **Setup** tab, click **Generate codes** next to **Unique codes**.
 
-9. In **How many**, type the number of codes. You can make "Up to 5,000 at a time." In **Prefix**, type a start for each code, such as "CHAI-". Each code is the prefix followed by 8 random letters and digits, such as "CHAI-NAU8BMHM". Click **Generate**.
+9. In **How many**, type the number of codes. You can make "Up to 5,000 at a time." In **Prefix**, type a start for each code, such as "HELLO-". Each code is the prefix followed by 8 random letters and digits, such as "HELLO-EBWU78CE". Click **Generate**.
 
 10. Click **Download as CSV** to get the list of codes for your email tool. Each code works once and follows the same rules as the discount.
 
-    <img src="../images/commera-discounts-limits-and-rules-unique-codes-2x.png" alt="The Unique codes row showing 0 of 50 used and a Download as CSV link" width="625">
+    <img src="../images/discounts-unique-codes.png" alt="The Unique codes row showing 0 of 50 used and a Download as CSV link" width="944">
 
 ## Check it worked
 
@@ -65,7 +65,7 @@ A prepaid-only discount does not apply when the shopper chooses cash on delivery
 :::
 
 :::note[Pause a discount]
-To stop a discount without deleting it, turn off the **Active** switch at the top of the discount, or click **⋯** and then **Switch off**. **Delete discount** is in the same menu.
+To stop a discount without deleting it, open it and click **Deactivate** at the top right. To remove it for good, click **⋯** and then **Delete discount**.
 :::
 
 ## Next

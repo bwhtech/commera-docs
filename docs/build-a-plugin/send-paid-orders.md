@@ -51,7 +51,7 @@ Set `no_copy`. Without it, **Duplicate** in Desk copies the Qikink number to the
 
 ## 2. Make the order number
 
-Qikink takes an order number of at most 15 characters from `a-z`, `0-9` and `_`. Use the digits of the Sales Order name. `SAL-ORD-2026-00062` becomes `202600062`.
+Qikink takes an order number of at most 15 characters from `a-z`, `0-9` and `_`. Use the digits of the Sales Order name. `ORD-01010` becomes `01010`.
 
 Create `commera_qikink/orders.py`:
 
@@ -194,7 +194,7 @@ def find_order(self, order_number: str) -> dict | None:
 	return None
 ```
 
-Qikink returns the number with your account number in front, for example `654367_202600062`. The module-level `get_order_number(order)` in `client.py` keeps the part after the first `_`.
+Qikink returns the number with your account number in front, for example `654367_01010`. The module-level `get_order_number(order)` in `client.py` keeps the part after the first `_`.
 
 ## 4. Build the payload
 
@@ -273,16 +273,18 @@ When `send_order` raises, Commera rolls back, writes an Error Log and delivers t
 
 1. Run `bench --site <site> migrate`.
 2. On the storefront, buy a mapped T-shirt with a test card.
-3. Open the order in Desk. **Qikink Order Number** shows the digits of the order name, **Qikink Status** shows **Sent** and **Sent to Qikink At** shows the time. After [Keep status in sync](keep-status-in-sync.md), the hourly sync replaces **Sent** with Qikink's own status, such as **On Hold**.
-4. In `bench --site <site> console`, check that Qikink has it. Use your order's number in place of `202600077`:
+3. Open the order in Desk and go to **More Info > Additional Info**. **Qikink Order Number** shows the digits of the order name, **Qikink Status** shows **Sent** and **Sent to Qikink At** shows the time. After [Keep status in sync](keep-status-in-sync.md), the hourly sync replaces **Sent** with Qikink's own status, such as **On Hold**.
+4. In `bench --site <site> console`, check that Qikink has it. Use your order's number in place of `01010`:
 
 ```python
 from commera_qikink.client import Qikink
 
-Qikink().find_order("202600077")
+Qikink().find_order("01010")
 ```
 
-<img src="../images/commera-qk-so-sent-fields-07590cdd.png" alt="The Sales Order in Desk with the Qikink Order Number, Qikink Status and Sent to Qikink At fields" width="975">
+![The Sales Order in Desk with the Qikink Order Number, Qikink Status and Sent to Qikink At fields](../images/plugin-so-fields.png)
+
+This image shows order `ORD-01012`, so its **Qikink Order Number** is `01012`.
 
 ## Next steps
 

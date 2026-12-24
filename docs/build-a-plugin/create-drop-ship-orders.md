@@ -199,7 +199,9 @@ In [Send paid orders](send-paid-orders.md), you saw that Qikink can accept an or
 4. Open the Sales Order in Desk. Click **Connections**. A submitted Purchase Order to Qikink is listed.
 5. Open the Purchase Order. It holds only the Qikink lines, at the buying price. The **Drop Ship** tab shows the shopper as **Customer**, and the **Address & Contact** tab shows the shopper's address as **Shipping Address**.
 
-<img src="../images/commera-qk-po-drop-ship-abf67951.png" alt="The drop-ship Purchase Order to Qikink with one T-shirt line and the shopper&#x27;s address" width="974">
+![The drop-ship Purchase Order to Qikink, with the T-shirt line at the buying price](../images/plugin-po.png)
+
+![The Address & Contact tab of the Purchase Order, with John Mathew's address as the Shipping Address](../images/plugin-po-address.png)
 
 ## Next steps
 

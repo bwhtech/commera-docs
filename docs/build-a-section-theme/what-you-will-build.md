@@ -3,13 +3,13 @@ title: "What you will build"
 ---
 A festive Diwali theme for a client's clothing store. You write it in code. Your client then makes it their own in the theme editor.
 
-You start from Commera Starter, the theme that comes with Commera. It is plain on purpose. Here it is, and here is the Diwali theme you make from it.
+You start from Commera Standard, the theme that comes with Commera. It is plain on purpose. Here it is, and here is the Diwali theme you make from it.
 
-<img src="../images/commera-01-what-you-will-build-before-9ba70a72.png" alt="The home page of Commera Starter: a white page with a black heading and a pink photo" width="944">
+<img src="../images/section-theme-before.png" alt="The home page of Commera Standard: a white page with a black heading, a black button and the store's products" width="944">
 
-<img src="../images/commera-01-what-you-will-build-after-07cec249.png" alt="The Diwali theme: a warm yellow hero, a serif heading, a deep red button and a model in a floral dress" width="944">
+<img src="../images/section-theme-after.png" alt="The Diwali theme: a warm yellow hero, a serif heading, a deep red button and a model in a yellow polka dot dress" width="944">
 
-The first picture is Commera Starter. The second is the Diwali theme, before the client touches it. You change the hero, the colours and the fonts, and you add three sections.
+The first picture is Commera Standard. The second is the Diwali theme, before the client touches it. You change the hero, the colours and the fonts, and you add three sections.
 
 ## Sections and layouts
 
@@ -33,9 +33,9 @@ So the work is split in two:
 
 ## Theme editor
 
-This is how the theme editor looks, here with Commera Starter open. The page's sections are on the left, the preview is in the middle, and the settings of the chosen section are on the right. Your client makes all their changes here.
+This is how the theme editor looks, here with Commera Standard open. The page's sections are on the left, the preview is in the middle, and the settings of the chosen section are on the right. Your client makes all their changes here.
 
-<img src="../images/commera-01-what-you-will-build-theme-editor-dark-ead57218.png" alt="The theme editor in dark mode with Commera Starter open: the section list on the left, the store preview in the middle and the Hero settings on the right" width="944">
+<img src="../images/section-theme-theme-editor.png" alt="The theme editor with Commera Standard open: the section list on the left, the store preview in the middle and the Hero settings on the right" width="944">
 
 ## What you need
 
@@ -45,14 +45,14 @@ This is how the theme editor looks, here with Commera Starter open. The page's s
 
 ## What you will do
 
-1. [Get the starter theme](get-the-starter-theme.md): make an app and a copy of Commera Starter called Diwali.
+1. [Get the starter theme](get-the-starter-theme.md): make an app and a copy of Commera Standard called Diwali.
 2. [Change a section](change-a-section.md): change the hero, and set the Diwali colours and font.
 3. [Add sections](add-sections.md): add a sale banner, some offer tiles and a row of sale products.
 4. [Hand it to your client](hand-it-to-your-client.md): the client opens the editor and makes it theirs.
 5. [Ship it](ship-it.md): move the theme to another site.
 
 :::note[A copy does not get updates]
-Your Diwali theme is a copy. Later fixes to Commera Starter do not reach it.
+Your Diwali theme is a copy. Later fixes to Commera Standard do not reach it.
 :::
 
 ## Next steps

@@ -1,65 +1,75 @@
 ---
 title: "Set up shipping"
 ---
-Connect a carrier and choose the delivery options shoppers see at checkout.
+Choose how you deliver, what you charge, and if customers can collect from your shop.
 
-## Before you start
+Meera offers two ways to deliver. Standard Delivery costs ₹99, and is free from ₹999. Express Delivery costs ₹199.
 
-Finish [Welcome to Commera](welcome.md) so you know your way around the dashboard. You do not need a payment gateway connected first.
+## Add a delivery service
 
-## Steps
+1. Click your store name at the top left, click **Settings**, then **Shipping**.
 
-1. Open **Settings**, then go to **Selling > Shipping**. You will land on the **Shipping** panel: "Carriers this store books with. Each quotes its own rates at checkout."
+2. Under **Offline**, click **Add Offline service**. Use this when you deliver yourself or with a local courier.
 
-   <img src="../images/commera-shipping-01-shipping-panel-carriers-9cde2699.png" alt="The shipping panel with the Shiprocket and AfterShip carrier cards" width="944">
+3. Type the name customers will see, who delivers it, and how long it takes. You cannot change the name later.
 
-2. Each carrier card has a logo, a short blurb, an on/off switch, and a button that reads **Add keys** or **Configure**. Turn on the switch for the carrier you want to book with, then click its **Add keys** (or **Configure**) button and fill in the keys the carrier asks for. See the [BWH Shipping docs](https://docs.bwh.tech/bwh-shipping) for where to find each carrier's keys.
+4. Click **Add**.
 
-3. Scroll down to **Delivery options**: "What shoppers pick at checkout." This list is where you decide what shoppers actually see, and it works two ways: use the **Import from carrier** dropdown to pull in the delivery services a connected carrier already offers, or click **+ Add option** to build your own.
+![Adding Express Delivery](../images/setup-shipping-add-service.png)
 
-   <img src="../images/commera-shipping-02-delivery-options-list-9215e0b5.png" alt="The delivery options list with its header and rows" width="960">
+## Set the price
 
-4. If you add your own, the **Add a delivery option** dialog opens: "What shoppers pick at checkout, and what it costs them." Fill in **Name at checkout**, an optional **Description**, the **Provider** (pick the carrier this option ships with, the one you connected above), and its pricing. Click **Add**.
+A new service has no price yet, so customers cannot see it.
 
-   <img src="../images/commera-shipping-03-add-option-dialog-86344c53.png" alt="The Add a delivery option dialog with the Name at checkout field" width="960">
+1. Next to the new service, click **Add to rule**.
 
-:::caution[The name at checkout cannot be changed]
-Once you save a delivery option, its **Name at checkout** is locked in. Get the wording right the first time, since shoppers will see it exactly as typed.
-:::
+   ![Express Delivery, not yet visible to customers](../images/setup-shipping-add-to-rule.png)
 
-5. Turn each option's toggle on or off to control whether shoppers see it at checkout. The header shows a running count, such as "8 of 8 on".
+2. In **Charge**, type the price. Keep **Order total from** at **0** to use this price for every order.
 
-6. Optional: to offer store pickup, click the **Pickup locations** tab. Turn on **Store pickup**: "Let shoppers collect their order from a warehouse instead of having it delivered." Below it is a list of your warehouses, each with its own toggle.
+3. Click **Add**.
 
-   <img src="../images/commera-shipping-04-pickup-locations-panel-9146efd0.png" alt="The pickup locations panel with the Store pickup toggle and warehouse rows" width="960">
+![Setting ₹199 for Express Delivery](../images/setup-shipping-add-rule.png)
 
-7. A warehouse without an address shows **Add address** and the caption "Needs an address — hidden at checkout". Click **Add address** (or **Edit address** on a warehouse that already has one) to fill in the pickup address shoppers will see.
+To make delivery free on bigger orders, click **Add row** and choose the same service. Meera has a second row for Standard Delivery, with **Order total from** set to 999 and **Charge** set to 0.
 
-   <img src="../images/commera-shipping-05-pickup-address-form-0113d028.png" alt="The pickup address form with name, address, city, state and phone fields" width="976">
+![Both services with their prices](../images/setup-shipping-shipping-settings.png)
 
-   Click **Save** at the top of the panel.
+## Let customers collect from your shop
 
-:::note[Ask your administrator]
-Pickup locations come from your warehouses, and new warehouses are set up in your books, not in this panel. Ask your administrator to add one before it can appear here.
-:::
+This part is optional.
+
+1. In **Settings**, click **Pickup locations**, then turn on **Store pickup**.
+
+2. Turn on the place where customers can collect.
+
+3. Click **Add address**, fill in the address and phone number, and check the pin on the map.
+
+   ![The pickup address for Meera's shop](../images/setup-shipping-pickup-address.png)
+
+4. Click **Save**.
+
+![Store pickup turned on](../images/setup-shipping-pickup-locations.png)
+
+A place without an address is hidden at checkout.
+
+## Use Shiprocket or AfterShip
+
+If you have an account with one of them, click **Connect** next to its name and fill in your account details. See the [BWH Shipping docs](https://docs.bwh.tech/bwh-shipping) to find them.
 
 ## Check it worked
 
-Back on the **Delivery options** list, the options you turned on show as switched on. At checkout, once a shopper saves their address, each option appears under **Delivery Method** with its price:
+Add a product to your cart, go to checkout and type an address. Your services show under **Delivery option** with their prices.
 
-<img src="../images/commera-shipping-06-checkout-delivery-ef96b6c7.png" alt="Checkout Delivery Method list with one option per delivery option" width="405">
+![Both delivery options at checkout](../images/setup-shipping-checkout-options.png)
 
-Try it yourself on [Place a test order](test-order.md).
+If you turned on pickup, customers also see **Ship** and **Pick up**.
 
 ## Good to know
 
-:::tip[Mix imported and custom options]
-You can import delivery options from a connected carrier and add your own alongside them. Shoppers see whatever is turned on, regardless of where it came from.
-:::
+**Check a price quickly.** At the top of the **Shipping** page, open **Test delivery rate**. Check the **Country** and **Weight (kg)**, type the order amount in **Subtotal**, and click **Check rate**. This does not include Shiprocket or AfterShip prices.
 
-:::note[Turning an option off]
-Turning an option's toggle off hides it from checkout immediately, but keeps it saved so you can turn it back on later.
-:::
+**Stop offering a service.** Turn off the switch next to it. You do not have to delete it.
 
 ## Next
 

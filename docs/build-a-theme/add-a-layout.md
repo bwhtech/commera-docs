@@ -28,10 +28,10 @@ Create `acme_theme/themes/acme/components/theme_layout.html`:
 {% block chrome_top %}
 	{% block site_header %}
 	<header class="acme-header">
-		<a class="acme-brand" href="/{{ frappe.lang or 'en' }}">{{ brand_logo(css_class="acme-logo") }}</a>
+		<a class="acme-brand" href="{{ url('/') }}">{{ brand_logo(css_class="acme-logo") }}</a>
 		<nav class="acme-nav">
-			<a href="/{{ frappe.lang or 'en' }}/products">{{ _("Shop") }}</a>
-			<a href="/{{ frappe.lang or 'en' }}/cart">
+			<a href="{{ url('/products') }}">{{ _("Shop") }}</a>
+			<a href="{{ url('/cart') }}">
 				{{ _("Cart") }} (<span x-text="$store.cart.items.length">0</span>)
 			</a>
 		</nav>
@@ -42,13 +42,15 @@ Create `acme_theme/themes/acme/components/theme_layout.html`:
 {% block chrome_bottom %}
 	{% block site_footer %}
 	<footer class="acme-footer">
-		<p>&copy; {{ frappe.utils.nowdate()[:4] }} {{ app_name }}</p>
+		<p>&copy; {{ frappe.utils.nowdate()[:4] }} {{ shop_name }}</p>
 	</footer>
 	{% endblock %}
 {% endblock %}
 ```
 
-`components/base.html` is not in your theme. Commera finds it in the parent theme, Shop Base Theme. The same is true for `components/macros/branding.html`, which has the `brand_logo()` macro.
+`components/base.html` is not in your theme. Commera finds it in the parent theme, Shop Base Theme. The same is true for `components/macros/branding.html`, which has the `brand_logo()` macro. The macro shows the **App Logo** from Desk's **Website Settings**, or the **App Name** when there is no logo.
+
+`url()` adds the language to a link, such as `/ar/products`, when the store has more than one language. Do not write `/en` in a link by hand.
 
 The cart count reads `$store.cart`. Shop Base Theme loads that Alpine store on every page, so your layout does not load it.
 

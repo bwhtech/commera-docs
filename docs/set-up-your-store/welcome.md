@@ -1,41 +1,42 @@
 ---
 title: "Welcome to Commera"
 ---
-Commera is your online store and the dashboard you use to run it. From one place you add products, take orders, connect the way you get paid, and see how the store is doing. This guide walks you through setting it up, one piece at a time.
+Commera is your online store, and the dashboard you use to run it. Here you add products, take orders, get paid and see how your store is doing.
 
-## Open the dashboard
+This guide follows Meera, who sells clothes from her shop in Jagdalpur, Bastar. You set up your store the same way she does, one step at a time.
 
-Go to `/commera/` on your store's domain and sign in. You land on **Overview**, the page with your store's headline numbers.
+## Open your dashboard
+
+Go to **/commera** on your store's address, for example `yourstore.com/commera`, and sign in. You land on **Home**.
+
+![The Home page of Meera's store](../images/setup-welcome-home.png)
+
+A new store is private, so only you can see it. **Set up your store** lists the steps you still have to do. After you open your store, **Home** also shows your sales and the orders waiting to ship.
 
 ## Find your way around
 
-The sidebar is split into three groups.
+The menu on the left has three parts:
 
-- The top group has no heading: **Overview**, **Search**, **Orders**, **Customers**, **Analytics**.
-- **Catalog**: **Products**, **Collections**, **Attributes**.
-- **Storefront**: **Theme**, **Navigation**, **Pages**, **Reviews**.
+- **The top part** is for daily work: **Home**, **Search**, **Flow**, **Orders**, **Customers**, **Discounts**, **Automations** and **Analytics**.
+- **Catalog** is for what you sell: **Products**, **Stock**, **Collections** and **Options**.
+- **Storefront** is for how your store looks: **Themes**, **Menus**, **Info Pages**, **Translations** and **Reviews**.
 
-<img src="../images/commera-welcome-03-sidebar-groups-44c91ccc.png" alt="Sidebar with the three groups boxed: primary, Catalog and Storefront" width="239">
+Click your store name at the top left to open the store menu.
 
-:::tip[Search shortcut]
-Press **⌘+K** (or **Ctrl+K** on Windows) from anywhere in the dashboard to jump straight to **Search** instead of clicking the sidebar.
-:::
+![The store menu](../images/setup-welcome-store-menu.png)
 
-At the top of the sidebar is a switcher showing your store name and theme name, for example **"Commera" / "Summer"**. Click it to open the account menu: **Settings**, **Appearance**, **View storefront**, **Log out**.
+- **Settings** has your store details, payments, shipping and checkout.
+- **View storefront** opens your store the way a customer sees it.
 
-<img src="../images/commera-welcome-04-account-menu-dd22b9eb.png" alt="Account menu open under the store switcher, showing Settings, Appearance, View storefront and Log out" width="239">
+## Set up your store in this order
 
-Use **View storefront** any time you want to see the store the way a shopper does, and **Settings** for details like your store name, contact information and currency.
+1. [Add your first product](first-product.md)
+2. [Connect a payment gateway](payments.md)
+3. [Set up shipping](shipping.md)
+4. [Pick a theme](theme.md)
+5. [Place a test order](test-order.md)
+6. [Before you launch](before-launch.md)
 
-## What's in this section
+## Next
 
-Set up your store in this order:
-
-1. [Add your first product](first-product.md): create one sellable product with a price, sizes and a photo.
-2. [Connect a payment gateway](payments.md): turn on an online gateway or cash on delivery so you can get paid.
-3. [Set up shipping](shipping.md): connect a carrier and choose the delivery options shoppers see.
-4. [Pick a theme](theme.md): choose a theme and adjust its settings.
-5. [Place a test order](test-order.md): buy your own product end to end and see it land in Orders.
-6. [Before you launch](before-launch.md): a short checklist to run through before you share the store.
-
-Next: [Add your first product](first-product.md).
+[Add your first product](first-product.md)

@@ -1,7 +1,7 @@
 ---
 title: "Step 11: Add a Qikink orders page"
 ---
-In this step, you give your plugin its own page in `/commera`. The page lists every order sent to Qikink, with its Qikink status, Purchase Order and shipment. A **Sync now** button runs the status sync on demand. The page gets a sidebar row with your plugin's icon.
+In this step, you give your plugin its own page in `/commera`. The page lists every order sent to Qikink, with its Qikink status, Purchase Order and shipment. A **Sync now** button runs the status sync on demand. The page gets its own sidebar row.
 
 Code for this step: [feat: list qikink orders on their own page with a sync action](https://github.com/Rl0007/commera_qikink/commit/e18aee9)
 
@@ -23,7 +23,7 @@ The build reads the source tree. A page folder that you rename but do not delete
 
 ## 2. Read the sent orders
 
-Create `commera_qikink/order_list.py`. One query reads a page of sent orders, their Purchase Order and the total count. The Shipping Request join runs only when bwh_shipping is installed.
+Create `commera_qikink/order_list.py`. One query reads a page of sent orders, their Purchase Order, their shipment status and the total count. The linked commit reads the older Shipping Request. The code on this page reads **Shipment**, which Commera uses now.
 
 ```python
 import frappe
@@ -37,10 +37,13 @@ MAX_PAGE_LENGTH = 100
 def get_sent_orders(start: int = 0, page_length: int = 20) -> dict:
 	sales_order = frappe.qb.DocType("Sales Order")
 	purchase_order_item = frappe.qb.DocType("Purchase Order Item")
+	shipment = frappe.qb.DocType("Shipment")
 	query = (
 		frappe.qb.from_(sales_order)
 		.left_join(purchase_order_item)
 		.on((purchase_order_item.sales_order == sales_order.name) & (purchase_order_item.docstatus == 1))
+		.left_join(shipment)
+		.on((shipment.custom_sales_order == sales_order.name) & (shipment.docstatus < 2))
 		.select(
 			sales_order.name,
 			sales_order.customer_name,
@@ -48,6 +51,7 @@ def get_sent_orders(start: int = 0, page_length: int = 20) -> dict:
 			sales_order.commera_qikink_status.as_("status"),
 			functions.Max(purchase_order_item.parent).as_("purchase_order"),
 			sales_order.commera_qikink_sent_at.as_("sent_on"),
+			functions.Max(shipment.custom_shipment_status).as_("shipment_status"),
 			analytics.Count("*").over().as_("total"),
 		)
 		.where((sales_order.docstatus == 1) & (sales_order.commera_qikink_order_number.isnotnull()))
@@ -57,17 +61,6 @@ def get_sent_orders(start: int = 0, page_length: int = 20) -> dict:
 		.limit(min(cint(page_length) or 20, MAX_PAGE_LENGTH))
 		.offset(cint(start))
 	)
-	if "bwh_shipping" in frappe.get_installed_apps():
-		shipping_request = frappe.qb.DocType("Shipping Request")
-		query = (
-			query.left_join(shipping_request)
-			.on(
-				(shipping_request.ref_doctype == "Sales Order")
-				& (shipping_request.ref_docname == sales_order.name)
-				& (shipping_request.docstatus < 2)
-			)
-			.select(functions.Max(shipping_request.status).as_("shipment_status"))
-		)
 
 	rows = query.run(as_dict=True)
 	total = rows[0].total if rows else 0
@@ -186,19 +179,17 @@ Follow these rules for the icon:
 - Use real colors that read on a light and a dark sidebar. Commera shows the file as it is. A `currentColor` draws black.
 - Keep it a plain SVG under 20 kB, with no `<script>` and no `on*` attributes. The build refuses anything else.
 
-This logo is the default for every entry your plugin adds, such as its settings tab. An entry with its own `icon`, like this page's `printer`, shows that one instead. The **Qikink** group in the sidebar shows the logo, because the **Settings** row from `commera/plugin.config.ts` sits next to this page. The **Qikink orders** row inside it shows `printer`.
+This logo is the default for every entry your plugin adds, such as its settings tab. An entry with its own `icon`, like this page's `printer`, shows that one instead. A plugin with only one page shows that page's icon on its sidebar group too, so both the **Qikink** group and the **Qikink orders** row show `printer`. Leave `icon` out of the page and the sidebar shows your logo.
 
 ## Check it works
 
 1. Run `bench build --app commera_qikink`.
-2. Reload `/commera`. The sidebar shows a **Qikink** group with **Qikink orders**, with your icon, and **Settings**.
-3. Click it. The list shows each sent order, for example `SAL-ORD-2026-00077`, `SAL-ORD-2026-00075` and `SAL-ORD-2026-00080`. **Sent** shows the order's **Sent to Qikink At** time, or a dash when that field is empty.
+2. Reload `/commera`. The sidebar shows a **Qikink** group with **Qikink orders** and **Settings**.
+3. Click **Qikink orders**. The list shows each sent order, for example `ORD-01010`, `ORD-01011` and `ORD-01012`. **Sent** shows the order's **Sent to Qikink At** time, or a dash when that field is empty.
 4. Click **Sync now**. The toast shows "Updated … orders from Qikink".
-5. Switch to dark mode. The icon and the list stay readable.
+5. Open **Settings**. Under **Installed plugins**, the **Qikink** tab shows your logo.
 
-<img src="../images/commera-qk-orders-page-522878ad.png" alt="The Qikink orders page with the sidebar row, the Sync now button and three sent orders" width="1440">
-
-<img src="../images/commera-qk-sidebar-icon-dark-81eae70f.png" alt="The sidebar row with the Qikink icon in dark mode" width="420">
+![The Qikink orders page with the sidebar group, the Sync now button and John Mathew's orders](../images/plugin-orders-page.png)
 
 ## Next steps
 

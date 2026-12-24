@@ -18,9 +18,9 @@ These are the problems that theme authors hit most often. Each row gives what yo
 
 | What you see | Why | Fix |
 | --- | --- | --- |
-| The home page of a child of Summer Theme fails with HTTP 500. Other pages work. | `shop_theme_config()` reads the active theme's **Theme Settings**, not the parent's. Summer Theme's home sections need its settings. | Set the child's **Theme Settings** to `Summer Theme Settings`. |
+| The home page of a new child theme shows "Welcome to" and the theme's name, not the parent's home page | Commera adds a sample home page to every new theme, and it replaces the parent's | Delete the sample files. See [Step 5: Override a theme](../build-a-theme/override-a-theme.md). |
 | The page prints `{{ app_name }}` as text | A macro was imported without context, so it cannot see the page variables | Import it `with context`: `{% from "components/macros/branding.html" import brand_logo with context %}`. |
-| Your copy of a `templates/...` file has no effect | Only `components/...` and `pages/...` paths go through the theme chain | Import from a `components/...` path, or copy the page that uses the core file. Do not put the copy in your app's `templates/` folder. That replaces Commera's file for every theme on the site. |
+| Your copy of a `templates/...` file has no effect | Only `components/...`, `pages/...`, `sections/...` and `layouts/...` paths go through the theme chain | Import from a `components/...` path, or copy the page that uses the core file. Do not put the copy in your app's `templates/` folder. That replaces Commera's file for every theme on the site. |
 | A page shows the old theme, or a core page | No theme in the chain has the file in **Template Path**, so Commera's core page serves the URL | Check the file path against the **Themed Routes** row. |
 | `/en/about` returns "not found" with `pages/about.html` in your theme | Dynamic pages include the language in the path | Move the file to `pages/en/about.html`, and add `pages/ar/about.html`. Tick **Enable Dynamic Pages**. |
 | A controller fails with `ImportError` on a relative import | Commera loads a controller from its file path, not as a module of your app | Use absolute imports, such as `from acme_theme.utils import ...`. |

@@ -1,7 +1,7 @@
 ---
 title: "Step 9: Keep status in sync"
 ---
-In this step, your plugin reads each open order's status from Qikink every hour. When Qikink reports an AWB, your plugin records a shipment on the order. When Qikink reports **Delivered**, your plugin marks the drop-ship Purchase Order as delivered. Commera then moves the order to Shipped and Delivered, and the shopper sees the tracking link.
+In this step, your plugin reads each open order's status from Qikink every hour. When Qikink reports an AWB, your plugin records a shipment on the order. When Qikink reports **Delivered**, your plugin marks the drop-ship Purchase Order as delivered. Commera then moves the order to Shipped and Delivered, and the shopper sees the new stage on the order page.
 
 Code for this step: [feat: keep qikink status and shipments in sync](https://github.com/Rl0007/commera_qikink/commit/a72457a). Later tidied in [refactor: call frappe's request helpers directly and parse replies with parse_json](https://github.com/Rl0007/commera_qikink/commit/4900622) and [refactor: use frappe utilities across the app](https://github.com/Rl0007/commera_qikink/commit/a8fa754). The code on this page is the tidied version.
 
@@ -24,12 +24,6 @@ sequenceDiagram
 - `sync_open_orders`, an hourly job.
 - A **Refresh Qikink status** action for one order.
 - `deliver_drop_ship_order`, which marks the Purchase Order as delivered.
-
-:::caution[Partner shipments need a recent bwh_shipping]
-
-`record_shipment` without a shipping provider needs a bwh_shipping release with partner shipments. Older releases require a provider on each Shipping Request.
-
-:::
 
 ## 1. Page through Qikink's orders
 
@@ -54,7 +48,7 @@ Qikink returns 10 orders a page, newest first. Stop reading pages when every ope
 
 ## 2. Save the status and the shipment
 
-Create `commera_qikink/order_status.py`. Map Qikink's courier statuses to Shipping Request statuses. The commit has the full table.
+Create `commera_qikink/order_status.py`. Map Qikink's courier statuses to Commera's shipment statuses. The commit has the full table.
 
 ```python
 import frappe
@@ -102,11 +96,11 @@ def save_order(sales_order: str, qikink_order: dict):
 		deliver_drop_ship_order(sales_order)
 ```
 
-`record_shipment` without a `provider` records a partner shipment. It makes or updates the order's Shipping Request, keyed on the AWB. It makes no Delivery Note. Commera then moves the order status and fires `order_fulfilled` and `order_delivered`. The shopper's order page shows the carrier, the AWB and a **Track your parcel** link.
+`record_shipment` without a `provider` records a shipment that someone else booked. It makes or updates a **Shipment** for the order, keyed on the AWB. It makes no Delivery Note. Commera then moves the order status and fires `order_fulfilled` and `order_delivered`. The shopper's order page moves to **Shipped**, then **Delivered**. A theme can also show the carrier, the AWB and the tracking link: `get_order_tracking` returns them.
 
 :::tip
 
-Call `record_shipment` again with the same AWB to move the status forward. The status never moves back. A different AWB makes a second Shipping Request.
+Call `record_shipment` again with the same AWB to move the status forward. Commera ignores a step back, except after a failed delivery attempt or a hold. A different AWB makes a second Shipment.
 
 :::
 
@@ -271,12 +265,12 @@ from unittest.mock import patch
 from commera_qikink import order_status
 
 fake_order = {
-	"number": "654367_202600077",
+	"number": "654367_01010",
 	"status": "Picked Up",
 	"shipping": {
-		"awb": "TESTAWB0077",
+		"awb": "36120410057731",
 		"courier_provider_name": "Delhivery",
-		"tracking_link": "https://courierupdates.com/?awb=TESTAWB0077",
+		"tracking_link": "https://example.com/track/36120410057731",
 	},
 }
 
@@ -288,13 +282,11 @@ frappe.db.commit()
 
 1. Run the snippet. Open the order in `/commera`. The **Qikink** card shows **Picked Up** and a shipment row with a **Track** link. The order reads **Shipped**.
 2. Run it again with `"status": "Delivered"` and the same AWB. The order reads **Delivered**, and the Purchase Order shows 100% received.
-3. Open the order on the storefront as the shopper. **Delivery Tracking** shows the carrier, the AWB and **Track your parcel**.
+3. Open the order on the storefront as the shopper. The progress bar reads **Delivered**.
 
-<img src="../images/commera-qk-order-card-delivered-5e56fcf7.png" alt="The Qikink card with status Delivered. The second shipment row, Delhivery · Delivered, has the Track link" width="343">
+![The Qikink card with status Delivered, and the Delhivery shipment with its Track link](../images/plugin-order-card-delivered.png)
 
-The card lists every shipment of the order. In this shot, the first row is an earlier In Transit test shipment. The row that this step made is the second one, **Delivered**.
-
-<img src="../images/commera-qk-shopper-tracking-2b883443.png" alt="The shopper&#x27;s order page with Delivery Tracking, the AWB and Track your parcel" width="1038">
+The card has one row for each shipment of the order. This order went out in one parcel.
 
 ## Next steps
 
