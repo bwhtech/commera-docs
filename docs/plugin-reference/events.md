@@ -39,12 +39,12 @@ The first part of the dotted path must be your app's name. Commera uses it to fi
 | --- | --- | --- |
 | `id` | `str` | A stable ID. It is the same on each retry and on each repeat delivery |
 | `name` | `str` | The event name, for example `order_paid` |
-| `reference_doctype` | `str` | `Sales Order` for order events, `Item` for product and stock events |
+| `reference_doctype` | `str` | `Sales Order` for order events, `Item` for product and stock events. See the tables below for the others |
 | `reference_name` | `str` | The name of the reference document |
 | `data` | `dict` | The event data, see below. `{}` when there is no data |
 | `created_at` | `datetime` | When Commera recorded the event |
 
-The `id` of an order event is `<order>-<event>`, for example `SAL-ORD-2026-00010-order_placed`. An order event that can occur more than one time adds a key: `<order>-<event>-<key>`. A product or stock event is `<event>-<key>`. The item code is not in the `id`, so use `event.reference_name`.
+The `id` of an order event is `<order>-<event>`, for example `ORD-01010-order_placed`. An order event that can occur more than one time adds a key: `<order>-<event>-<key>`. A product or stock event is `<event>-<key>`. The item code is not in the `id`, so use `event.reference_name`.
 
 ## Order events
 
@@ -56,9 +56,12 @@ Commera fires order events only for store orders. A store order is a Sales Order
 | `order_paid` | Gateway orders: right after `order_placed`. COD orders: when the order is fully billed and every invoice is paid | Once |
 | `order_cancelled` | The Sales Order is cancelled, from the storefront, the dashboard or Desk | Once |
 | `order_fulfilled` | The order status changes to Shipped, Delivered, Partially Returned or Returned, whichever comes first | Once |
+| `order_shipment_dispatched` | A shipment of the order leaves the store | Once per Shipment |
 | `order_delivered` | The order status changes to Delivered | Once |
 | `order_returned` | The order status changes to Partially Returned or Returned | Once per status |
 | `order_refunded` | A refund Payment Entry for the order is submitted | Once per Payment Entry |
+| `order_updated` | A submitted order is saved, or its order status changes | Each time |
+| `discount_used` | The order is placed with a discount | Once per discount and code |
 
 :::note[A free order is never paid]
 
@@ -85,15 +88,19 @@ Every order event carries a snapshot of the order, taken when the event fires.
 
 `order_returned` adds `status` (`Partially Returned` or `Returned`) and `partial` (`True` for Partially Returned).
 
+`order_shipment_dispatched` adds `shipment` (the Shipment name), `carrier`, `awb`, `tracking_url` and, when the shipment lists them, `line_items`.
+
+`order_updated` adds `status`, the order status. `discount_used` adds `discount` (the Commera Discount name), `code` (empty for an automatic discount) and `amount`.
+
 The snapshot can be old when your handler runs. For current values, call `get_order`.
 
 ### When fulfilment events fire
 
-Commera sets the order status from the order's Delivery Notes and Shipping Requests.
+Commera sets the order status from the order's Delivery Notes and Shipments.
 
 - A shipment status of Pickup Scheduled, In Transit, Out For Delivery, Undelivered or Lost sets Shipped. Commera fires `order_fulfilled`.
 - A shipment status of Delivered sets Delivered. Commera fires `order_fulfilled`, then `order_delivered`.
-- With no Shipping Request, a submitted Delivery Note sets Delivered.
+- With no Shipment, a submitted Delivery Note sets Delivered, or Shipped when staff marked the package as shipped in `/commera`. If the store still has lines to deliver, the order is Partially Shipped, and no fulfilment event fires.
 - A drop-ship line (**Supplier delivers to Customer**) counts as delivered when its Purchase Order is received. An order with both kinds of lines moves only as far as its slower part.
 - A return Delivery Note for part of the delivered quantity sets Partially Returned. For all of it, Returned. Commera fires `order_returned`.
 - A shipment status of RTO sets Returned, and `order_returned` has `partial` set to `False`.
@@ -125,6 +132,17 @@ These events fire only for items that are on the storefront.
 A new product fires nothing until you publish it. `changed` tells you what to read again, not the new values.
 
 Commera records these events only when at least one plugin handles them.
+
+## Cart and storefront events
+
+| Event | When it fires | Reference document | `event.data` |
+| --- | --- | --- | --- |
+| `cart_created` | A shopper's cart is created. Most guest carts never reach checkout | The `Commera Cart` | `user` |
+| `collection_updated` | A collection is added, edited or removed | The collection | `{}` |
+| `page_updated` | An info page is added, edited or removed | The `Shop Web Page` | `route` |
+| `menu_updated` | The menu, the footer or the store settings change | `Commera Settings` | `{}` |
+
+The storefront events fire one time per record for each transaction. Commera records these events, and `order_updated`, only when an app handles them.
 
 ## Delivery rules
 

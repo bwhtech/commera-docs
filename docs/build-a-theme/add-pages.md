@@ -60,7 +60,7 @@ Create `acme_theme/themes/acme/components/macros/product_card.html`:
 
 ```jinja
 {% macro product_card(product) %}
-<a class="acme-card" href="/{{ frappe.lang or 'en' }}/products/{{ product.route }}">
+<a class="acme-card" href="{{ url('/products/' ~ product.route) }}">
 	<img src="{{ product.image or '/assets/commera/themes/shop_base_theme/images/placeholder.svg' }}" alt="{{ product.item_name }}" loading="lazy">
 	<span class="acme-card-title">{{ product.item_name }}</span>
 	<span class="acme-price">{{ get_currency_symbol() }}{{ frappe.utils.fmt_money(product.sale_price or 0, precision=2) }}</span>
@@ -80,9 +80,9 @@ Create `acme_theme/themes/acme/pages/index.html`:
 
 {% block body %}
 <section class="acme-hero">
-	<h1>{{ _("Welcome to {0}").format(app_name) }}</h1>
+	<h1>{{ _("Welcome to {0}").format(shop_name) }}</h1>
 	<p>{{ acme_tagline }}</p>
-	<a class="acme-button" href="/{{ frappe.lang or 'en' }}/products">{{ _("Shop all products") }}</a>
+	<a class="acme-button" href="{{ url('/products') }}">{{ _("Shop all products") }}</a>
 </section>
 
 <section class="acme-section">

@@ -1,13 +1,13 @@
 ---
 title: "Step 1: Create the theme"
 ---
-In this step, you create the `acme_theme` app and the **Acme** theme record. At the end, Commera has made the empty theme folders in your app.
+In this step, you create the `acme_theme` app and the **Acme** theme record. At the end, Commera has made the theme folders in your app.
 
 ## What you'll build
 
 - The `acme_theme` Frappe app, installed on your site
 - The **Acme** Shop Theme record, with Shop Base Theme as its parent
-- The empty `themes/acme/` and `public/themes/acme/` folders in your app
+- The `themes/acme/` and `public/themes/acme/` folders in your app, with a small sample home page
 
 ## 1. Create a Frappe app
 
@@ -45,6 +45,7 @@ In this guide, file paths start at the app's repository root, `apps/acme_theme/`
     | Field | Value |
     | --- | --- |
     | Theme Name | `Acme` |
+    | Theme Type | `Classic` |
     | Module | `Acme Theme`. Change it from the default, `Shop Themes`. |
     | Is Standard | Ticked |
     | Parent Theme | `Shop Base Theme` |
@@ -53,7 +54,15 @@ In this guide, file paths start at the app's repository root, `apps/acme_theme/`
 
 4. Click **Save**.
 
-<img src="../images/commera-create-theme-new-shop-theme-form-36e1a31e.png" alt="The new Shop Theme form with Theme Name, Module, Is Standard and Parent Theme filled in" width="720">
+<img src="../images/theme-new-shop-theme-form.png" alt="The new Shop Theme form with Theme Name, Theme Type, Module, Is Standard and Parent Theme filled in" width="944">
+
+**Classic** means that the pages are written in code, as in this guide. To build a theme from sections that the merchant can move around, choose **Sections**, and follow [Build a section theme](../build-a-section-theme/what-you-will-build.md).
+
+:::tip[If the form still says Not Saved]
+
+The save writes Python files, and `bench start` restarts the server when it sees them. If the form still says **Not Saved** after a few seconds, click **Save** again.
+
+:::
 
 A theme name can have letters, digits, spaces, `-` and `_`. Commera makes the folder name from it: `Acme` becomes `acme`, and `Acme Catalog` becomes `acme_catalog`.
 
@@ -75,19 +84,22 @@ Commera writes the record to your app only when **Is Standard** is ticked. Witho
 
 After the save, the form shows the theme name as its title, and the **Theme Name** field is no longer on the form.
 
-<img src="../images/commera-create-theme-acme-shop-theme-form-b4b6a39e.png" alt="The saved Acme record with Module, Parent Theme and Is Standard" width="720">
+<img src="../images/theme-acme-shop-theme-form.png" alt="The saved Acme record with Theme Type, Module, Is Standard and Parent Theme" width="944">
 
 ## 3. Look at the folders
 
-The save made these folders, all empty, in your app:
+The save made these folders and files in your app:
 
 ```
 acme_theme/
 ├── themes/acme/
+│   ├── README.md
 │   ├── components/
-│   │   ├── includes/
+│   │   ├── includes/header.html
 │   │   └── macros/
 │   ├── pages/
+│   │   ├── index.html
+│   │   └── index.py
 │   └── styles/
 ├── public/themes/acme/
 │   ├── images/
@@ -95,7 +107,7 @@ acme_theme/
 └── acme_theme/shop_theme/acme/acme.json
 ```
 
-<img src="../images/commera-create-theme-scaffolded-folders-b3951473.png" alt="The tree of the scaffolded folders" width="680">
+`header.html`, `index.html` and `index.py` are a small sample home page, so the theme shows something straight away. You replace the two `index` files in [Step 3: Add pages](add-pages.md). Acme does not use `header.html`, so you can delete it.
 
 | Folder | What goes in it |
 | --- | --- |
@@ -105,7 +117,7 @@ acme_theme/
 | `acme_theme/public/themes/acme/` | CSS, scripts, images and fonts that the browser loads |
 | `acme_theme/acme_theme/shop_theme/acme/acme.json` | The theme record. `bench migrate` imports it on other sites. |
 
-Git does not keep empty folders. That is not a problem: Commera needs only the folders that hold files.
+Git does not keep the empty folders. That is not a problem: Commera needs only the folders that hold files.
 
 ## Next steps
 

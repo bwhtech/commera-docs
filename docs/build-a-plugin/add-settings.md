@@ -71,7 +71,9 @@ Build the plugin with `bench build --app commera_qikink`, or keep `yarn dev` run
 5. Make sure that **Sandbox** is on.
 6. In the sidebar, **Qikink** is now a group that holds the starter page and **Settings**. Click **Settings**: this tab opens.
 
-<img src="../images/commera-qikink-settings-tab-586f3324.png" alt="The Qikink tab in Commera settings" width="920">
+![The Qikink tab in Commera settings](../images/plugin-settings-tab.png)
+
+Your tab shows the placeholder logo until you replace it in step 11.
 
 :::note[Buying Price List is already filled in]
 

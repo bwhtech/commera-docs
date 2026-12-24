@@ -92,26 +92,26 @@ Then restart the bench. On a development bench, stop `bench start` and run it ag
 
 ## Check it works
 
-1. In `/commera`, open the product from step 4 and click **More actions** (the three dots next to **Save**) **> Set Qikink SKUs**.
+1. In `/commera`, open the product from step 4 and click **More actions** (the three dots at the top right) **> Set Qikink SKUs**.
 2. Clear the SKU of one size, for example L, and click **Save SKUs**. The card shows that size as "Not mapped".
-3. Open your storefront at `/en/` and log in as a shopper.
-4. Open the product, choose size L and click **Add to Cart**.
-5. Go to checkout. Fill in the address, choose a payment method and accept the terms.
-6. Click **Place Order**. A toast shows "Ccs Tee L can't be ordered right now. Please remove it from your cart to check out." Commera makes no order and opens no payment.
+3. Open your storefront at `/` and log in as a shopper.
+4. Open the product, choose size L and click **Add to cart**.
+5. Go to checkout. Fill in the address, click **Continue**, then choose a delivery option and **Cash on Delivery**. With an online payment method, the button in the next step reads **Pay** and the amount.
+6. Click **Place order**. A red message above the button shows "Classic Cotton T-Shirt - White - L can't be ordered right now. Please remove it from your cart to check out." Commera makes no order and opens no payment.
 
-<img src="../images/commera-qikink-checkout-refusal-6970273d.png" alt="The checkout refusal toast in the storefront" width="489">
+![The refusal in red above the Place order button at checkout](../images/plugin-checkout-refused.png)
 
 7. Remove size L from the cart, add size S and place the order again. Checkout continues.
 
-:::caution[The shopper sees the refusal only at Place Order]
+:::caution[The shopper sees the refusal only at Place order]
 
-Commera calls `validate_cart` when the shopper starts checkout and when a cash on delivery order is confirmed. It does not call it when the shopper adds to cart or edits the cart. The cart page, the address step and **Continue** all pass, and the shopper sees your message as a toast after the last click. Write a message that tells the shopper what to remove.
+Commera calls `validate_cart` when the shopper starts checkout and when a cash on delivery order is confirmed. It does not call it when the shopper adds to cart or edits the cart. The cart page, the address step and **Continue** all pass, and the shopper sees your message above **Place order** after the last click. Write a message that tells the shopper what to remove.
 
 :::
 
 :::note[The message uses the item name]
 
-The refusal shows the Item's **Item Name**, such as "Ccs Tee L". This can differ from the title of the product in the storefront. Give your variant Items names that a shopper understands.
+The refusal shows the Item's **Item Name**, such as "Classic Cotton T-Shirt - White - L". This can differ from the title of the product in the storefront. Give your variant Items names that a shopper understands.
 
 :::
 

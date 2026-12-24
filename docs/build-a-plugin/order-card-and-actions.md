@@ -44,17 +44,21 @@ def get_purchase_orders(sales_order: str) -> list[str]:
 
 
 def get_shipments(sales_order: str) -> list[dict]:
-	if "bwh_shipping" not in frappe.get_installed_apps():
-		return []
 	return frappe.get_all(
-		"Shipping Request",
-		filters={"ref_doctype": "Sales Order", "ref_docname": sales_order, "docstatus": ["<", 2]},
-		fields=["name", "awb", "carrier", "status", "tracking_url"],
+		"Shipment",
+		filters={"custom_sales_order": sales_order, "docstatus": ["<", 2]},
+		fields=[
+			"name",
+			"awb_number as awb",
+			"carrier",
+			"custom_shipment_status as status",
+			"tracking_url",
+		],
 		order_by="creation",
 	)
 ```
 
-The AWB and tracking link live on the order's **Shipping Request**, not on the Sales Order. You write them in [Keep status in sync](keep-status-in-sync.md).
+The AWB and tracking link live on the order's **Shipment**, not on the Sales Order. The linked commit reads the older **Shipping Request**, which Commera no longer uses. Use the query on this page. You write them in [Keep status in sync](keep-status-in-sync.md).
 
 Add `has_qikink_lines` to `orders.py`:
 
@@ -194,9 +198,9 @@ def can_send_order(doctype: str, name: str) -> bool:
 	)
 ```
 
-:::caution[COD orders stay draft until staff submit them]
+:::caution[COD orders stay draft until staff confirm them]
 
-Commera saves a COD order as a draft Sales Order. `/commera` has no action to submit it. Your staff open the order in Desk and click **Submit**. Until then, **Send to Qikink** stays hidden, because `send_order` needs a submitted order. Tell your staff about this step.
+Commera saves a COD order as a draft Sales Order. Your staff open the order in `/commera` and click **Confirm order**, which submits it. Until then, **Send to Qikink** stays hidden, because `send_order` needs a submitted order. Tell your staff about this step.
 
 :::
 
@@ -209,15 +213,17 @@ The condition also shows the action on a prepaid order that failed to send. Your
 ## Check it works
 
 1. Keep `yarn dev` running in `apps/commera/dashboard`, or run `bench build --app commera_qikink`.
-2. Open a prepaid order that your plugin sent, for example `SAL-ORD-2026-00077`. The **Qikink** card shows the Qikink order number, **Sent** and the Purchase Order.
+2. Open a prepaid order that your plugin sent, for example `ORD-01010`. The **Qikink** card shows the Qikink order number, **Sent** and the Purchase Order.
 3. Place a COD order on the storefront. Open it in `/commera`. The card shows **Not sent yet**.
-4. Open the order in Desk and click **Submit**.
-5. In `/commera`, open **More actions** and click **Send to Qikink**. Confirm. The toast shows "Sent to Qikink as order …".
+4. Click **Confirm order**. Commera submits the order.
+5. Open **More actions** and click **Send to Qikink**. Confirm. The toast shows "Sent to Qikink as order …".
 6. In `bench --site <site> console`, run `Qikink().find_order("<number>")`. The order has `payment_type` **COD**.
 
-<img src="../images/commera-qk-order-card-sent-57a52a1a.png" alt="The Qikink card on a sent order with the order number, status and drop-ship purchase order" width="1216">
+![The Qikink card on a sent order, with the order number, status and drop-ship Purchase Order](../images/plugin-order-card-sent.png)
 
-<img src="../images/commera-qk-send-to-qikink-action-5b533d6b.png" alt="The More actions menu on a submitted COD order with Send to Qikink" width="363">
+![The More actions menu on a confirmed COD order, with Send to Qikink](../images/plugin-send-action.png)
+
+![The question that Commera asks before it sends the order to Qikink](../images/plugin-send-dialog.png)
 
 ## Next steps
 

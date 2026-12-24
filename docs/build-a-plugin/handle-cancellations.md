@@ -50,14 +50,7 @@ def validate_cancel(doc, method=None):
 	if is_cancelled_on_qikink(doc.commera_qikink_status):
 		cancel_drop_ship_order(doc.name)
 		return
-	if frappe.has_permission("Sales Order", "cancel", doc=doc):
-		frappe.throw(
-			_(
-				"Qikink is printing this order as Qikink order {0}, and it can't be cancelled from here. "
-				"Cancel it on the Qikink dashboard first, then use Mark cancelled on Qikink on this order."
-			).format(doc.commera_qikink_order_number),
-			title=_("Cancel it on Qikink first"),
-		)
+	# Commera cancels a shopper's order as Administrator, so the session can't tell a shopper from staff.
 	frappe.throw(
 		_("This order is already being printed and can't be cancelled here. Contact the store."),
 		title=_("Order can't be cancelled"),
@@ -68,10 +61,9 @@ def is_cancelled_on_qikink(status: str | None) -> bool:
 	return cstr(status).casefold() == CANCELLED_STATUS.casefold()
 ```
 
-The hook lets an unsent order cancel. It also lets the cancel run when the status is **Cancelled**: your staff marked it, or the status sync read it from Qikink. Then the hook cancels the Purchase Order first. In every other case, it throws one of two messages:
+The hook lets an unsent order cancel. It also lets the cancel run when the status is **Cancelled**: your staff marked it, or the status sync read it from Qikink. Then the hook cancels the Purchase Order first. In every other case, it refuses with one message.
 
-- A user with cancel permission on Sales Order, that is your staff, gets the steps to cancel on Qikink.
-- Any other user, that is a shopper, gets "Contact the store".
+Staff and shoppers get the same message. Commera checks that the order belongs to the shopper, then cancels it as Administrator, so a permission check in this hook always sees a user who can cancel. The linked commit has a second message for staff, and shoppers get that one by mistake. Use the code on this page. Your staff use the **Mark cancelled on Qikink** action that you add next.
 
 Register the hook in `hooks.py` next to `set_drop_ship_lines`:
 
@@ -88,7 +80,7 @@ This is a plain Frappe `doc_events` hook. Commera adds no hook for it.
 
 :::note[Write the message for shoppers]
 
-The storefront **Cancel Order** button cancels the Sales Order as the shopper. Commera shows the `frappe.throw` message from `before_cancel` as a toast, with no traceback. The shopper still sees **Cancel Order** on a sent order, so the message must tell them what to do.
+When a shopper clicks **Cancel order** on the storefront, Commera shows the `frappe.throw` message from `before_cancel` in a red box at the top of the order page, with no traceback. The shopper still sees **Cancel order** on a sent order, so the message must tell them what to do.
 
 :::
 
@@ -191,14 +183,14 @@ The rest of `refresh_order_status` does not change.
 ## Check it works
 
 1. Run `bench build --app commera_qikink`, then restart the bench.
-2. Place a COD order on the storefront as a shopper. Submit it in Desk, and send it with **Send to Qikink**.
-3. As the shopper, open the order on the storefront and click **Cancel Order** > **Yes, Cancel It**. A toast shows "This order is already being printed and can't be cancelled here. Contact the store."
+2. Place a COD order on the storefront as a shopper. Click **Confirm order** in `/commera`, and send it with **Send to Qikink**.
+3. As the shopper, open the order on the storefront and click **Cancel order** > **Yes, cancel order**. A red box at the top shows "This order is already being printed and can't be cancelled here. Contact the store."
 
-    <img src="../images/commera-qk-cancel-refused-e130abe6.png" alt="The storefront order page with the refusal toast after the shopper clicks Cancel Order" width="640">
+    ![The storefront order page with the refusal in a red box after the shopper cancels](../images/plugin-cancel-refused.png)
 
 4. In `/commera`, open the order and click **More actions** > **Mark cancelled on Qikink**. Confirm. The toast shows "Marked cancelled on Qikink. You can cancel order … now."
 
-    <img src="../images/commera-qk-mark-cancelled-action-ac6d1df9.png" alt="The More actions menu on a sent order with Mark cancelled on Qikink" width="720">
+    ![The More actions menu on a sent order, with Mark cancelled on Qikink](../images/plugin-mark-cancelled-action.png)
 
 5. The **Qikink** card shows **Cancelled**, and the Purchase Order row is gone.
 6. Open the order in Desk and click **Cancel**. The Sales Order and the Purchase Order are both cancelled.

@@ -117,10 +117,10 @@ Call it in `setUp`, make a store order, and check that your handler's record exi
 To read the rows from `bench --site <site> console`:
 
 ```python
-frappe.get_all("Commera Event", filters={"reference_name": "SAL-ORD-2026-00062"}, fields=["name", "event"])
+frappe.get_all("Commera Event", filters={"reference_name": "ORD-01062"}, fields=["name", "event"])
 frappe.get_all(
 	"Commera Event Delivery",
-	filters={"parent": "SAL-ORD-2026-00062-order_paid"},
+	filters={"parent": "ORD-01062-order_paid"},
 	fields=["app", "handler", "status"],
 )
 ```

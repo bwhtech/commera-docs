@@ -23,7 +23,7 @@ The return shapes are `TypedDict`s in `commera.sdk.types`.
 ```python
 from commera.sdk import orders
 
-order = orders.get_order("SAL-ORD-2026-00062", extra_fields=["my_app_status"])
+order = orders.get_order("ORD-01062", extra_fields=["my_app_status"])
 ```
 
 | Parameter | Type | Value |
@@ -55,20 +55,20 @@ Returns an `Order` dict:
 ## get_orders
 
 ```python
-found = orders.get_orders(["SAL-ORD-2026-00062", "SAL-ORD-2026-00063"])
+found = orders.get_orders(["ORD-01062", "ORD-01063"])
 ```
 
 Returns a dict of `Order` keyed by the order name as a string. An order that the user cannot read, or that does not exist, is left out.
 
 ## record_shipment
 
-Records a shipment for an order: Commera creates or updates the order's Shipping Request for the AWB. It makes no Delivery Note. The order status, the `order_fulfilled` and `order_delivered` events, and the shopper's tracking page follow from it.
+Records a shipment for an order: Commera creates or updates a **Shipment** for the order and the AWB. It makes no Delivery Note. The order status, the `order_fulfilled` and `order_delivered` events, and the shopper's order page follow from it. The order must be submitted.
 
 ```python
 from commera.sdk import orders
 
 orders.record_shipment(
-	"SAL-ORD-2026-00062",
+	"ORD-01062",
 	awb="1234567890",
 	carrier="Delhivery",
 	tracking_url="https://example.com/track/1234567890",
@@ -79,26 +79,20 @@ orders.record_shipment(
 | Parameter | Type | Default | Value |
 | --- | --- | --- | --- |
 | `sales_order` | `str \| int` | | The Sales Order name |
-| `awb` | `str` | | Required, keyword only. The tracking number. Commera finds the Shipping Request by order and AWB |
+| `awb` | `str` | | Required, keyword only. The tracking number. Commera finds the Shipment by order and AWB |
 | `provider` | `str \| None` | `None` | A **Shipping Provider Profile** name. Leave it empty when a fulfilment partner made the shipment |
 | `carrier` | `str \| None` | `None` | The carrier name the shopper sees |
-| `status` | `str` | `"In Transit"` | One of Draft, Ready To Ship, Pickup Scheduled, In Transit, Out For Delivery, Undelivered, RTO, Delivered, Cancelled, Lost |
+| `status` | `str` | `"In Transit"` | One of Draft, Ready To Ship, Pickup Scheduled, In Transit, Out For Delivery, Undelivered, On Hold, RTO, Delivered, Cancelled, Lost |
 | `events` | `list[dict] \| None` | `None` | Tracking events to add to the shipment |
 | `tracking_url` | `str \| None` | `None` | A link the shopper can open to track the parcel |
 
-Returns the Shipping Request name.
+Returns the Shipment name.
 
-- A status only moves forward. A lower status than the stored one is ignored. Delivered, Cancelled and Lost are final.
+- A status moves forward, and Commera ignores a step back. There are two exceptions: Undelivered can go back to In Transit or Out For Delivery, and On Hold can go back to Ready To Ship or any later status. Delivered, Cancelled and Lost are final.
 - Call it again with the same AWB to update the status, the tracking events, the `tracking_url` and the `carrier`. Commera does not make a second shipment. A `carrier` or `tracking_url` that you leave empty keeps the stored value.
-- Without `provider`, the shipment has no origin address, because the parcel left the partner's warehouse.
+- With a `provider`, the shipment's pickup address is the one on its **Shipping Provider Profile**. Without one, it is the order's company address, or else the company's own address. Add an Address to the company if it has none.
 
-**Throws** `ShippingNotInstalled` (from `commera.sdk.orders`) when `bwh_shipping` is not installed, `frappe.ValidationError` for an empty AWB, an unknown status or an unknown provider, and `frappe.PermissionError` when the user cannot read the order.
-
-:::note[Partner shipments need a recent bwh_shipping]
-
-A call without `provider` needs a `bwh_shipping` version in which the Shipping Request provider is optional and has a tracking URL. With an older version, pass a `provider`.
-
-:::
+**Throws** `frappe.ValidationError` for an order that is not submitted, an empty AWB, an unknown status, an unknown provider or a company with no address to ship from, and `frappe.PermissionError` when the user cannot read the order.
 
 ## get_items
 
