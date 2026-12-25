@@ -15,7 +15,10 @@ Meera offers two ways to deliver. Standard Delivery costs ₹99, and is free fro
 
 4. Click **Add**.
 
-![Adding Express Delivery](../images/setup-shipping-add-service.png)
+<picture>
+  <source srcset="../images/setup-shipping-add-service-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-shipping-add-service.png" alt="Adding Express Delivery">
+</picture>
 
 ## Set the price
 
@@ -23,17 +26,26 @@ A new service has no price yet, so customers cannot see it.
 
 1. Next to the new service, click **Add to rule**.
 
-   ![Express Delivery, not yet visible to customers](../images/setup-shipping-add-to-rule.png)
+   <picture>
+     <source srcset="../images/setup-shipping-add-to-rule-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/setup-shipping-add-to-rule.png" alt="Express Delivery, not yet visible to customers">
+   </picture>
 
 2. In **Charge**, type the price. Keep **Order total from** at **0** to use this price for every order.
 
 3. Click **Add**.
 
-![Setting ₹199 for Express Delivery](../images/setup-shipping-add-rule.png)
+<picture>
+  <source srcset="../images/setup-shipping-add-rule-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-shipping-add-rule.png" alt="Setting ₹199 for Express Delivery">
+</picture>
 
 To make delivery free on bigger orders, click **Add row** and choose the same service. Meera has a second row for Standard Delivery, with **Order total from** set to 999 and **Charge** set to 0.
 
-![Both services with their prices](../images/setup-shipping-shipping-settings.png)
+<picture>
+  <source srcset="../images/setup-shipping-shipping-settings-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-shipping-shipping-settings.png" alt="Both services with their prices">
+</picture>
 
 ## Let customers collect from your shop
 
@@ -45,11 +57,17 @@ This part is optional.
 
 3. Click **Add address**, fill in the address and phone number, and check the pin on the map.
 
-   ![The pickup address for Meera's shop](../images/setup-shipping-pickup-address.png)
+   <picture>
+     <source srcset="../images/setup-shipping-pickup-address-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/setup-shipping-pickup-address.png" alt="The pickup address for Meera's shop">
+   </picture>
 
 4. Click **Save**.
 
-![Store pickup turned on](../images/setup-shipping-pickup-locations.png)
+<picture>
+  <source srcset="../images/setup-shipping-pickup-locations-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-shipping-pickup-locations.png" alt="Store pickup turned on">
+</picture>
 
 A place without an address is hidden at checkout.
 
@@ -61,7 +79,10 @@ If you have an account with one of them, click **Connect** next to its name and 
 
 Add a product to your cart, go to checkout and type an address. Your services show under **Delivery option** with their prices.
 
-![Both delivery options at checkout](../images/setup-shipping-checkout-options.png)
+<picture>
+  <source srcset="../images/setup-shipping-checkout-options-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-shipping-checkout-options.png" alt="Both delivery options at checkout">
+</picture>
 
 If you turned on pickup, customers also see **Ship** and **Pick up**.
 

@@ -86,7 +86,10 @@ With two rows, the **Qikink orders** row becomes a **Qikink** group that holds *
 4. Type `qikink`. The **Go to** group shows **Qikink orders**, and the **Plugins** group shows **Sync Qikink orders** with the suffix **Qikink**.
 5. Click **Sync Qikink orders**. The palette closes, and a toast shows "Updated … orders from Qikink".
 
-![The search palette with qikink typed, showing Qikink orders under Go to and Sync Qikink orders under Plugins](../images/plugin-palette.png)
+<picture>
+  <source srcset="../images/plugin-palette-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-palette.png" alt="The search palette with qikink typed, showing Qikink orders under Go to and Sync Qikink orders under Plugins">
+</picture>
 
 ## Next steps
 

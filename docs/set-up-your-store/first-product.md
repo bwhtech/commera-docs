@@ -9,7 +9,10 @@ Meera adds a Cotton Linen Blazer. It is green, comes in four sizes, and costs â‚
 
 1. In the sidebar, under **Catalog**, click **Products**. Then click **Add product**.
 
-   ![The Products page](../images/setup-first-product-products-list.png)
+   <picture>
+     <source srcset="../images/setup-first-product-products-list-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/setup-first-product-products-list.png" alt="The Products page">
+   </picture>
 
    Meera already has some products. Your list is empty at first.
 
@@ -23,7 +26,10 @@ Meera adds a Cotton Linen Blazer. It is green, comes in four sizes, and costs â‚
 
 6. Click **Add product**. The preview shows a plain color tile for now. You add the photos next.
 
-![The Add product form, filled in for the blazer](../images/setup-first-product-add-product.png)
+<picture>
+  <source srcset="../images/setup-first-product-add-product-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-first-product-add-product.png" alt="The Add product form, filled in for the blazer">
+</picture>
 
 The product is saved as a draft. Customers cannot see it yet.
 
@@ -31,13 +37,19 @@ The product is saved as a draft. Customers cannot see it yet.
 
 1. On the product page, click **Add photos of Green** and choose your photos. You will see your own color name here.
 
-   ![The blazer photo added under Green](../images/setup-first-product-add-photos.png)
+   <picture>
+     <source srcset="../images/setup-first-product-add-photos-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/setup-first-product-add-photos.png" alt="The blazer photo added under Green">
+   </picture>
 
    The first photo is the cover. Customers see it first.
 
 2. Click **Add stock to allâ€¦** and type how many you have of each size. Meera has 10 of each. Then click **Add stock**.
 
-   ![Adding stock for all sizes](../images/setup-first-product-add-stock.png)
+   <picture>
+     <source srcset="../images/setup-first-product-add-stock-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/setup-first-product-add-stock.png" alt="Adding stock for all sizes">
+   </picture>
 
 3. Write a short **Description**.
 
@@ -47,13 +59,19 @@ The product is saved as a draft. Customers cannot see it yet.
 
 Click **Publish**. The label at the top changes from **Not published** to **Published**.
 
-![The blazer with its photo and stock](../images/setup-first-product-photo-and-publish.png)
+<picture>
+  <source srcset="../images/setup-first-product-photo-and-publish-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-first-product-photo-and-publish.png" alt="The blazer with its photo and stock">
+</picture>
 
 ## Check it worked
 
 Open your store and find the product. It shows the photo, price and sizes, and you can add it to the cart.
 
-![The blazer on Meera's store](../images/setup-first-product-storefront-product.png)
+<picture>
+  <source srcset="../images/setup-first-product-storefront-product-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-first-product-storefront-product.png" alt="The blazer on Meera's store">
+</picture>
 
 ## Good to know
 

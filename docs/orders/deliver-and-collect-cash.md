@@ -19,7 +19,10 @@ The courier gives John the package and collects ₹9,797. Meera now records both
 
 4. Click **Mark as delivered**.
 
-![Recording the ₹9,797 John paid in cash](../images/orders-collect-cash.png)
+<picture>
+  <source srcset="../images/orders-collect-cash-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-collect-cash.png" alt="Recording the ₹9,797 John paid in cash">
+</picture>
 
 If the customer already paid online, there is no cash to collect.
 
@@ -27,7 +30,10 @@ If the customer already paid online, there is no cash to collect.
 
 The order shows **Delivered** and **Paid**. The payment is also listed under **Activity**. John gets an email saying his order was delivered.
 
-![John's order, delivered and paid](../images/orders-delivered.png)
+<picture>
+  <source srcset="../images/orders-delivered-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-delivered.png" alt="John's order, delivered and paid">
+</picture>
 
 ## If the money comes later
 

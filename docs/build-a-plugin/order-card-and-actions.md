@@ -219,11 +219,20 @@ The condition also shows the action on a prepaid order that failed to send. Your
 5. Open **More actions** and click **Send to Qikink**. Confirm. The toast shows "Sent to Qikink as order …".
 6. In `bench --site <site> console`, run `Qikink().find_order("<number>")`. The order has `payment_type` **COD**.
 
-![The Qikink card on a sent order, with the order number, status and drop-ship Purchase Order](../images/plugin-order-card-sent.png)
+<picture>
+  <source srcset="../images/plugin-order-card-sent-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-order-card-sent.png" alt="The Qikink card on a sent order, with the order number, status and drop-ship Purchase Order">
+</picture>
 
-![The More actions menu on a confirmed COD order, with Send to Qikink](../images/plugin-send-action.png)
+<picture>
+  <source srcset="../images/plugin-send-action-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-send-action.png" alt="The More actions menu on a confirmed COD order, with Send to Qikink">
+</picture>
 
-![The question that Commera asks before it sends the order to Qikink](../images/plugin-send-dialog.png)
+<picture>
+  <source srcset="../images/plugin-send-dialog-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-send-dialog.png" alt="The question that Commera asks before it sends the order to Qikink">
+</picture>
 
 ## Next steps
 

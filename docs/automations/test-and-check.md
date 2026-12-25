@@ -17,7 +17,10 @@ A test uses one of your real orders, but it does not send any email or change an
 
 5. Click **Start test run**.
 
-   ![A finished test: the wait and email boxes say Done](../images/automations-test-run.png)
+   <picture>
+     <source srcset="../images/automations-test-run-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/automations-test-run.png" alt="A finished test: the wait and email boxes say Done">
+   </picture>
 
 You see **Success** at the top when it worked. Every box after the first shows **Done** and what it would do. Here it says it would email John.
 
@@ -39,7 +42,10 @@ You can also use **Enabled** inside the automation, but then you must click **Sa
 
 2. Click it to see each run. Click an order number to open that order.
 
-   ![Two runs that succeeded](../images/automations-runs.png)
+   <picture>
+     <source srcset="../images/automations-runs-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/automations-runs.png" alt="Two runs that succeeded">
+   </picture>
 
 | Status | What it means |
 | --- | --- |
@@ -60,7 +66,10 @@ Tests do not show up here.
 
 After 10 failures in a row, your store turns the automation off by itself and marks it **Paused**. Point at the word to see why.
 
-![An automation marked Paused after 10 failed runs](../images/automations-paused.png)
+<picture>
+  <source srcset="../images/automations-paused-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/automations-paused.png" alt="An automation marked Paused after 10 failed runs">
+</picture>
 
 1. Click its **Runs** and read the reason in red.
 

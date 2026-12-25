@@ -13,13 +13,19 @@ Meera is packing John's two shirts and jeans. They all fit in one bag, and Delhi
 
 1. Open the order and click **Start packing**.
 
-   ![John's confirmed order, with the Start packing button](../images/orders-start-packing.png)
+   <picture>
+     <source srcset="../images/orders-start-packing-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/orders-start-packing.png" alt="John's confirmed order, with the Start packing button">
+   </picture>
 
    All the items go into **Package 1**, and the status changes to **Packing**.
 
 2. Put the items in a bag or box.
 
-   ![Package 1, ready to ship](../images/orders-packing.png)
+   <picture>
+     <source srcset="../images/orders-packing-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/orders-packing.png" alt="Package 1, ready to ship">
+   </picture>
 
 ## Print the shipping label
 
@@ -33,7 +39,10 @@ The label shows your address, John's address and the cash to collect.
 
 **If your courier needs a barcode:** the barcode only appears after you add the tracking number. Do the steps in **Ship it** first. Then click **⋯** on the package, click **Print shipping label** (or **Reprint shipping label** if you printed one before), and stick the label on before you hand over the package.
 
-![The shipping label for John's package, after the tracking number was added](../images/orders-shipping-label.png)
+<picture>
+  <source srcset="../images/orders-shipping-label-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-shipping-label.png" alt="The shipping label for John's package, after the tracking number was added">
+</picture>
 
 ## Ship it
 
@@ -45,13 +54,19 @@ The label shows your address, John's address and the cash to collect.
 
 4. Keep **Email John the tracking link** ticked, then click **Add tracking**. You will see your own customer's name here.
 
-   ![The tracking details for John's package](../images/orders-add-tracking.png)
+   <picture>
+     <source srcset="../images/orders-add-tracking-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/orders-add-tracking.png" alt="The tracking details for John's package">
+   </picture>
 
 ## Check it worked
 
 The order shows **Shipped**, with the courier and tracking number on the package.
 
-![John's order after shipping](../images/orders-shipped.png)
+<picture>
+  <source srcset="../images/orders-shipped-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-shipped.png" alt="John's order after shipping">
+</picture>
 
 John gets an email with the tracking number.
 
@@ -65,7 +80,10 @@ Do this when the items do not fit together, or when one item is ready before the
 
 2. Tick the items for the first package.
 
-   ![Choosing only the jeans for the first package](../images/orders-split.png)
+   <picture>
+     <source srcset="../images/orders-split-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/orders-split.png" alt="Choosing only the jeans for the first package">
+   </picture>
 
 3. Click **Pack selected**. The other items stay in **To ship**, and you can pack them later.
 

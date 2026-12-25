@@ -54,7 +54,10 @@ In this guide, file paths start at the app's repository root, `apps/acme_theme/`
 
 4. Click **Save**.
 
-<img src="../images/theme-new-shop-theme-form.png" alt="The new Shop Theme form with Theme Name, Theme Type, Module, Is Standard and Parent Theme filled in" width="944">
+<picture>
+  <source srcset="../images/theme-new-shop-theme-form-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/theme-new-shop-theme-form.png" alt="The new Shop Theme form with Theme Name, Theme Type, Module, Is Standard and Parent Theme filled in">
+</picture>
 
 **Classic** means that the pages are written in code, as in this guide. To build a theme from sections that the merchant can move around, choose **Sections**, and follow [Build a section theme](../build-a-section-theme/what-you-will-build.md).
 
@@ -84,7 +87,10 @@ Commera writes the record to your app only when **Is Standard** is ticked. Witho
 
 After the save, the form shows the theme name as its title, and the **Theme Name** field is no longer on the form.
 
-<img src="../images/theme-acme-shop-theme-form.png" alt="The saved Acme record with Theme Type, Module, Is Standard and Parent Theme" width="944">
+<picture>
+  <source srcset="../images/theme-acme-shop-theme-form-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/theme-acme-shop-theme-form.png" alt="The saved Acme record with Theme Type, Module, Is Standard and Parent Theme">
+</picture>
 
 ## 3. Look at the folders
 

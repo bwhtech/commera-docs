@@ -282,7 +282,10 @@ from commera_qikink.client import Qikink
 Qikink().find_order("01010")
 ```
 
-![The Sales Order in Desk with the Qikink Order Number, Qikink Status and Sent to Qikink At fields](../images/plugin-so-fields.png)
+<picture>
+  <source srcset="../images/plugin-so-fields-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-so-fields.png" alt="The Sales Order in Desk with the Qikink Order Number, Qikink Status and Sent to Qikink At fields">
+</picture>
 
 This image shows order `ORD-01012`, so its **Qikink Order Number** is `01012`.
 

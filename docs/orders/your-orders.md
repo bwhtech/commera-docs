@@ -9,7 +9,10 @@ John buys two shirts and a pair of jeans from Meera Store and chooses cash on de
 
 In the sidebar, click **Orders**. The newest order is at the top.
 
-![The Orders page with John's order at the top](../images/orders-orders-list.png)
+<picture>
+  <source srcset="../images/orders-orders-list-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-orders-list.png" alt="The Orders page with John's order at the top">
+</picture>
 
 Use the tabs to see fewer orders:
 
@@ -31,7 +34,10 @@ Only cash on delivery orders need this. An order paid online is confirmed for yo
 
 3. Click **Confirm order** at the top right.
 
-![John's new order, with the Confirm order button](../images/orders-new-order.png)
+<picture>
+  <source srcset="../images/orders-new-order-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-new-order.png" alt="John's new order, with the Confirm order button">
+</picture>
 
 ## Check it worked
 

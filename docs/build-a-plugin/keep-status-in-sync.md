@@ -284,7 +284,10 @@ frappe.db.commit()
 2. Run it again with `"status": "Delivered"` and the same AWB. The order reads **Delivered**, and the Purchase Order shows 100% received.
 3. Open the order on the storefront as the shopper. The progress bar reads **Delivered**.
 
-![The Qikink card with status Delivered, and the Delhivery shipment with its Track link](../images/plugin-order-card-delivered.png)
+<picture>
+  <source srcset="../images/plugin-order-card-delivered-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/plugin-order-card-delivered.png" alt="The Qikink card with status Delivered, and the Delhivery shipment with its Track link">
+</picture>
 
 The card has one row for each shipment of the order. This order went out in one parcel.
 

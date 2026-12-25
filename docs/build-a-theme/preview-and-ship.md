@@ -38,7 +38,10 @@ Use one of these two ways. Both save the same setting.
 2. Under **Storefront**, click **Themes**.
 3. In **Theme Library**, click **Switch Theme** next to your theme, then click **Switch Theme** again to confirm. The theme moves to **Current Theme** and shows **Live**.
 
-<img src="../images/theme-themes-library.png" alt="The Themes page: Commera Standard is live, and Acme and Acme Catalog are in the Theme Library with Switch Theme buttons" width="944">
+<picture>
+  <source srcset="../images/theme-themes-library-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/theme-themes-library.png" alt="The Themes page: Commera Standard is live, and Acme and Acme Catalog are in the Theme Library with Switch Theme buttons">
+</picture>
 
 ### In Desk
 
@@ -46,7 +49,10 @@ Use one of these two ways. Both save the same setting.
 2. In **Active Theme**, select `Acme`.
 3. Click **Save**.
 
-<img src="../images/theme-active-theme.png" alt="Shop Theme Settings with Active Theme set to Acme" width="944">
+<picture>
+  <source srcset="../images/theme-active-theme-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/theme-active-theme.png" alt="Shop Theme Settings with Active Theme set to Acme">
+</picture>
 
 Shoppers get the new theme on their next page load. To go back, select the old theme, such as `Commera Standard`. If **Active Theme** is empty, the storefront has no theme, and Commera's core pages serve every URL.
 

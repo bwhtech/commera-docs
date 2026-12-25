@@ -184,11 +184,17 @@ You want these to be right on day one, and to come with the app when you move it
 
 Reload the store. The hero is the Diwali hero.
 
-<img src="../images/section-theme-after.png" alt="The Diwali theme: a warm yellow hero, a serif heading, a deep red button and a model in a yellow polka dot dress" width="944">
+<picture>
+  <source srcset="../images/section-theme-after-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/section-theme-after.png" alt="The Diwali theme: a warm yellow hero, a serif heading, a deep red button and a model in a yellow polka dot dress">
+</picture>
 
 A default shows until the merchant saves a value of their own. They can change all four in the editor, under **Theme settings**, on the **Style** part of the panel.
 
-<img src="../images/section-theme-theme-settings-style.png" alt="The Theme settings panel, Style part, with Brand Colour, Text on Brand Colour, Font and Heading Font filled in" width="944">
+<picture>
+  <source srcset="../images/section-theme-theme-settings-style-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/section-theme-theme-settings-style.png" alt="The Theme settings panel, Style part, with Brand Colour, Text on Brand Colour, Font and Heading Font filled in">
+</picture>
 
 :::note[Fonts are Google Fonts names]
 Type a family name exactly as Google Fonts writes it, for example `Playfair Display`.

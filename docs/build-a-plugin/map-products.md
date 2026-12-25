@@ -413,16 +413,25 @@ Commera draws the dialog and its buttons. `useAction()` sets the primary button 
 1. In `/commera`, open **Products** and open a product with variants.
 2. Find the **Qikink** card. It shows the count of mapped variants, for example "0 of 4 mapped to a Qikink SKU", with "Not mapped" next to each variant.
 
-    ![The Qikink card before any mapping](../images/plugin-product-card-empty.png)
+   <picture>
+     <source srcset="../images/plugin-product-card-empty-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/plugin-product-card-empty.png" alt="The Qikink card before any mapping">
+   </picture>
 
 3. Click the **More actions** button (the three dots at the top right), then click **Set Qikink SKUs**.
 4. Type a catalog SKU for S, M and L, for example `MVnHs-Wh-S`, and tick **Plain** for each one. Leave XL empty.
 
-    ![The Set Qikink SKUs dialog](../images/plugin-set-skus.png)
+   <picture>
+     <source srcset="../images/plugin-set-skus-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/plugin-set-skus.png" alt="The Set Qikink SKUs dialog">
+   </picture>
 
 5. Click **Save SKUs**. A toast shows "Qikink SKUs saved", and the card shows the SKUs, each marked "Plain".
 
-    ![The Qikink card after mapping three sizes](../images/plugin-product-card-mapped.png)
+   <picture>
+     <source srcset="../images/plugin-product-card-mapped-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/plugin-product-card-mapped.png" alt="The Qikink card after mapping three sizes">
+   </picture>
 
 6. In Desk, open one of the mapped variant Items. **Delivered by Supplier (Drop Ship)** is ticked, and the **Item Defaults** row for your company has **Default Supplier** set to `Qikink`.
 

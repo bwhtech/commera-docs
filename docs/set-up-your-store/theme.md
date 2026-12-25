@@ -9,7 +9,10 @@ Meera uses **Commera Standard**. She changes the big banner at the top of her ho
 
 In the sidebar, under **Storefront**, click **Themes**.
 
-![The Themes page, with Commera Standard live](../images/setup-theme-themes.png)
+<picture>
+  <source srcset="../images/setup-theme-themes-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-theme-themes.png" alt="The Themes page, with Commera Standard live">
+</picture>
 
 **Current Theme** is the one customers see now. To use another one, find it under **Theme Library** and click **Switch Theme**.
 
@@ -21,13 +24,19 @@ In the sidebar, under **Storefront**, click **Themes**.
 
 3. On the right, change the **Heading**, the **Text** and the **Button label**. You see the change straight away.
 
-   ![Changing the words in the banner](../images/setup-theme-editor.png)
+   <picture>
+     <source srcset="../images/setup-theme-editor-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/setup-theme-editor.png" alt="Changing the words in the banner">
+   </picture>
 
 4. To add a photo, click the arrow next to **Hero**, then click **Slide**. Click **Upload** and choose a photo.
 
 5. In **Image description**, say what the photo shows. This helps people who cannot see it.
 
-   ![Adding a photo to the banner](../images/setup-theme-hero-image.png)
+   <picture>
+     <source srcset="../images/setup-theme-hero-image-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/setup-theme-hero-image.png" alt="Adding a photo to the banner">
+   </picture>
 
 6. Click **Publish**, then **Publish theme**. Customers see the new page right away.
 
@@ -43,7 +52,10 @@ To add another part, click **+** next to **Home page**.
 
 4. Click **Save**.
 
-![The theme settings](../images/setup-theme-theme-settings.png)
+<picture>
+  <source srcset="../images/setup-theme-theme-settings-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-theme-theme-settings.png" alt="The theme settings">
+</picture>
 
 If you have no logo, your store name shows instead.
 
@@ -51,7 +63,10 @@ If you have no logo, your store name shows instead.
 
 Click your store name at the top left, then **View storefront**. Your home page shows your new banner.
 
-![Meera's home page with the new banner](../images/setup-theme-storefront-home.png)
+<picture>
+  <source srcset="../images/setup-theme-storefront-home-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/setup-theme-storefront-home.png" alt="Meera's home page with the new banner">
+</picture>
 
 ## Good to know
 

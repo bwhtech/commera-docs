@@ -13,7 +13,10 @@ A return has two parts. First you take the items back, which is this page. Then 
 
 2. In **Return window (days)**, type the number of days. Meera uses **7**.
 
-![The checkout settings, with the return window](../images/orders-checkout-settings.png)
+<picture>
+  <source srcset="../images/orders-checkout-settings-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-checkout-settings.png" alt="The checkout settings, with the return window">
+</picture>
 
 The days are counted from the delivery date, and the last day is included. John's order was delivered on 23 December, so he can return it until 30 December. Type **0** to turn off online returns.
 
@@ -25,7 +28,10 @@ The days are counted from the delivery date, and the last day is included. John'
 
 3. He ticks the items, picks a reason and clicks **Request return**.
 
-![John asking to return his order](../images/orders-john-return.png)
+<picture>
+  <source srcset="../images/orders-john-return-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-john-return.png" alt="John asking to return his order">
+</picture>
 
 John's page tells him that you will email the pickup or drop-off details. Commera does not send those details for you. Open the order, click **⋯** at the top right, then **Email customer**.
 
@@ -33,7 +39,10 @@ John's page tells him that you will email the pickup or drop-off details. Commer
 
 1. Open the order. The return shows under the package as **Review return draft**.
 
-   ![John's order with the return waiting for review](../images/orders-return-draft.png)
+   <picture>
+     <source srcset="../images/orders-return-draft-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/orders-return-draft.png" alt="John's order with the return waiting for review">
+   </picture>
 
 2. Wait until the items reach you, and check them.
 
@@ -43,7 +52,10 @@ John's page tells him that you will email the pickup or drop-off details. Commer
 
 5. Click **Submit**, then **Yes**.
 
-   ![The return in ERPNext, with the Submit button](../images/orders-submit-return.png)
+   <picture>
+     <source srcset="../images/orders-submit-return-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/orders-submit-return.png" alt="The return in ERPNext, with the Submit button">
+   </picture>
 
 ERPNext may show a message about a credit note. This is normal, and you can close it.
 
@@ -57,7 +69,10 @@ Use this when a customer calls you or brings the items to your shop.
 
 1. Open the order, click **⋯** at the top right, then **Return items**.
 
-   ![The order menu with Return items and Refund](../images/orders-order-menu.png)
+   <picture>
+     <source srcset="../images/orders-order-menu-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/orders-order-menu.png" alt="The order menu with Return items and Refund">
+   </picture>
 
 2. Type how many of each item came back, and the reason.
 

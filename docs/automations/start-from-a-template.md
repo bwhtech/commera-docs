@@ -15,7 +15,10 @@ Read [What automations do](what-automations-do.md).
 
 2. Pick a template. Meera picks **High-value order alert**.
 
-   ![The six templates](../images/automations-templates.png)
+   <picture>
+     <source srcset="../images/automations-templates-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/automations-templates.png" alt="The six templates">
+   </picture>
 
    The automation opens. It is switched off, so nothing happens yet.
 
@@ -23,7 +26,10 @@ Read [What automations do](what-automations-do.md).
 
 4. Under **Filters**, change the amount next to **Grand Total** to 5000. The template starts at 500, which is low for a shop selling in rupees.
 
-   ![The amount filter set to 5,000](../images/automations-change-amount.png)
+   <picture>
+     <source srcset="../images/automations-change-amount-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/automations-change-amount.png" alt="The amount filter set to 5,000">
+   </picture>
 
 5. Click the second box, **Send Notification**. Check that your name is in **Recipients**. Add anyone else on your team who should get the email.
 
