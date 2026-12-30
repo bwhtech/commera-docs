@@ -29,7 +29,7 @@ Customers trust a store more when they can read its rules. Add these pages:
 
 For each page:
 
-1. In the sidebar, under **Storefront**, click **Info Pages**, then **Create page**.
+1. In the sidebar, under **Storefront**, click **Info pages**, then **Create page**.
 
 2. Type the title and the text.
 

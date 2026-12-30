@@ -36,11 +36,11 @@ Use one of these two ways. Both save the same setting.
 
 1. Open `/commera`.
 2. Under **Storefront**, click **Themes**.
-3. In **Theme Library**, click **Switch Theme** next to your theme, then click **Switch Theme** again to confirm. The theme moves to **Current Theme** and shows **Live**.
+3. In **Theme library**, click **Switch** next to your theme, then click **Switch theme** to confirm. The theme moves to **Current theme** and shows **Live**.
 
 <picture>
   <source srcset="../images/theme-themes-library-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/theme-themes-library.png" alt="The Themes page: Commera Standard is live, and Acme and Acme Catalog are in the Theme Library with Switch Theme buttons">
+  <img src="../images/theme-themes-library.png" alt="The Themes page: Commera Standard is live, and Acme and Acme Catalog are in the Theme library with Switch buttons">
 </picture>
 
 ### In Desk

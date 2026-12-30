@@ -3,7 +3,7 @@ title: "Refund or cancel an order"
 ---
 Give a customer their money back, or stop an order before it ships.
 
-Meera has John's items back, so she returns his ₹9,797. He paid in cash, so she sends it to him by UPI and then records it in Commera.
+Meera has Rahul's items back, so she returns his ₹9,797. He paid in cash, so she sends it to him by UPI and then records it in Commera.
 
 ## Refund a cash on delivery order
 
@@ -11,11 +11,11 @@ Meera has John's items back, so she returns his ₹9,797. He paid in cash, so sh
 
 2. Open the order, click **⋯** at the top right, then **Refund**.
 
-3. Check the amount, then click **Record refund**.
+3. Check the amount, then click the button that shows it, such as **Record ₹9,797 refund**.
 
 <picture>
   <source srcset="../images/orders-refund-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/orders-refund.png" alt="Recording the refund for John's order">
+  <img src="../images/orders-refund.png" alt="Recording the refund for Rahul's order">
 </picture>
 
 Commera does not email the customer about this kind of refund. To tell them, click **⋯**, then **Email customer**.
@@ -36,27 +36,27 @@ The order shows **Refunded**, and the refund appears under **Order total**.
 
 <picture>
   <source srcset="../images/orders-refunded-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/orders-refunded.png" alt="John's order after the refund">
+  <img src="../images/orders-refunded.png" alt="Rahul's order after the refund">
 </picture>
 
 ## Refund only part of an order
 
-The **Refund** button returns all the money that is left on the order. You cannot type a smaller amount. If John returned only one shirt, do not use this button. Ask the person who looks after your ERPNext to record the smaller refund there.
+The **Refund** button returns all the money that is left on the order. You cannot type a smaller amount. If Rahul returned only one shirt, do not use this button. Ask the person who looks after your ERPNext to record the smaller refund there.
 
 ## When a customer cancels
 
-A customer can cancel their own order until you start packing it. John also ordered a blazer, and then changed his mind.
+A customer can cancel their own order until you start packing it. Rahul also ordered a blazer, and then changed his mind.
 
-1. John signs in and opens the order.
+1. Rahul signs in and opens the order.
 
-2. He clicks **Cancel order**, then **Yes, cancel order**.
+2. He clicks **Cancel order**, then **Cancel order** again to confirm.
 
 <picture>
-  <source srcset="../images/orders-john-cancel-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/orders-john-cancel.png" alt="John cancelling his blazer order">
+  <source srcset="../images/orders-cancel-order-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-cancel-order.png" alt="Rahul cancelling his blazer order">
 </picture>
 
-The order shows **Cancelled** in your **Orders** list, and John gets an email. If he had paid online, his money would go back to him automatically. With M-Pesa, the customer has to contact you to cancel.
+The order shows **Cancelled** in your **Orders** list, and Rahul gets an email. If he had paid online, his money would go back to him automatically. With M-Pesa, the customer has to contact you to cancel.
 
 ## When you need to cancel
 

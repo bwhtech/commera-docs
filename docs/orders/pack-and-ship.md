@@ -3,7 +3,7 @@ title: "Pack and ship an order"
 ---
 Pack the items, print the label, hand the package to your courier and send the tracking number to your customer.
 
-Meera is packing John's two shirts and jeans. They all fit in one bag, and Delhivery will deliver it.
+Meera is packing Rahul's two shirts and jeans. They all fit in one bag, and Delhivery will deliver it.
 
 ## Before you start
 
@@ -15,7 +15,7 @@ Meera is packing John's two shirts and jeans. They all fit in one bag, and Delhi
 
    <picture>
      <source srcset="../images/orders-start-packing-dark.png" media="(prefers-color-scheme: dark)">
-     <img src="../images/orders-start-packing.png" alt="John's confirmed order, with the Start packing button">
+     <img src="../images/orders-start-packing.png" alt="Rahul's confirmed order, with the Start packing button">
    </picture>
 
    All the items go into **Package 1**, and the status changes to **Packing**.
@@ -35,13 +35,13 @@ Meera is packing John's two shirts and jeans. They all fit in one bag, and Delhi
 
 3. Click **Print label** and stick it on the package.
 
-The label shows your address, John's address and the cash to collect.
+The label shows your address, Rahul's address and the cash to collect.
 
 **If your courier needs a barcode:** the barcode only appears after you add the tracking number. Do the steps in **Ship it** first. Then click **⋯** on the package, click **Print shipping label** (or **Reprint shipping label** if you printed one before), and stick the label on before you hand over the package.
 
 <picture>
   <source srcset="../images/orders-shipping-label-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/orders-shipping-label.png" alt="The shipping label for John's package, after the tracking number was added">
+  <img src="../images/orders-shipping-label.png" alt="The shipping label for Rahul's package, after the tracking number was added">
 </picture>
 
 ## Ship it
@@ -52,11 +52,11 @@ The label shows your address, John's address and the cash to collect.
 
 3. Choose the **Courier** and type the **Tracking ID** the courier gave you.
 
-4. Keep **Email John the tracking link** ticked, then click **Add tracking**. You will see your own customer's name here.
+4. Keep **Email Rahul the tracking link** ticked, then click **Add tracking**. You will see your own customer's name here.
 
    <picture>
      <source srcset="../images/orders-add-tracking-dark.png" media="(prefers-color-scheme: dark)">
-     <img src="../images/orders-add-tracking.png" alt="The tracking details for John's package">
+     <img src="../images/orders-add-tracking.png" alt="The tracking details for Rahul's package">
    </picture>
 
 ## Check it worked
@@ -65,12 +65,12 @@ The order shows **Shipped**, with the courier and tracking number on the package
 
 <picture>
   <source srcset="../images/orders-shipped-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/orders-shipped.png" alt="John's order after shipping">
+  <img src="../images/orders-shipped.png" alt="Rahul's order after shipping">
 </picture>
 
-John gets an email with the tracking number.
+Rahul gets an email with the tracking number.
 
-![The email John gets when the order ships](../images/orders-email-shipped.png)
+![The email Rahul gets when the order ships](../images/orders-email-shipped.png)
 
 ## Send an order in two packages
 
@@ -93,7 +93,7 @@ If you have already packed everything together, click **Split package**, tick th
 
 **Not ready to send it?** Click **⋯** on the package. **Put on hold** pauses the package. **Unpack** moves its items back to **To ship**.
 
-**Typed the wrong tracking number?** Click **⋯** on the package, then **Edit tracking**. Tick **Email John the tracking link** to send the new number.
+**Typed the wrong tracking number?** Click **⋯** on the package, then **Edit tracking**. Tick **Email Rahul the tracking link** to send the new number.
 
 **Shipped by mistake?** Click **⋯** on the package, then **Cancel shipment**.
 

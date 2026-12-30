@@ -3,7 +3,7 @@ title: "Take back returned items"
 ---
 Choose how long customers can return items, and put returned items back in stock.
 
-The shirts and jeans are the wrong size for John. He asks for a return from his order page, and sends everything back to Meera.
+The shirts and jeans are the wrong size for Rahul. He asks for a return from his order page, and sends everything back to Meera.
 
 A return has two parts. First you take the items back, which is this page. Then you [give the money back](refunds-and-cancellations.md).
 
@@ -18,22 +18,22 @@ A return has two parts. First you take the items back, which is this page. Then 
   <img src="../images/orders-checkout-settings.png" alt="The checkout settings, with the return window">
 </picture>
 
-The days are counted from the delivery date, and the last day is included. John's order was delivered on 23 December, so he can return it until 30 December. Type **0** to turn off online returns.
+The days are counted from the delivery date, and the last day is included. Rahul's order was delivered on 23 December, so he can return it until 30 December. Type **0** to turn off online returns.
 
 ## How a customer asks for a return
 
-1. John signs in to your store and opens his order.
+1. Rahul signs in to your store and opens his order.
 
 2. He clicks **Return items**.
 
 3. He ticks the items, picks a reason and clicks **Request return**.
 
 <picture>
-  <source srcset="../images/orders-john-return-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/orders-john-return.png" alt="John asking to return his order">
+  <source srcset="../images/orders-return-request-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-return-request.png" alt="Rahul asking to return his order">
 </picture>
 
-John's page tells him that you will email the pickup or drop-off details. Commera does not send those details for you. Open the order, click **⋯** at the top right, then **Email customer**.
+Rahul's page tells him that you will email the pickup or drop-off details. Commera does not send those details for you. Open the order, click **⋯** at the top right, then **Email customer**.
 
 ## Take the items back
 
@@ -41,7 +41,7 @@ John's page tells him that you will email the pickup or drop-off details. Commer
 
    <picture>
      <source srcset="../images/orders-return-draft-dark.png" media="(prefers-color-scheme: dark)">
-     <img src="../images/orders-return-draft.png" alt="John's order with the return waiting for review">
+     <img src="../images/orders-return-draft.png" alt="Rahul's order with the return waiting for review">
    </picture>
 
 2. Wait until the items reach you, and check them.
@@ -61,7 +61,7 @@ ERPNext may show a message about a credit note. This is normal, and you can clos
 
 ## Check it worked
 
-The order shows **Returned**, the items are back in stock, and John gets an email saying you have received them.
+The order shows **Returned**, the items are back in stock, and Rahul gets an email saying you have received them.
 
 ## Start a return yourself
 

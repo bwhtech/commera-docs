@@ -3,7 +3,7 @@ title: "Deliver an order and collect cash"
 ---
 Mark an order as delivered, and record the cash the customer paid.
 
-The courier gives John the package and collects ₹9,797. Meera now records both in one step.
+The courier gives Rahul the package and collects ₹9,797. Meera now records both in one step.
 
 ## Steps
 
@@ -21,18 +21,18 @@ The courier gives John the package and collects ₹9,797. Meera now records both
 
 <picture>
   <source srcset="../images/orders-collect-cash-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/orders-collect-cash.png" alt="Recording the ₹9,797 John paid in cash">
+  <img src="../images/orders-collect-cash.png" alt="Recording the ₹9,797 Rahul paid in cash">
 </picture>
 
 If the customer already paid online, there is no cash to collect.
 
 ## Check it worked
 
-The order shows **Delivered** and **Paid**. The payment is also listed under **Activity**. John gets an email saying his order was delivered.
+The order shows **Delivered** and **Paid**. The payment is also listed under **Activity**. Rahul gets an email saying his order was delivered.
 
 <picture>
   <source srcset="../images/orders-delivered-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/orders-delivered.png" alt="John's order, delivered and paid">
+  <img src="../images/orders-delivered.png" alt="Rahul's order, delivered and paid">
 </picture>
 
 ## If the money comes later

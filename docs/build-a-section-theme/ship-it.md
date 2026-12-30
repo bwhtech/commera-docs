@@ -20,7 +20,7 @@ Everything you wrote is in the app: the section files, the layouts, the photos, 
 
 3. Open `/commera` on the new site and finish its setup.
 
-4. Open **Storefront**, then **Themes**, and click **Switch Theme** next to Diwali. Click **Switch Theme** again to confirm.
+4. Open **Storefront**, then **Themes**, and click **Switch** next to Diwali. Click **Switch theme** to confirm.
 
 5. On the **Home** page, click **Publish store**. Until then, visitors see "We're getting the store ready."
 

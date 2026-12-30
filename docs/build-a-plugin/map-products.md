@@ -196,7 +196,7 @@ def get_qikink_supplier() -> str:
 	if not supplier:
 		frappe.throw(
 			_(
-				"Choose the Qikink supplier first, in Settings > Installed plugins > Qikink. "
+				"Choose the Qikink supplier first, in Settings > App plugins > Qikink. "
 				"Qikink ships these products for you, so each one is bought from that supplier."
 			)
 		)
@@ -405,7 +405,7 @@ Commera draws the dialog and its buttons. `useAction()` sets the primary button 
 1. Run `bench --site your.site migrate`. It makes the two Custom Fields on Item.
 2. Build the plugin with `bench build --app commera_qikink`.
 3. In Desk, create a Supplier named `Qikink`.
-4. Open **Settings > Installed plugins > Qikink** in `/commera`.
+4. Open **Settings > App plugins > Qikink** in `/commera`.
 5. Set **Supplier** to `Qikink`.
 
 ## Check it works

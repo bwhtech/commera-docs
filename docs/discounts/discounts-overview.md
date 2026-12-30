@@ -13,7 +13,7 @@ Finish [Add your first product](../set-up-your-store/first-product.md) and [Conn
 
 | Kind | What it does | Example |
 | --- | --- | --- |
-| **Amount off products** | A percentage or amount off chosen products, collections or brands. | 20% off winter knits |
+| **Amount off products** | A percentage or amount off chosen products, collections, or brands. | 20% off winter knits |
 | **Amount off order** | Money off the order subtotal, with optional spend tiers and a cap. | 10% off the order, up to ₹500 |
 | **Buy X get Y** | Buy some products, get others free or cheaper. | Buy 2 shirts, get 1 free |
 | **Free shipping** | Free or cheaper delivery above a spend. | Free express delivery over ₹5,000 |
@@ -23,36 +23,36 @@ Finish [Add your first product](../set-up-your-store/first-product.md) and [Conn
 Each discount works in one of two ways:
 
 - **Discount code**: the shopper types a code, such as "NEWYEAR10", in the cart or at checkout.
-- **Automatic**: the discount applies by itself when the cart meets its rules. The shopper sees its **Title** in the cart and at checkout.
+- **Automatic**: the discount applies by itself when the cart meets its rules. The shopper sees its **Name** in the cart and at checkout.
 
 ## Steps
 
-1. In the sidebar, click **Discounts**. It is just below **Customers**.
+1. In the sidebar, click **Discounts**. It is under **Marketing**.
 
    The list shows every discount with its **Type**, **Method** (Code or Automatic), how many times it was **Used**, the **Discount given** so far, and its **Status**.
 
    <picture>
      <source srcset="../images/discounts-discounts-list-dark.png" media="(prefers-color-scheme: dark)">
-     <img src="../images/discounts-discounts-list.png" alt="The Discounts list with six discounts, their type, method, uses and status">
+     <img src="../images/discounts-discounts-list.png" alt="The Discounts list with six discounts, their type, method, uses, and status">
    </picture>
 
-2. Use the tabs above the list to filter it: **All**, **Active**, **Scheduled**, **Used up** and **Expired**. To find a discount, type in "Search titles and codes".
+2. Use the tabs above the list to filter it: **All**, **Active**, **Scheduled**, **Used up**, **Expired**, and **Disabled**. To find a discount, type in "Search titles and codes".
 
 3. To make a new discount, click **Create discount**. Pick one of the four kinds.
 
    <picture>
      <source srcset="../images/discounts-discount-types-dark.png" media="(prefers-color-scheme: dark)">
-     <img src="../images/discounts-discount-types.png" alt="The Create a discount box with the four kinds of discount">
+     <img src="../images/discounts-discount-types.png" alt="The Create discount box with the four kinds of discount">
    </picture>
 
 ## Check it worked
 
-After you click a type, the editor opens on the **Setup** tab. The other tabs are **Conditions**, **Limits and dates** and **Reporting**. The panel on the right shows the discount's rules in plain words.
+After you click a kind, the editor opens. Everything is on one page: how shoppers get the discount, its value, its dates, and its rules. The **Summary** on the right shows the rules in plain words.
 
 ## Good to know
 
-:::note[Test before you save]
-Most editors have a **Test a cart** panel. Add products to it and it shows the subtotal, the discount and the total, priced the way checkout prices them. For a code, type the code in the panel and click **Apply** first. Nothing is saved and no order is made.
+:::note[Test before you create it]
+Use **Test a cart** on the right to add products and see the subtotal, the discount, and the total, priced the way checkout prices them. The discount you are making is already applied. Nothing is saved, and no order is made.
 :::
 
 :::note[Sale prices and price breaks]

@@ -11,7 +11,7 @@ Meera starts with cash on delivery, because many of her customers in Jagdalpur l
 
 2. Turn on **Offer cash on delivery**.
 
-3. To add a small charge on small orders, fill in **COD charge** and **Charge below order value**. Meera charges ₹49 on orders up to ₹999. Leave the second box at **0** to never charge it.
+3. To add a small charge on small orders, fill in **COD charge** and **Apply COD charge up to**. Meera charges ₹49 on orders up to ₹999. Leave the second box at **0** to never charge it.
 
 <picture>
   <source srcset="../images/setup-payments-payments-dark.png" media="(prefers-color-scheme: dark)">
@@ -35,7 +35,7 @@ You need an account with a payment company first, such as Razorpay or Stripe.
 
 3. Keep **Test Mode** on while you try it. No real money moves.
 
-4. Click **Turn on**.
+4. Click **Save and turn on**.
 
 When you are ready to take real payments, turn off **Test Mode** and use your live keys.
 

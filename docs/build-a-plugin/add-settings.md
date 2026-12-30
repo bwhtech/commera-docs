@@ -65,7 +65,7 @@ Build the plugin with `bench build --app commera_qikink`, or keep `yarn dev` run
 ## Check it works
 
 1. Open `/commera` and click **Settings**.
-2. Under **Installed plugins**, click **Qikink**. The tab shows the five fields.
+2. Under **App plugins**, click **Qikink**. The tab shows the five fields.
 3. In **Client ID**, type the Client ID from your Qikink dashboard, then click outside the field. A toast shows "Client ID saved".
 4. Fill in **Client Secret** the same way.
 5. Make sure that **Sandbox** is on.

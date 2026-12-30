@@ -169,7 +169,7 @@ While a delivery waits for a retry, the later deliveries in its lane wait too. W
 
 ## See deliveries
 
-- **Settings > Plugins**, then **Open** on your plugin: the **Recent deliveries** list shows each delivery with its event, order, status and time. The statuses are Queued, Sending, Retrying, Sent and Failed. Only a System Manager sees this list.
+- **Settings > Plugins**, then your plugin: the **Recent deliveries** list shows each delivery with its event, order, status and time. The statuses are Queued, Sending, Retrying, Sent and Failed. Only a System Manager sees this list.
 - On the order page in `/commera`, a red alert says that your plugin couldn't process the order when one of its deliveries for that order is Failed.
 - In Desk, the **Commera Event** record of the event lists its deliveries with the status Queued, Running, Done or Failed.
 

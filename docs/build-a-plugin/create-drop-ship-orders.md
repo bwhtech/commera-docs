@@ -206,7 +206,7 @@ In [Send paid orders](send-paid-orders.md), you saw that Qikink can accept an or
 
 <picture>
   <source srcset="../images/plugin-po-address-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/plugin-po-address.png" alt="The Address & Contact tab of the Purchase Order, with John Mathew's address as the Shipping Address">
+  <img src="../images/plugin-po-address.png" alt="The Address & Contact tab of the Purchase Order, with Rahul Agrawal's address as the Shipping Address">
 </picture>
 
 ## Next steps
