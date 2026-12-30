@@ -3,7 +3,7 @@ title: "Place a test order"
 ---
 Buy your own product the way a customer would, to check that your products, payments and shipping all work.
 
-The pictures show an order from John, who buys the green blazer in size M. Yours will show your own details.
+The pictures show an order from Rahul, who buys the green blazer in size M. Yours will show your own details.
 
 ## Before you start
 
@@ -27,11 +27,11 @@ You need one [product with stock](first-product.md), one [way to pay](payments.m
      <img src="../images/setup-test-order-cart.png" alt="The cart with the blazer">
    </picture>
 
-4. Fill in your email, name, address and phone number. Use an email you can open. Then click **Continue**.
+4. Fill in your email, name, address and phone number. Use an email you can open. Then click **Continue to delivery options**.
 
    <picture>
      <source srcset="../images/setup-test-order-checkout-details-dark.png" media="(prefers-color-scheme: dark)">
-     <img src="../images/setup-test-order-checkout-details.png" alt="John's details at checkout">
+     <img src="../images/setup-test-order-checkout-details.png" alt="Rahul's details at checkout">
    </picture>
 
 5. Choose a **Delivery option** and a way to pay. For a test, choose **Cash on Delivery**. Then click **Place order**.
@@ -56,7 +56,7 @@ In your dashboard, click **Orders**. The new order is at the top and shows **Con
 
 1. On your store, click the person icon at the top right and open the order.
 
-2. Click **Cancel order**, then **Yes, cancel order**.
+2. Click **Cancel order**, then **Cancel order** again.
 
 Do this before you start packing the order. After that, it cannot be cancelled from the store.
 

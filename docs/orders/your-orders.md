@@ -3,7 +3,7 @@ title: "See and confirm your orders"
 ---
 Find every order in one place, and confirm new ones so you can start packing.
 
-John buys two shirts and a pair of jeans from Meera Store and chooses cash on delivery. His order, ORD-01006, is waiting for Meera. The next pages follow this same order until it is delivered, returned and refunded.
+Rahul buys two shirts and a pair of jeans from Meera Store and chooses cash on delivery. His order, ORD-01006, is waiting for Meera. The next pages follow this same order until it is delivered, returned and refunded.
 
 ## Find an order
 
@@ -11,7 +11,7 @@ In the sidebar, click **Orders**. The newest order is at the top.
 
 <picture>
   <source srcset="../images/orders-orders-list-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/orders-orders-list.png" alt="The Orders page with John's order at the top">
+  <img src="../images/orders-orders-list.png" alt="The Orders page with Rahul's order at the top">
 </picture>
 
 Use the tabs to see fewer orders:
@@ -36,7 +36,7 @@ Only cash on delivery orders need this. An order paid online is confirmed for yo
 
 <picture>
   <source srcset="../images/orders-new-order-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/orders-new-order.png" alt="John's new order, with the Confirm order button">
+  <img src="../images/orders-new-order.png" alt="Rahul's new order, with the Confirm order button">
 </picture>
 
 ## Check it worked
@@ -62,7 +62,7 @@ The label next to the order number changes from **Confirmation pending** to **To
 
 **The customer gets an email straight away.** It goes out when they place the order, before you confirm it. It has a button to see the order.
 
-![The email John gets after ordering](../images/orders-email-confirmed.png)
+![The email Rahul gets after ordering](../images/orders-email-confirmed.png)
 
 **Leave notes for your team.** Type in **Add a comment** under **Activity**. Only your team sees it.
 

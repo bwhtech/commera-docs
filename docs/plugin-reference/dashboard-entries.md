@@ -27,7 +27,7 @@ Commera draws the header. Your page sets the title, breadcrumbs and buttons with
 
 <picture>
   <source srcset="../images/plugin-place-detail-page-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/plugin-place-detail-page.png" alt="The page of one link, John's New Year picks, with its tabs, products, discount and QR code">
+  <img src="../images/plugin-place-detail-page.png" alt="The page of one link, Rahul's New Year picks, with its tabs, products, discount and QR code">
 </picture>
 
 A page can also have a page for each record. This is `commera/pages/links/[...id].vue`.
@@ -43,7 +43,7 @@ A plugin can have more than one page. This is `commera/pages/analytics/index.vue
 
 <picture>
   <source srcset="../images/plugin-place-order-card-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/plugin-place-order-card.png" alt="The Buy link card in the right column of John Mathew's order">
+  <img src="../images/plugin-place-order-card.png" alt="The Buy link card in the right column of Rahul Agrawal's order">
 </picture>
 
 Your card goes in the right column of the order page, below Commera's cards. Folder: `commera/order/cards/<name>/index.vue`.
@@ -97,7 +97,7 @@ Your action is a row in the **Plugins** group of the **More actions** menu, abov
 
 <picture>
   <source srcset="../images/plugin-place-customer-card-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/plugin-place-customer-card.png" alt="The Gift wrap card in the right column of John Mathew's customer page">
+  <img src="../images/plugin-place-customer-card.png" alt="The Gift wrap card in the right column of Rahul Agrawal's customer page">
 </picture>
 
 Your card goes in the right column of the customer page, below the address and note. This image shows the Gift Wrap plugin. Folder: `commera/customer/cards/<name>/index.vue`.
@@ -115,10 +115,10 @@ Your action is a row in the **Plugins** group of the **More actions** menu. This
 
 <picture>
   <source srcset="../images/plugin-place-settings-tab-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/plugin-place-settings-tab.png" alt="Commera settings with the Buy links tab open under Installed plugins">
+  <img src="../images/plugin-place-settings-tab.png" alt="Commera settings with the Buy links tab open under App plugins">
 </picture>
 
-Your tab is listed under **Installed plugins** in Settings. Folder: `commera/settings/index.vue`.
+Your tab is listed under **App plugins** in Settings. Folder: `commera/settings/index.vue`.
 
 ### Settings > Plugins
 
@@ -134,7 +134,7 @@ Your tab is listed under **Installed plugins** in Settings. Folder: `commera/set
   <img src="../images/plugin-plugin-detail.png" alt="Buy Links in Settings > Plugins, with the storefront switch, what it adds and its recent deliveries">
 </picture>
 
-Click **Open** to see each thing the plugin adds and its recent deliveries. A failed delivery has **Retry**. Commera builds this from your folders.
+Click a plugin to see each thing the plugin adds and its recent deliveries. A failed delivery has **Retry**. Commera builds this from your folders.
 
 A plugin with a storefront hook in `hooks.py`, `commera_storefront_include_js`, `commera_storefront_include_css` or `commera_storefront_blocks`, also gets a **Run on the storefront** switch here. Its scripts, styles and blocks load on store pages only while the switch is on. It starts off. Buy Links uses it for its popup:
 

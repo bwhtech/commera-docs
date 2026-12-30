@@ -3,7 +3,7 @@ title: "Let customers buy without an account"
 ---
 Guest checkout lets people order with only their email and address. They do not need to sign up.
 
-John is in a hurry and buys a shirt without signing in. Later he wants to know where it is. He opens the link in his order email and sees everything there.
+Rahul is in a hurry and buys a shirt without signing in. Later he wants to know where it is. He opens the link in his order email and sees everything there.
 
 ## Turn it on or off
 
@@ -24,7 +24,7 @@ The email they get after ordering has a **View your order** button. It opens the
 
 <picture>
   <source srcset="../images/orders-guest-order-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/orders-guest-order.png" alt="The order page John opens from his email">
+  <img src="../images/orders-guest-order.png" alt="The order page Rahul opens from his email">
 </picture>
 
 After some days, the link hides the address and payment details to keep them private. It still shows the status and tracking. You choose how many days in **Order link shows full details for (days)**. Type **0** to always show everything.

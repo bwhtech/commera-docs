@@ -13,15 +13,13 @@ Read [Discounts overview](discounts-overview.md).
 
 1. Go to **Discounts** and click **Create discount**. Pick **Amount off order**.
 
-2. On the **Setup** tab, keep **Discount code** selected. In **Code**, type "NEWYEAR10". Or click **Random** to make a random code.
+2. Under **How shoppers get it**, keep **Discount code** selected. In **Code**, type "NEWYEAR10". Or click **Generate** to make a random code.
 
    Shoppers can type the code in any case. "newyear10" works too.
 
-3. Under **Value**, keep **Percentage**. Set **Discount (%)** to 10 and **Maximum discount** to 500.
+3. Under **Value**, keep **Percentage**. Set **Percentage off** to 10. To stop the discount at an amount, click **Add maximum discount** and type 500.
 
-   The hint reads "“10% off, up to 200”. 0 means no cap."
-
-4. Check your discount in **Test a cart** on the right. Pick a product in **Search items**. Click **Add item** to add more. Then type the code in **Discount code** and click **Apply**.
+4. Check your discount in **Test a cart** on the right. Click **Add product** and pick a product. Add more if you like. The code is already applied.
 
    Meera adds a shirt (₹2,599) and a pair of jeans (₹4,399). 10% of ₹6,998 is ₹699.80, so the limit holds the discount at ₹500.
 
@@ -30,23 +28,23 @@ Read [Discounts overview](discounts-overview.md).
      <img src="../images/discounts-code-setup.png" alt="The NEWYEAR10 code with 10 percent off up to 500, and a test cart showing 500 off 6,998">
    </picture>
 
-5. Open the **Conditions** tab. Click **Minimum purchase**, select **Minimum subtotal**, and type 1999 in **Subtotal**.
+5. Click **Minimum purchase**, select **Amount spent**, and type 1999 in **Spend at least**.
 
    <picture>
      <source srcset="../images/discounts-code-minimum-dark.png" media="(prefers-color-scheme: dark)">
-     <img src="../images/discounts-code-minimum.png" alt="The Conditions tab with Minimum subtotal set to 1,999">
+     <img src="../images/discounts-code-minimum.png" alt="Minimum purchase set to an amount spent of at least 1,999">
    </picture>
 
-6. Click **Save** at the top right.
+6. Click **Create discount** at the top right.
 
 ## Check it worked
 
 The discount now shows **Active** at the top, and it appears in the **Discounts** list.
 
-Try it as a shopper. Put products worth more than ₹1,999 in your cart. Type "NEWYEAR10" in the **Discount code** box and click **Apply**. A "Discount (NEWYEAR10)" line appears and the **Order total** goes down.
+Try it as a shopper. Put products worth more than ₹1,999 in your cart. Type "NEWYEAR10" in the **Code or gift card** box and click **Apply**. A "Discount (NEWYEAR10)" line appears and the **Order total** goes down.
 
 :::note[Where shoppers type the code]
-In the Commera Standard theme, the **Discount code** box is under **Order summary**, in the cart and on the checkout page. Other themes may show it in only one of the two.
+In the Commera Standard theme, the **Code or gift card** box is under **Order summary**, in the cart and on the checkout page. Other themes may show it in only one of the two.
 :::
 
 <picture>
@@ -63,7 +61,7 @@ A cart can hold up to 5 codes. Each code shows as a small tag under the box. Cli
 :::
 
 :::note[Codes that do not apply]
-If the cart does not meet a rule, such as the minimum subtotal, the code does not take money off. In **Test a cart** you see the reason, for example "Add ₹ 500.00 more to use NEWYEAR10."
+If the cart does not meet a rule, such as the minimum purchase, the code does not take money off. In **Test a cart** you see the reason, for example "Add ₹ 500.00 more to use NEWYEAR10."
 :::
 
 :::caution[Codes and other discounts]

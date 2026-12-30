@@ -127,11 +127,11 @@ Read [What you will build](what-you-will-build.md). You need a Commera site with
 
    Run `npm run build:diwali` each time you add a class that the theme did not use before.
 
-6. Make Diwali the theme of your store. In `/commera`, open **Storefront**, then **Themes**. Diwali is in the **Theme Library**. Click **Switch Theme** next to it, then click **Switch Theme** again to confirm.
+6. Make Diwali the theme of your store. In `/commera`, open **Storefront**, then **Themes**. Diwali is in the **Theme library**. Click **Switch** next to it, then click **Switch theme** to confirm.
 
    <picture>
      <source srcset="../images/section-theme-themes-switch-dark.png" media="(prefers-color-scheme: dark)">
-     <img src="../images/section-theme-themes-switch.png" alt="The Themes page: Commera Standard is the live theme, and Diwali is in the Theme Library with a Switch Theme button">
+     <img src="../images/section-theme-themes-switch.png" alt="The Themes page: Commera Standard is the live theme, and Diwali is in the Theme library with a Switch button">
    </picture>
 
 7. Open the store to visitors. A new store is private, and visitors see "We're getting the store ready." Staff always see the store, but the `curl` checks in this guide run as a visitor. In `/commera`, on the **Home** page, click **Publish store** and confirm.

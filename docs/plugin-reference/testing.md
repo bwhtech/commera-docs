@@ -110,7 +110,7 @@ Call it in `setUp`, make a store order, and check that your handler's record exi
 ## On a development site
 
 1. Place an order on the storefront.
-2. In `/commera`, open **Settings > Plugins** and click **Open** next to your plugin. **Recent deliveries** shows each delivery and its status. [See deliveries](events.md) lists the statuses.
+2. In `/commera`, open **Settings > Plugins** and click your plugin. **Recent deliveries** shows each delivery and its status. [See deliveries](events.md) lists the statuses.
 3. If a delivery failed, open **Error Log** in Desk. The title is `commera_events["<event>"] hook failed: <handler>`.
 4. Fix the code. Then, as a System Manager, click **Retry** on the Failed delivery.
 

@@ -41,21 +41,21 @@ Your client needs a login to `/commera`. Then:
      <img src="../images/section-theme-hero-edit.png" alt="The Hero form with the heading changed and the Background set to Blush; the preview shows a pink hero">
    </picture>
 
-4. Swap a photo. Click the arrow next to **Sale banner**, then click the second **Offer**. Click **Upload** next to **Image** and choose a photo from the computer.
+4. Swap a photo. Click the arrow next to **Sale banner**, then click **Offer 2**. Under **Image**, click **Upload** and choose a photo from the computer. After the upload, the button says **Replace**.
 
    <picture>
      <source srcset="../images/section-theme-offer-2-photo-dark.png" media="(prefers-color-scheme: dark)">
      <img src="../images/section-theme-offer-2-photo.png" alt="The second Offer with a dress photo uploaded; the preview shows the photo in the offer">
    </picture>
 
-5. Compare desktop and mobile. Click the **...** button under the preview, and choose **Desktop and mobile**, the third icon.
+5. Compare desktop and mobile. In the bar under the preview, click the third icon, **Desktop and mobile**.
 
    <picture>
      <source srcset="../images/section-theme-desktop-and-mobile-dark.png" media="(prefers-color-scheme: dark)">
      <img src="../images/section-theme-desktop-and-mobile.png" alt="The editor showing the desktop preview and the phone preview side by side">
    </picture>
 
-6. Click **Save draft**. The badge at the top says **Draft saved**, and shoppers do not see the changes yet. Then click **Publish**, and **Publish theme** to confirm. The changes are on the store.
+6. Click **Save draft**. The badge at the top says **Draft saved**, and shoppers do not see the changes yet. Then click **Publish**, and **Publish page** to confirm. The changes are on the store.
 
    <picture>
      <source srcset="../images/section-theme-after-publish-dark.png" media="(prefers-color-scheme: dark)">
@@ -64,14 +64,14 @@ Your client needs a login to `/commera`. Then:
 
 ## Colours and fonts are separate
 
-Colours and fonts are not in a section. The client opens **Theme settings**, at the bottom left, and changes **Brand Colour** or a font. This panel has its own **Save** button at the bottom, apart from **Save draft** and **Publish** at the top.
+Colours and fonts are not in a section. The client opens **Theme settings**, at the bottom left, and changes **Brand Colour** or a font. This panel has its own **Save theme settings** button at the bottom, apart from **Save draft** and **Publish** at the top.
 
 <picture>
   <source srcset="../images/section-theme-theme-settings-saved-dark.png" media="(prefers-color-scheme: dark)">
   <img src="../images/section-theme-theme-settings-saved.png" alt="Theme settings with Brand Colour changed to a plum colour; the preview buttons and sale banner are plum">
 </picture>
 
-The change reaches the store as soon as the panel's **Save** is clicked. **Publish** is not needed.
+The change reaches the store as soon as you click **Save theme settings**. **Publish** is not needed.
 
 :::note[Theme settings need the live theme]
 The panel is for the live theme. If the theme is not live, the panel says "Activate Diwali to change its settings."
@@ -80,7 +80,7 @@ The panel is for the live theme. If the theme is not live, the panel says "Activ
 ## What to tell your client
 
 - **Save draft** keeps a draft. **Publish** makes it live.
-- Colours and fonts have their own **Save**, and need no **Publish**.
+- Colours and fonts have their own **Save theme settings** button, and need no **Publish**.
 - Photos they upload are kept on the site. They are not in your app.
 - Their changes stay on their site. If you change a section file later, a page they have published does not pick it up. [Ship it](ship-it.md) explains why.
 

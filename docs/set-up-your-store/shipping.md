@@ -13,7 +13,7 @@ Meera offers two ways to deliver. Standard Delivery costs ₹99, and is free fro
 
 3. Type the name customers will see, who delivers it, and how long it takes. You cannot change the name later.
 
-4. Click **Add**.
+4. Click **Add service**.
 
 <picture>
   <source srcset="../images/setup-shipping-add-service-dark.png" media="(prefers-color-scheme: dark)">
@@ -33,7 +33,7 @@ A new service has no price yet, so customers cannot see it.
 
 2. In **Charge**, type the price. Keep **Order total from** at **0** to use this price for every order.
 
-3. Click **Add**.
+3. Click **Add row**.
 
 <picture>
   <source srcset="../images/setup-shipping-add-rule-dark.png" media="(prefers-color-scheme: dark)">
@@ -62,7 +62,7 @@ This part is optional.
      <img src="../images/setup-shipping-pickup-address.png" alt="The pickup address for Meera's shop">
    </picture>
 
-4. Click **Save**.
+4. Click **Save address**.
 
 <picture>
   <source srcset="../images/setup-shipping-pickup-locations-dark.png" media="(prefers-color-scheme: dark)">

@@ -22,7 +22,7 @@ A test uses one of your real orders, but it does not send any email or change an
      <img src="../images/automations-test-run.png" alt="A finished test: the wait and email boxes say Done">
    </picture>
 
-You see **Success** at the top when it worked. Every box after the first shows **Done** and what it would do. Here it says it would email John.
+You see **Success** at the top when it worked. Every box after the first shows **Done** and what it would do. Here it says it would email Rahul.
 
 A 2-day wait takes about 5 seconds in a test. Click **Skip** to jump ahead.
 

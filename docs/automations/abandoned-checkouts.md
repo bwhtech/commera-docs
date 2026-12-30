@@ -3,7 +3,7 @@ title: "Win back abandoned checkouts"
 ---
 Send a reminder to shoppers who started to check out but did not finish.
 
-John adds a pair of jeans to his cart, types his email at checkout, and then gets a phone call. He never comes back. With this turned on, he gets one email with a button that takes him back to his cart.
+Rahul adds a pair of jeans to his cart, types his email at checkout, and then gets a phone call. He never comes back. With this turned on, he gets one email with a button that takes him back to his cart.
 
 ## Steps
 

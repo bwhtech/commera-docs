@@ -71,7 +71,7 @@ After `migrate`, Commera checks every plugin that has a `commera_` hook. It prin
 
 <picture>
   <source srcset="../images/plugin-buylink-popup-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/plugin-buylink-popup.png" alt="The popup that John sees on the store when he opens his buy link">
+  <img src="../images/plugin-buylink-popup.png" alt="The popup that Rahul sees on the store when he opens his buy link">
 </picture>
 
 Other public examples are [commera_gift_wrap](https://github.com/Rl0007/commera_gift_wrap) and [commera_loyalty](https://github.com/Rl0007/commera_loyalty).

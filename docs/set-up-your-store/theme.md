@@ -14,7 +14,7 @@ In the sidebar, under **Storefront**, click **Themes**.
   <img src="../images/setup-theme-themes.png" alt="The Themes page, with Commera Standard live">
 </picture>
 
-**Current Theme** is the one customers see now. To use another one, find it under **Theme Library** and click **Switch Theme**.
+**Current theme** is the one customers see now. To use another one, find it under **More themes** and click **Install theme**. It moves to **Theme library**. Click **Switch** next to it, then **Switch theme**.
 
 ## Change your home page
 
@@ -38,7 +38,7 @@ In the sidebar, under **Storefront**, click **Themes**.
      <img src="../images/setup-theme-hero-image.png" alt="Adding a photo to the banner">
    </picture>
 
-6. Click **Publish**, then **Publish theme**. Customers see the new page right away.
+6. Click **Publish**, then **Publish page**. Customers see the new page right away.
 
 To add another part, click **+** next to **Home page**.
 
@@ -46,11 +46,11 @@ To add another part, click **+** next to **Home page**.
 
 1. At the bottom left, click **Theme settings**.
 
-2. Under **Brand**, upload your **Logo**. Under **Social Links**, add your links.
+2. Under **Brand**, upload your **Logo**. Under **Social links**, add your links.
 
 3. Scroll down to **Style** and choose your **Brand Colour**. It fills your main buttons.
 
-4. Click **Save**.
+4. Click **Save theme settings**.
 
 <picture>
   <source srcset="../images/setup-theme-theme-settings-dark.png" media="(prefers-color-scheme: dark)">

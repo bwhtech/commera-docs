@@ -18,11 +18,13 @@ A new store is private, so only you can see it. **Set up your store** lists the 
 
 ## Find your way around
 
-The menu on the left has three parts:
+The menu on the left has five parts:
 
-- **The top part** is for daily work: **Home**, **Search**, **Flow**, **Orders**, **Customers**, **Discounts**, **Automations** and **Analytics**.
-- **Catalog** is for what you sell: **Products**, **Stock**, **Collections** and **Options**.
-- **Storefront** is for how your store looks: **Themes**, **Menus**, **Info Pages**, **Translations** and **Reviews**.
+- **The top part** has **Home**, **Search**, **Flow**, and **Analytics**.
+- **Catalog** is for what you sell: **Products**, **Stock**, **Collections**, and **Options**.
+- **Selling** is for daily work: **Orders** and **Customers**.
+- **Marketing** helps you sell more: **Discounts**, **Gift cards**, **Automations**, and **Reviews**.
+- **Storefront** is for how your store looks: **Themes**, **Menus**, **Info pages**, and **Translations**.
 
 Click your store name at the top left to open the store menu.
 

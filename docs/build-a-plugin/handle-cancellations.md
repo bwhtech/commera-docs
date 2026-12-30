@@ -184,7 +184,7 @@ The rest of `refresh_order_status` does not change.
 
 1. Run `bench build --app commera_qikink`, then restart the bench.
 2. Place a COD order on the storefront as a shopper. Click **Confirm order** in `/commera`, and send it with **Send to Qikink**.
-3. As the shopper, open the order on the storefront and click **Cancel order** > **Yes, cancel order**. A red box at the top shows "This order is already being printed and can't be cancelled here. Contact the store."
+3. As the shopper, open the order on the storefront and click **Cancel order**, then **Cancel order** again to confirm. A red box at the top shows "This order is already being printed and can't be cancelled here. Contact the store."
 
    <picture>
      <source srcset="../images/plugin-cancel-refused-dark.png" media="(prefers-color-scheme: dark)">

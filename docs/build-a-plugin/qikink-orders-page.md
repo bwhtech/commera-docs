@@ -187,11 +187,11 @@ This logo is the default for every entry your plugin adds, such as its settings 
 2. Reload `/commera`. The sidebar shows a **Qikink** group with **Qikink orders** and **Settings**.
 3. Click **Qikink orders**. The list shows each sent order, for example `ORD-01010`, `ORD-01011` and `ORD-01012`. **Sent** shows the order's **Sent to Qikink At** time, or a dash when that field is empty.
 4. Click **Sync now**. The toast shows "Updated … orders from Qikink".
-5. Open **Settings**. Under **Installed plugins**, the **Qikink** tab shows your logo.
+5. Open **Settings**. Under **App plugins**, the **Qikink** tab shows your logo.
 
 <picture>
   <source srcset="../images/plugin-orders-page-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/plugin-orders-page.png" alt="The Qikink orders page with the sidebar group, the Sync now button and John Mathew's orders">
+  <img src="../images/plugin-orders-page.png" alt="The Qikink orders page with the sidebar group, the Sync now button and Rahul Agrawal's orders">
 </picture>
 
 ## Next steps

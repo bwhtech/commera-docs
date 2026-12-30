@@ -133,7 +133,7 @@ The build checks each dashboard entry. It refuses an unknown field, a dotted pat
 
 ## 4. Watch deliveries on a live site
 
-Commera lists each event delivery to your plugin in `/commera`, under **Settings > Plugins** > **Open** > **Recent deliveries**. The dashboard and Desk use different status names. [Events](../plugin-reference/events.md) lists both.
+Commera lists each event delivery to your plugin in `/commera`, under **Settings > Plugins**. Click your plugin to see its **Recent deliveries**. The dashboard and Desk use different status names. [Events](../plugin-reference/events.md) lists both.
 
 When your handler raises, Commera writes an Error Log titled `commera_events["order_paid"] hook failed: commera_qikink.orders.on_order_paid` and retries later. After the sixth failed attempt, the delivery is **Failed**.
 

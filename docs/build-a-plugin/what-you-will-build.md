@@ -10,7 +10,7 @@ The finished plugin is public at [github.com/Rl0007/commera_qikink](https://gith
 | Step | You add | You see it in |
 | --- | --- | --- |
 | 1. [Create the app](create-the-app.md) | A Frappe app with Commera's dashboard build | A **Qikink** row in the `/commera` sidebar, which becomes a **Qikink** group once there is a second row |
-| 2. [Add settings](add-settings.md) | A Qikink Settings DocType and its settings tab | **Settings > Installed plugins > Qikink** |
+| 2. [Add settings](add-settings.md) | A Qikink Settings DocType and its settings tab | **Settings > App plugins > Qikink** |
 | 3. [Connect to Qikink](connect-to-qikink.md) | An API client with a shared, cached access token | A Qikink order read from `bench console` |
 | 4. [Map products](map-products.md) | A Qikink SKU on each variant, a product card and a **Set Qikink SKUs** action | The product page in `/commera` |
 | 5. [Block unmapped carts](block-unmapped-carts.md) | A hook that refuses a Qikink product with no SKU | The storefront checkout |
