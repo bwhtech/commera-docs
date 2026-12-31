@@ -16,6 +16,22 @@ title: "SDK"
 | `commera.sdk.cart.set_cart_fields` | Saves your fields on the cart |
 | `commera.sdk.events.CommeraEvent` | The argument of an event handler. See [Events](events.md) |
 
+Themes and plugins can also call these modules. Read the code in `apps/commera/commera/sdk/` for their parameters.
+
+| Module | Functions |
+| --- | --- |
+| `commera.sdk.account` | `get_profile`, `update_profile`, `list_addresses`, `save_address`, `delete_address`, `list_orders`, `get_order`, `cancel_order`, `get_return_options`, `request_return`, `get_invoice_url`, `get_order_tracking`, `send_order_link` |
+| `commera.sdk.auth` | `send_login_code`, `log_in`, `send_signup_code`, `sign_up`, `send_checkout_code`, `sign_in_at_checkout`, `log_out` |
+| `commera.sdk.back_in_stock` | `notify_when_in_stock` |
+| `commera.sdk.cart` | `get_priced_cart`, `add_lines`, `update_lines`, `set_lines`, `remove_lines`, `set_cart_attributes`, `apply_code`, `add_discount_code`, `remove_discount_code`, `remove_gift_card` |
+| `commera.sdk.catalog` | `list_products`, `search`, `get_typeahead`, `get_product`, `get_product_cards_for`, `get_recommendations`, `list_brands`, `list_collections`, `get_collection`, `get_subcollection`, `get_listing_collection` |
+| `commera.sdk.checkout` | `get`, `refresh`, `set_addresses`, `set_store_pickup`, `list_pickup_locations`, `list_shipping_options`, `set_shipping_option`, `list_payment_methods`, `start_payment`, `complete` |
+| `commera.sdk.discounts` | `get_discount`, `list_discounts`, `create_discount`, `update_discount`, `add_code`, `generate_codes`, `preview_cart`, `get_order_discounts` |
+| `commera.sdk.format` | `money`, `money_html`, `signed_money_html`, `number`, `date`, `product_url`, `image_url`, `url`, `switch_url` |
+| `commera.sdk.gift_cards` | `check_balance`, `list_my_gift_cards`, `get_card_view` |
+| `commera.sdk.shop` | `get_shop`, `get_localization`, `get_menu`, `list_countries`, `get_address_format`, `list_other_market_countries`, `subscribe_to_newsletter`, `get_page`, `list_pages`, `get_sitemap` |
+| `commera.sdk.wishlist` | `get_wishlist`, `add_to_wishlist`, `remove_from_wishlist` |
+
 The return shapes are `TypedDict`s in `commera.sdk.types`.
 
 ## get_order
@@ -39,14 +55,19 @@ Returns an `Order` dict:
 | `shipping_address` | An `Address` dict: `name`, `address_title`, `address_line1`, `address_line2`, `city`, `state`, `pincode`, `country`, `phone`. The shipping address, else the billing address. `None` when there is neither |
 | `placed_on` | The transaction date |
 | `order_type` | The **Order Type** |
-| `currency`, `total`, `net_total`, `grand_total`, `rounded_total` | Totals in the order currency |
+| `currency`, `total`, `net_total`, `grand_total`, `rounded_total`, `rounding_adjustment` | Totals in the order currency |
 | `base_grand_total`, `base_rounded_total` | Totals in the company currency |
-| `payment_mode` | The checkout payment mode, for example `COD` |
+| `payment_mode`, `payment_state` | The checkout payment mode, for example `COD`, and how far the payment is |
+| `payment_receipt`, `payment_receipt_label` | The gateway's receipt, or `None` |
 | `is_paid`, `is_cancelled` | Booleans |
 | `status` | The order status that events fire on, for example `Shipped` |
 | `stage` | `{ key, label }`, the badge that the dashboard shows |
 | `plugin_fees` | A list of `{ description, amount }`, the fees that plugins added |
-| `items` | A list of lines: `line_id` (the Sales Order Item name), `item_code`, `title`, `size`, `qty`, `delivered_qty`, `rate`, `amount`, `image` |
+| `shipping`, `cod_charge`, `taxes`, `tax_summary` | The other charges on the order |
+| `discounts` | A list of `{ discount, code, title, discount_class, amount, line }` |
+| `gift_card_amount`, `applied_gift_cards` | What gift cards paid |
+| `attributes` | The cart attributes of the order |
+| `items` | A list of lines: `line_id` (the Sales Order Item name), `item_code`, `title`, `size`, `qty`, `delivered_qty`, `rate`, `amount`, `image`, `is_gift_card`, `discount`, `attributes` |
 | `tags` | The order's tags |
 | `plugin_fields` | The values of `extra_fields` |
 
@@ -106,7 +127,7 @@ Returns a dict of `CatalogItem` keyed by item code. A code that is not an Item i
 
 | Key | Value |
 | --- | --- |
-| `item_code`, `title` | The Item |
+| `item_code`, `title`, `unit`, `is_gift_card` | The Item |
 | `product` | The template Item, or the item itself when it has no template |
 | `is_listed` | `True` when a published option on the storefront sells the item |
 | `price` | What a shopper pays. `None` until the store's price lists are set in **Commera Settings** |
@@ -119,7 +140,7 @@ Returns a dict of `CatalogItem` keyed by item code. A code that is not an Item i
 
 ## get_cart and set_cart_fields
 
-`get_cart()` returns the session shopper's cart, a guest's included, or `None` when they have no cart. The `Cart` dict has `name`, `customer`, `currency`, `items` (`item_code`, `title`, `qty`, `rate`, `amount`), `total`, `grand_total` and `plugin_fields` (every Quotation field that an installed Commera plugin owns).
+`get_cart()` returns the session shopper's cart, a guest's included, or `None` when they have no cart. The `Cart` dict has `name`, `customer`, `currency`, `items` (`item_code`, `title`, `qty`, `rate`, `amount`, `discount`, `attributes`), `discounts`, `attributes`, `total`, `grand_total`, and `plugin_fields` (every Quotation field that an installed Commera plugin owns).
 
 `set_cart_fields(values)` saves your own Quotation fields on the cart, prices your fees again, and returns the checkout summary: `subtotal`, `shipping`, `cod_charge`, `plugin_fees`, `taxes`, `discount_amount`, `rounding_adjustment`, `total`, and the same figures for cash on delivery under `cash_on_delivery`.
 
@@ -133,7 +154,7 @@ def set_gift_wrap(enabled: bool):
 	return cart.set_cart_fields({"my_app_gift_wrap": int(enabled)})
 ```
 
-`set_cart_fields` throws `frappe.DoesNotExistError` when the shopper has no cart, and `frappe.ValidationError` for a field that your plugin does not own, or when the cart is already paid or a payment for it is in progress.
+Before checkout, `set_cart_fields` keeps the values on the shopper's cart, and makes a cart when they have none. It throws `frappe.ValidationError` for a field that your plugin does not own, or when the cart is already paid or a payment for it is in progress.
 
 ## as_plugin_user
 
@@ -152,7 +173,7 @@ def shipment_webhook():
 		orders.record_shipment(payload["order"], awb=payload["awb"], tracking_url=payload.get("tracking_url"))
 ```
 
-The plugin user holds every desk role. Verify the request before you enter the block. `as_plugin_user` throws when the plugin is not installed.
+The plugin user holds every desk role except Administrator, Employee, and Employee Self Service. Verify the request before you enter the block. `as_plugin_user` throws when the plugin is not installed.
 
 ## Next steps
 

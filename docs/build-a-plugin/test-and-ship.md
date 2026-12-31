@@ -58,9 +58,9 @@ class TestSendOrder(IntegrationTestCase):
 
 :::
 
-:::caution[Rollback runs per class, not per test]
+:::caution[Rollback depends on the Frappe version]
 
-`IntegrationTestCase` rolls back after each test class. Rows from one test are still there in the next test of the same class. Use a unique value per test, such as an AWB. Error Log rows survive the rollback too.
+On Frappe 17, `IntegrationTestCase` rolls back after each test. On Frappe 16, it rolls back only after the whole class, so rows from one test are still there in the next. Write tests that pass on both: make the rows a test needs inside that test or in `setUp`, and use a unique value per test for any unique field, such as an AWB.
 
 :::
 

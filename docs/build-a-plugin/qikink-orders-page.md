@@ -131,10 +131,12 @@ const ordersRequest = useMethodRead('commera_qikink.api.get_sent_orders', {
 const syncRequest = useMethodAction('commera_qikink.api.sync_open_orders');
 
 async function syncNow() {
-	await syncRequest.submit();
-	if (syncRequest.error) return;
-	toast.success(syncRequest.data);
-	ordersRequest.reload();
+	try {
+		toast.success(await syncRequest.submit());
+		ordersRequest.reload();
+	} catch {
+		// Commera has already shown the error as a toast.
+	}
 }
 
 const pageHeader = usePage();

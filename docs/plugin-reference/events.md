@@ -39,12 +39,12 @@ The first part of the dotted path must be your app's name. Commera uses it to fi
 | --- | --- | --- |
 | `id` | `str` | A stable ID. It is the same on each retry and on each repeat delivery |
 | `name` | `str` | The event name, for example `order_paid` |
-| `reference_doctype` | `str` | `Sales Order` for order events, `Item` for product and stock events. See the tables below for the others |
+| `reference_doctype` | `str` | `Sales Order` for order events, `Item` for product and stock events, `Commera Gift Card` for gift card events. See the tables below for the others |
 | `reference_name` | `str` | The name of the reference document |
 | `data` | `dict` | The event data, see below. `{}` when there is no data |
 | `created_at` | `datetime` | When Commera recorded the event |
 
-The `id` of an order event is `<order>-<event>`, for example `ORD-01010-order_placed`. An order event that can occur more than one time adds a key: `<order>-<event>-<key>`. A product or stock event is `<event>-<key>`. The item code is not in the `id`, so use `event.reference_name`.
+The `id` of an order event is `<order>-<event>`, for example `ORD-01010-order_placed`. An order event that can occur more than one time adds a key: `<order>-<event>-<key>`. A product or stock event is `<event>-<key>`. The item code is not in the `id`, so use `event.reference_name`. A gift card event is `<card>-<event>` when it can occur only once, and `<event>-<key>` when it can occur again.
 
 ## Order events
 
@@ -53,19 +53,19 @@ Commera fires order events only for store orders. A store order is a Sales Order
 | Event | When it fires | How often |
 | --- | --- | --- |
 | `order_placed` | The shopper places the order. A cash on delivery (COD) order is still a draft Sales Order | Once |
-| `order_paid` | Gateway orders: right after `order_placed`. COD orders: when the order is fully billed and every invoice is paid | Once |
+| `order_paid` | Online and free orders: right after `order_placed`. COD orders: when the order is fully billed and every invoice is paid | Once |
 | `order_cancelled` | The Sales Order is cancelled, from the storefront, the dashboard or Desk | Once |
-| `order_fulfilled` | The order status changes to Shipped, Delivered, Partially Returned or Returned, whichever comes first | Once |
+| `order_fulfilled` | The order status changes to Shipped, Delivered, Fulfilled, Partially Returned, or Returned, whichever comes first. Fulfilled is for an order that holds only gift cards | Once |
 | `order_shipment_dispatched` | A shipment of the order leaves the store | Once per Shipment |
 | `order_delivered` | The order status changes to Delivered | Once |
-| `order_returned` | The order status changes to Partially Returned or Returned | Once per status |
+| `order_returned` | A return Delivery Note for the order is submitted, or the carrier returns the parcel (RTO) | Once per return Delivery Note, or once for an RTO |
 | `order_refunded` | A refund Payment Entry for the order is submitted | Once per Payment Entry |
 | `order_updated` | A submitted order is saved, or its order status changes | Each time |
 | `discount_used` | The order is placed with a discount | Once per discount and code |
 
-:::note[A free order is never paid]
+:::note[A free order is paid too]
 
-Commera fires `order_paid` at placement only when the gateway charged an amount above zero. An order with a grand total of 0 gets `order_placed` and no `order_paid`. If your plugin must act on every order, handle `order_placed` too.
+An order with a grand total of 0, for example after a 100% discount, gets `order_placed` and then `order_paid`. A COD order gets `order_paid` only when the cash is recorded. If your plugin must act on every order at placement, handle `order_placed`.
 
 :::
 
@@ -81,12 +81,13 @@ Every order event carries a snapshot of the order, taken when the event fires.
 | `payment_mode` | The checkout payment mode, for example `COD` |
 | `docstatus` | `0` draft, `1` submitted, `2` cancelled, when the event fired |
 | `shipping_address` | The address the order ships to: its shipping address, else its billing address. `None` when it has neither |
+| `discounts` | A list of `{ discount, code, title, discount_class, amount, line }`, one for each discount on the order |
 
 `shipping_address` is a dict with the Address `name` and `address_title`, `address_line1`, `address_line2`, `city`, `state`, `pincode`, `country` and `phone`. [`get_order`](sdk.md#get_order) returns the same dict.
 
 `order_refunded` adds `payment_entry` (the refund Payment Entry, also the key in `event.id`) and `amount` (the part of this refund that goes to this order, in the order currency, with tax and shipping).
 
-`order_returned` adds `status` (`Partially Returned` or `Returned`) and `partial` (`True` for Partially Returned).
+`order_returned` adds `status` (`Partially Returned` or `Returned`) and `partial` (`True` for Partially Returned). When a return Delivery Note fired it, it also adds `delivery_note`, which is the key in `event.id`.
 
 `order_shipment_dispatched` adds `shipment` (the Shipment name), `carrier`, `awb`, `tracking_url` and, when the shipment lists them, `line_items`.
 
@@ -133,6 +134,24 @@ A new product fires nothing until you publish it. `changed` tells you what to re
 
 Commera records these events only when at least one plugin handles them.
 
+## Gift card events
+
+The reference document is the `Commera Gift Card`.
+
+| Event | When it fires | How often | Added to `event.data` |
+| --- | --- | --- | --- |
+| `gift_card_issued` | The card becomes active: when it is issued, or on its send date | Once | `note`, and `transaction` when the card is active at once |
+| `gift_card_updated` | The card is edited, frozen, or unfrozen | Each time | `note`, and `reason` for a freeze or an unfreeze |
+| `gift_card_redeemed` | The card pays for an order | Once per transaction | `amount`, `balance_after`, `transaction`, `sales_order`, `note` |
+| `gift_card_credited` | Balance is added to the card | Once per transaction | `amount`, `balance_after`, `transaction`, `reason`, `sales_order`, `note` |
+| `gift_card_debited` | Balance is taken off the card by hand | Once per transaction | `amount`, `balance_after`, `transaction`, `sales_order`, `note` |
+| `gift_card_disabled` | The card is disabled | Once | `remaining_balance`, `reason`, `transaction`, `note` |
+| `gift_card_expired` | The card passes its expiry date | Once | `remaining_balance`, `transaction`, `reason`, `note` |
+
+Every gift card event also carries `gift_card` (the record name), `masked_code`, `last_characters`, `status`, `source`, `initial_value`, `balance`, `currency`, `customer`, `sales_order`, `expires_on`, and `recipient_email`. The full code is never in the data.
+
+Commera records `gift_card_issued`, `gift_card_redeemed`, and `gift_card_expired` every time, because automations use them. It records the other four only when an app handles them.
+
 ## Cart and storefront events
 
 | Event | When it fires | Reference document | `event.data` |
@@ -148,7 +167,7 @@ The storefront events fire one time per record for each transaction. Commera rec
 
 - **After commit.** Commera queues the delivery after the transaction commits. If the action rolls back, the event does not exist.
 - **Background job.** Each delivery runs on the `default` queue. Do not use `frappe.local.request`, a shopper session or a cart cookie.
-- **User.** The handler runs as `commera-plugins@commera.local`. This user has every desk role, so permission checks pass. Documents that your handler makes show this user as the owner.
+- **User.** The handler runs as `commera-plugins@commera.local`. This user has every desk role except Administrator, Employee, and Employee Self Service, so permission checks on store records pass. Documents that your handler makes show this user as the owner.
 - **Lanes.** Deliveries in one lane run one at a time, oldest first. For order events, each plugin has one lane per order: your `order_placed` handler finishes before your `order_paid` handler starts. For item events, each plugin has one lane per item and event. Plugins never share a lane.
 - **At least once.** Commera never fires the same `event.id` twice, but it can deliver it twice. A worker can stop after your handler commits and before Commera marks the delivery done.
 - **Commits.** Commera commits after each handler that succeeds. Writes that you commit stay, even if the handler raises later. Commera rolls back the rest.
@@ -177,7 +196,7 @@ A System Manager sees a **Retry** button on a Failed delivery, in the list and o
 
 ## Retention
 
-Commera keeps order events, because their rows stop an order event from firing twice. **Log Settings** deletes `product_updated` and `inventory_changed` events after 14 days, unless a delivery of the event is still waiting.
+Commera keeps order and gift card events, because their rows stop an event from firing twice. **Log Settings** deletes `product_updated` and `inventory_changed` events after 14 days, unless a delivery of the event is still waiting.
 
 ## Next steps
 

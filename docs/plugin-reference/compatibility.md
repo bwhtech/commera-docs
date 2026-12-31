@@ -40,7 +40,7 @@ Frappe caches `hooks.py`. After you add or change a hook, run `bench --site <sit
 
 ## Custom Field names
 
-Start every Custom Field that your plugin adds with your app name and an underscore, for example `my_app_status`. Commera checks this on Sales Order, Quotation, Sales Invoice, Item and Customer.
+Start every Custom Field that your plugin adds with your app name and an underscore, for example `my_app_status`. Commera checks this on Sales Order, Quotation, Sales Invoice, Item, Customer, and Address.
 
 | Where | What happens with a field without the prefix |
 | --- | --- |
@@ -66,7 +66,7 @@ Your plugin can read ERPNext's own fields, such as **Delivered by Supplier (Drop
 | `@commera/plugin-kit` | `link:../commera/packages/plugin-kit` (the kit inside your Commera) |
 | `vue`, `vite`, `@vitejs/plugin-vue` | What `apps/commera/dashboard/package.json` pins when you run the command |
 
-It copies the `vue`, `vite` and `@vitejs/plugin-vue` versions from your Commera's dashboard, so your plugin starts on the versions that your Commera runs. Today that is `vue` `^3.5.43`, `vite` `^5.4.11` and `@vitejs/plugin-vue` `^6.0.10`. You do not add `frappe-ui`: the dashboard supplies it, today at `1.0.2`. Keep `vue` on the same minor version as the dashboard. Your plugin compiles its templates with its own `vue`, but they run on the dashboard's copy. The build does not bundle `vue`, `frappe-ui`, `frappe-ui/list`, `frappe-ui/charts` or `@commera/admin`: the dashboard supplies them.
+It copies the `vue`, `vite` and `@vitejs/plugin-vue` versions from your Commera's dashboard, so your plugin starts on the versions that your Commera runs. Today that is `vue` `^3.5.44`, `vite` `^8.3.7`, and `@vitejs/plugin-vue` `^6.0.10`. You do not add `frappe-ui`: the dashboard supplies it, today at `1.3.0`. Keep `vue` on the same minor version as the dashboard. Your plugin compiles its templates with its own `vue`, but they run on the dashboard's copy. The build does not bundle `vue`, `frappe-ui`, `frappe-ui/list`, `frappe-ui/charts` or `@commera/admin`: the dashboard supplies them.
 
 Commit `yarn.lock`. Bench installs with `yarn install --frozen-lockfile`.
 

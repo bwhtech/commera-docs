@@ -41,9 +41,9 @@ class TestOrders(IntegrationTestCase):
 
 Call the handler twice in one test. Delivery is at least once, so a second call must do nothing.
 
-:::caution[Rollback is per test class]
+:::caution[Rollback depends on the Frappe version]
 
-`IntegrationTestCase` rolls back after the whole class, not after each test. Rows from one test are still there in the next. Use a unique value per test for any unique field, such as an AWB. Error Log rows survive the rollback.
+On Frappe 17, `IntegrationTestCase` rolls back after each test. On Frappe 16, it rolls back only after the whole class, so rows from one test are still there in the next. Write tests that pass on both: make the rows a test needs inside that test or in `setUp`, and use a unique value per test for any unique field, such as an AWB.
 
 :::
 

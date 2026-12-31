@@ -377,7 +377,6 @@ action.onSubmit(async () => {
 		plain_product: row.plain_product ? 1 : 0,
 	}))
 	await saveRequest.submit({ item: record.value.name, skus })
-	if (saveRequest.error) throw saveRequest.error
 	toast.success('Qikink SKUs saved')
 	return { reload: true }
 })
