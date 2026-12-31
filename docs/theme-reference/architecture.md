@@ -70,7 +70,7 @@ Shop Base Theme has no pages. Activated alone, it changes no URL. It ships:
 
 | File | What it gives |
 | --- | --- |
-| `components/base.html` | The HTML skeleton: the `lang` and `dir` attributes, SEO meta tags and JSON-LD, analytics tags, the favicon, the merchant's `--ls-*` colours, Alpine.js and its Persist and Collapse plugins, the cart, translation, wishlist and toast stores, the query string helper, and the toast |
+| `components/base.html` | The HTML skeleton: the `lang` and `dir` attributes, SEO meta tags and JSON-LD, analytics tags, the favicon, the merchant's `--ls-*` colours, Alpine.js and its Persist and Collapse plugins, the cart, wishlist, and toast stores, the query string helper, and the toast |
 | `components/macros/branding.html` | `brand_logo(css_class)` and `brand_name()` |
 | `images/placeholder.svg` | An image for products without one |
 | `scripts/vendor/alpinejs/` | Alpine.js and its plugins |

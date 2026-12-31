@@ -15,10 +15,12 @@ The **Themed Routes** table in **Shop Theme Settings** maps each URL to a file i
 
 | URL | File |
 | --- | --- |
-| `/en`, `/ar` | `pages/index.html` |
-| `/en/products` | `pages/products/list.html` |
-| `/en/products/<route>` | `pages/products/details.html` |
-| `/en/cart` | `pages/cart/cart.html` |
+| `/` | `pages/index.html` |
+| `/products` | `pages/products/list.html` |
+| `/products/<route>` | `pages/products/details.html` |
+| `/cart` | `pages/cart/cart.html` |
+
+The store's default language has no prefix. Another language does, such as `/ar/products`, and uses the same file.
 
 The full table is in [Routes and pages](../theme-reference/routes-and-pages.md). Acme has only two pages. For every other URL, Commera looks in Shop Base Theme, which has no pages, and then serves its core page.
 
@@ -27,7 +29,7 @@ The full table is in [Routes and pages](../theme-reference/routes-and-pages.md).
 Create `acme_theme/themes/acme/pages/index.py`:
 
 ```python
-from commera.utils import get_product_list
+from commera.catalog.grid import get_product_list
 from commera.www import index
 
 
@@ -40,7 +42,7 @@ def get_context(context):
 
 The controller first calls Commera's own home page controller, `commera.www.index.get_context`. That call sets the SEO data and the home page settings. Then it adds the two values that the Acme template uses. `sort_by="new_arrival"` puts the newest products first. Without it, the list is in name order.
 
-`commera.www.index`, `commera.www.products.details` and `commera.utils.get_product_list` are Commera's own page code, not a fixed API. Check your controllers after each Commera update.
+`commera.www.index`, `commera.www.products.details` and `commera.catalog.grid.get_product_list` are Commera's own page code, not a fixed API. Check your controllers after each Commera update.
 
 A controller has these rules:
 
@@ -131,11 +133,12 @@ Then create `acme_theme/themes/acme/pages/products/details.html`:
 		},
 		add_to_cart() {
 			if (!this.selected_variant) {
-				toast($store.i18n.t("Please select a size first!"), { type: "warning" });
+				toast({{ _("Please select a size first!") | tojson }}, { type: "warning" });
 				return;
 			}
-			$store.cart.add(this.product, this.selected_variant, this.price, this.default_price, this.brand, this.sizes, 1);
-			toast($store.i18n.t("Item added to your bag"), { type: "success" });
+			if ($store.cart.add(this.product, this.selected_variant, this.price, this.default_price, this.brand, this.sizes, 1)) {
+				toast({{ _("Item added to your bag") | tojson }}, { type: "success" });
+			}
 		}
 	}'>
 	<img class="acme-product-image" src="{{ (images or [None])[0] or '/assets/commera/themes/shop_base_theme/images/placeholder.svg' }}" alt="{{ product_variant.display_name }}">
@@ -163,7 +166,9 @@ Then create `acme_theme/themes/acme/pages/products/details.html`:
 
 The product controller reads the product from the URL and the size from `?size=`. It sets `product_variant`, `selected_item`, `available_sizes`, `selected_price`, `default_price` and `product_in_stock`. A size change reloads the page, so the controller can find the price and stock of that size.
 
-`$store.cart.add()` and `toast()` come from Shop Base Theme. `$store.cart.add()` parses the variant as JSON and throws an error on an empty value. The check in `add_to_cart()` stops that and shows a message.
+`$store.cart.add()` and `toast()` come from Shop Base Theme. `$store.cart.add()` parses the variant as JSON and throws an error on an empty value. The check in `add_to_cart()` stops that and shows a message. `$store.cart.add()` returns how many it added. It returns 0 when there is no more stock, and shows its own message.
+
+The messages are translated with `_()` when the page renders, and `tojson` turns them into JavaScript strings.
 
 :::caution[Keep the query string when you change the size]
 
@@ -175,7 +180,7 @@ Single-quote the `x-data` attribute. The `tojson` filter writes double quotes, a
 
 ## Check it works
 
-Open `/en?preview_theme=Acme` and `/en/products/<a product route>?preview_theme=Acme`. The pages have no styles yet. You add them in the next step. [Preview and ship](preview-and-ship.md) explains the preview parameter.
+Open `/?preview_theme=Acme` and `/products/<a product route>?preview_theme=Acme`. The pages have no styles yet. You add them in the next step. [Preview and ship](preview-and-ship.md) explains the preview parameter.
 
 Changes to `.html` files show when you reload the page. Changes to a `.py` controller also show on reload, because Commera loads the file again when it changes.
 

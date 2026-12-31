@@ -13,7 +13,7 @@ These are the traps that the other reference pages do not cover at the point of 
 ## Outbound API calls
 
 - **Frappe logs every failed request.** `frappe.integrations.utils.make_get_request` and `make_post_request` write an Error Log before they raise, for every failed request: a 4xx or 5xx answer, a connection error or a reply that is not JSON. An expected 401 that your code handles, for example before it gets a new token, still adds an Error Log row.
-- **No timeout argument.** These helpers take no `timeout=` keyword. Do not pass one.
+- **There is no time limit by default.** These helpers wait until the other side answers. Pass `timeout=` with a number of seconds, for example `make_get_request(url, timeout=10)`, so a slow partner cannot hold a worker.
 
 ## Dashboard
 

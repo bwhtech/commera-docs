@@ -32,7 +32,13 @@ When ERPNext cancels a Sales Order, it clears the `sales_order` link on the line
 
 ## 2. Refuse the cancel
 
-Create `commera_qikink/cancellations.py`:
+Add the new status to `commera_qikink/orders.py`, next to `SENT_STATUS`:
+
+```python
+CANCELLED_STATUS = "Cancelled"
+```
+
+Then create `commera_qikink/cancellations.py`:
 
 ```python
 import frappe
@@ -60,6 +66,8 @@ def validate_cancel(doc, method=None):
 def is_cancelled_on_qikink(status: str | None) -> bool:
 	return cstr(status).casefold() == CANCELLED_STATUS.casefold()
 ```
+
+`is_final_status` does not exist yet. You add it to `order_status.py` in part 4, so do not restart the bench before that.
 
 The hook lets an unsent order cancel. It also lets the cancel run when the status is **Cancelled**: your staff marked it, or the status sync read it from Qikink. Then the hook cancels the Purchase Order first. In every other case, it refuses with one message.
 

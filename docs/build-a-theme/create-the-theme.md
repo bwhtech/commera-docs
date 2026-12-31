@@ -46,7 +46,7 @@ In this guide, file paths start at the app's repository root, `apps/acme_theme/`
     | --- | --- |
     | Theme Name | `Acme` |
     | Theme Type | `Classic` |
-    | Module | `Acme Theme`. Change it from the default, `Shop Themes`. |
+    | Module | `Acme Theme`. It starts empty. |
     | Is Standard | Ticked |
     | Parent Theme | `Shop Base Theme` |
     | Theme Settings | Leave it empty |
@@ -71,7 +71,7 @@ A theme name can have letters, digits, spaces, `-` and `_`. Commera makes the fo
 
 :::caution[Set Module before the first save]
 
-Commera makes the theme folders once, on the first save, in the app that owns the selected **Module**. **Module** starts as `Shop Themes`, which is Commera's own module. If you keep it, the folders go into the Commera app, not yours, and your files do not ship with your app.
+Commera makes the theme folders once, on the first save, in the app that owns the selected **Module**. If you pick `Shop Themes`, which is Commera's own module, the folders go into the Commera app, not yours, and your files do not ship with your app.
 
 If you saved with the wrong module, clear **Is Standard**, save, and then delete the record. In developer mode, Commera deletes the folders and the record's JSON file of a theme that is not standard. Then create the record again with **Module** set.
 
@@ -81,7 +81,7 @@ If you delete a standard theme, Commera keeps its files. Find the theme's `<fold
 
 :::caution[Tick Is Standard]
 
-Commera writes the record to your app only when **Is Standard** is ticked. Without it, the theme exists only in this site's database, and `bench migrate` on another site cannot create it.
+Commera writes the record to your app only when **Is Standard** is ticked. For a new Classic theme in developer mode, Commera ticks it for you when you save. A Sections theme without it stays in this site's database, and `bench migrate` on another site cannot create it.
 
 :::
 

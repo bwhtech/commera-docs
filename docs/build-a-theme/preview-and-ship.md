@@ -14,15 +14,15 @@ In this step, you preview your theme, make it live, and ship it to another site.
 Add `?preview_theme=<Theme Name>` to any storefront URL. Use the theme name, not the folder name. Letter case does not matter. Encode the spaces as `%20`:
 
 ```
-/en?preview_theme=Acme
-/en/products?preview_theme=Acme%20Catalog
+/?preview_theme=Acme
+/products?preview_theme=Acme%20Catalog
 ```
 
 Only your request gets the preview theme. Shoppers still get the live theme.
 
-:::caution[Preview works only in developer mode]
+:::caution[preview_theme works only in developer mode]
 
-Commera ignores `preview_theme` when developer mode is off. On a production site, test a theme on a copy of the site, or make it live at a quiet time.
+Commera ignores `preview_theme` when developer mode is off. On a production site, open a **Sections** theme in the theme editor and click **Preview on store**. For a **Classic** theme, test on a copy of the site, or make it live at a quiet time.
 
 :::
 
@@ -90,7 +90,7 @@ If a theme uses its own **Theme Settings** DocType, made with the **Scaffold The
 Test every theme before you give it to a merchant:
 
 - **Shoppers**: test as a guest, and as a signed-in customer.
-- **Languages**: test in English (`/en`) and Arabic (`/ar`). The Arabic pages are right-to-left. Check that the layout, icons and prices read correctly.
+- **Languages**: test every language that the store publishes. The default language has no prefix, and the others do, such as `/ar`. Arabic pages are right-to-left. Check that the layout, icons and prices read correctly.
 - **Screen widths**: test at 1440 px and at 390 px. On a phone, every button and link must be easy to tap.
 - **Data**: test with products that have many sizes, a sold-out size, a discount and no image. Test a category with more than one page of products.
 - **Every flow**: browse, search, add to cart, check out, and open the order in the account pages.

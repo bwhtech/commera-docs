@@ -122,10 +122,10 @@ On the **Style** tab of that doctype, every field becomes a CSS variable on the 
 
 | Field | Label in the editor | Used for |
 | --- | --- | --- |
-| `brand_color` | Brand Colour | Main buttons and the cart count |
-| `brand_text_color` | Text on Brand Colour | Text on those buttons |
+| `brand_color` | Brand colour | Main buttons and the cart count |
+| `brand_text_color` | Text on brand colour | Text on those buttons |
 | `font` | Font | All text. A Google Fonts name. |
-| `heading_font` | Heading Font | Headings. A Google Fonts name. |
+| `heading_font` | Heading font | Headings. A Google Fonts name. |
 
 You want these to be right on day one, and to come with the app when you move it. So set a `default` in the doctype file, instead of typing them into a form.
 
@@ -135,13 +135,13 @@ You want these to be right on day one, and to come with the app when you move it
    {
     "fieldname": "brand_color",
     "fieldtype": "Color",
-    "label": "Brand Colour",
+    "label": "Brand colour",
     "default": "#9a1b2f"
    },
    {
     "fieldname": "brand_text_color",
     "fieldtype": "Color",
-    "label": "Text on Brand Colour",
+    "label": "Text on brand colour",
     "default": "#fff7e6"
    },
    ```
@@ -156,7 +156,7 @@ You want these to be right on day one, and to come with the app when you move it
    {
     "fieldname": "heading_font",
     "fieldtype": "Data",
-    "label": "Heading Font",
+    "label": "Heading font",
     "default": "Playfair Display"
    }
    ```
@@ -193,7 +193,7 @@ A default shows until the merchant saves a value of their own. They can change a
 
 <picture>
   <source srcset="../images/section-theme-theme-settings-style-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/section-theme-theme-settings-style.png" alt="The Theme settings panel, Style part, with Brand Colour, Text on Brand Colour, Font and Heading Font filled in">
+  <img src="../images/section-theme-theme-settings-style.png" alt="The Theme settings panel, Style part, with Brand colour, Text on brand colour, Font, and Heading font filled in">
 </picture>
 
 :::note[Fonts are Google Fonts names]

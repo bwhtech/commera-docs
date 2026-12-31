@@ -9,7 +9,7 @@ Meera starts with cash on delivery, because many of her customers in Jagdalpur l
 
 1. Click your store name at the top left, click **Settings**, then **Payments**.
 
-2. Turn on **Offer cash on delivery**.
+2. Check that **Offer cash on delivery** is on. It is already on in a new store. If you do not want it, turn it off.
 
 3. To add a small charge on small orders, fill in **COD charge** and **Apply COD charge up to**. Meera charges ₹49 on orders up to ₹999. Leave the second box at **0** to never charge it.
 

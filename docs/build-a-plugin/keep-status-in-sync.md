@@ -96,7 +96,7 @@ def save_order(sales_order: str, qikink_order: dict):
 		deliver_drop_ship_order(sales_order)
 ```
 
-`record_shipment` without a `provider` records a shipment that someone else booked. It makes or updates a **Shipment** for the order, keyed on the AWB. It makes no Delivery Note. Commera then moves the order status and fires `order_fulfilled` and `order_delivered`. The shopper's order page moves to **Shipped**, then **Delivered**. A theme can also show the carrier, the AWB and the tracking link: `get_order_tracking` returns them.
+`record_shipment` without a `provider` records a shipment that someone else booked. It makes or updates a **Shipment** for the order, keyed on the AWB. It makes no Delivery Note. Commera then moves the order status and fires `order_fulfilled` and `order_delivered`. The shopper's order page moves to **Shipped**, then **Delivered**. A theme can also show the carrier, the AWB and the tracking link: `commera.sdk.account.get_order_tracking` returns them.
 
 :::tip
 

@@ -40,10 +40,10 @@ When it finishes, your site's page opens.
 
    <img src="../images/commera-self-host-store-details.png" alt="Your store, with the name Meera Store, Fashion and India chosen" width="440">
 
-5. Click **Continue**.
+5. Click **Create store**.
 
 :::caution[Check the country and currency]
-Your accounts are created from these answers. Check them before you click **Continue**.
+Your accounts are created from these answers. Check them before you click **Create store**.
 :::
 
 ## Set up email

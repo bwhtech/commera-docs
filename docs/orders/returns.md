@@ -26,14 +26,14 @@ The days are counted from the delivery date, and the last day is included. Rahul
 
 2. He clicks **Return items**.
 
-3. He ticks the items, picks a reason and clicks **Request return**.
+3. He ticks the items and clicks **Request return**. He can also pick a reason and add a note.
 
 <picture>
   <source srcset="../images/orders-return-request-dark.png" media="(prefers-color-scheme: dark)">
   <img src="../images/orders-return-request.png" alt="Rahul asking to return his order">
 </picture>
 
-Rahul's page tells him that you will email the pickup or drop-off details. Commera does not send those details for you. Open the order, click **⋯** at the top right, then **Email customer**.
+Rahul's page tells him that his request has been sent to you for review. Commera does not send him pickup or drop-off details. To send them, open the order, click **⋯** at the top right, then **Email customer**.
 
 ## Take the items back
 

@@ -171,7 +171,7 @@ The layout from step 2 loads this file after Commera's `tailwind.css`. Plain CSS
 
 ## Check it works
 
-Open `/en?preview_theme=Acme`. The home page has the Acme header, a hero in the merchant's primary colour, and the eight newest products:
+Open `/?preview_theme=Acme`. The home page has the Acme header, a hero in the merchant's primary colour, and the eight newest products:
 
 <img src="../images/theme-acme-home.png" alt="The Acme home page in preview" width="944">
 
@@ -208,7 +208,7 @@ Tailwind v4 scans the folder that you run it from for class names. If you run it
 
 :::
 
-Shop Default Theme uses this setup. Read its `tailwind.input.css` and `styles/tokens.css` for a working example. Do not use its `components/base.html` as a model for your layout. It is an older copy.
+Commera Standard uses this setup. Read `tailwind.input.css` and `styles/tokens.css` in `apps/commera/commera/themes/commera_standard/` for a working example.
 
 ## Next steps
 

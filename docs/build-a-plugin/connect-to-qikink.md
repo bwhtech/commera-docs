@@ -181,7 +181,7 @@ Qikink puts the error text in different keys. A bad value returns `{"error": tru
 
 :::note[Every failed request adds an Error Log]
 
-Frappe's `make_get_request` and `make_post_request` write an Error Log before they raise an HTTP error. A refused token on the retry path, or a Qikink 400, adds a row to **Error Log** although the client handles it. These two functions also take no `timeout` argument.
+Frappe's `make_get_request` and `make_post_request` write an Error Log before they raise an HTTP error. A refused token on the retry path, or a Qikink 400, adds a row to **Error Log** although the client handles it. They also wait for a reply with no time limit. Pass `timeout=` with a number of seconds to set one.
 
 :::
 

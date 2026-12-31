@@ -57,7 +57,7 @@ The product is saved as a draft. Customers cannot see it yet.
 
 ## Put it on your store
 
-Click **Publish**. The label at the top changes from **Not published** to **Published**.
+Click **Publish**. The label at the top changes from **Not published** to **Published · Store private**. After you [open your store](before-launch.md), it says **Published**.
 
 <picture>
   <source srcset="../images/setup-first-product-photo-and-publish-dark.png" media="(prefers-color-scheme: dark)">

@@ -8,7 +8,7 @@ Theme templates are Jinja. This page lists the context that every themed page ge
 Commera builds the context in this order. A later step can replace a value from an earlier step.
 
 1. `is_rtl`: true when the page language is right-to-left (Arabic).
-2. The named groups of the matched route, such as `lang` and `route`. Commera also puts them in `frappe.form_dict`.
+2. The named groups of the matched route, such as `route`. Commera also puts them in `frappe.form_dict`.
 3. The Website Settings context from Frappe, including `boot`.
 4. `app_name` and `app_logo`, from **Website Settings**. `app_name` is "Commera" when it is not set.
 5. `shop_name`, the store name from Commera's settings. Use this, and not `app_name`, when you print the store name.
@@ -37,7 +37,7 @@ Commera adds these methods to every template.
 | `shop_theme_config()` | The settings document, or an empty dict | Read the active theme's **Theme Settings** |
 | `format_theme_css()` | `str` | Print the merchant's `--ls-*` colours. `base.html` already calls it. |
 | `url(path)` | `str` | Link to a store page. It adds the language when the store has more than one: `url('/products')` gives `/products` or `/ar/products`. |
-| `get_currency_symbol()` | `str` | Get the store currency's symbol. For SAR it returns an HTML `<span>`. |
+| `get_currency_symbol()` | `str` | Get the store currency's symbol, as plain text. It is empty when the site hides currency symbols. |
 | `get_brand_assets()` | A dict with `logo`, `footer_logo` and `favicon` | Get the store's brand images. Each falls back to a bundled default. |
 | `get_header_data()` | A dict, with `navigation_menu` | Build the header navigation |
 | `get_storefront_menu()` | The enabled menu items, as a tree | Build a menu from the merchant's navigation settings |

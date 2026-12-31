@@ -26,7 +26,7 @@ Create `acme_theme/themes/acme/components/theme_layout.html`:
 {% block body_class %}theme-acme{% endblock %}
 
 {% block chrome_top %}
-	{% block site_header %}
+	{% block header %}
 	<header class="acme-header">
 		<a class="acme-brand" href="{{ url('/') }}">{{ brand_logo(css_class="acme-logo") }}</a>
 		<nav class="acme-nav">
@@ -40,7 +40,7 @@ Create `acme_theme/themes/acme/components/theme_layout.html`:
 {% endblock %}
 
 {% block chrome_bottom %}
-	{% block site_footer %}
+	{% block footer %}
 	<footer class="acme-footer">
 		<p>&copy; {{ frappe.utils.nowdate()[:4] }} {{ shop_name }}</p>
 	</footer>
@@ -50,7 +50,7 @@ Create `acme_theme/themes/acme/components/theme_layout.html`:
 
 `components/base.html` is not in your theme. Commera finds it in the parent theme, Shop Base Theme. The same is true for `components/macros/branding.html`, which has the `brand_logo()` macro. The macro shows the **App Logo** from Desk's **Website Settings**, or the **App Name** when there is no logo.
 
-`url()` adds the language to a link, such as `/ar/products`, when the store has more than one language. Do not write `/en` in a link by hand.
+`url()` adds the language to a link, such as `/ar/products`, when the store has more than one language. Do not write a language such as `/ar` in a link by hand.
 
 The cart count reads `$store.cart`. Shop Base Theme loads that Alpine store on every page, so your layout does not load it.
 
@@ -82,7 +82,7 @@ If you empty `seo` or `json_ld`, every page loses its meta tags, canonical URL, 
 
 ### Name the header and footer blocks
 
-Name the layout file `components/theme_layout.html`. Put the header in a block named `site_header` and the footer in a block named `site_footer`, as the Acme layout does. The names `header` and `footer` also work. The `/commera` dashboard renders this file to preview the header and the footer, and it empties the block that it does not show. With a different file name or different block names, the preview shows the wrong part of the page.
+Name the layout file `components/theme_layout.html`. Put the header in a block named `header` and the footer in a block named `footer`, as the Acme layout does. The `/commera` dashboard renders this file to preview the header and the footer, and it empties the block that it does not show. With a different file name or different block names, the preview shows the wrong part of the page.
 
 ## 3. Import macros with context
 
@@ -107,7 +107,7 @@ Shop Base Theme adds a toast, the "Item added to your bag" message, to every pag
 
 Without it, the toast shows as a large unstyled shape under the footer.
 
-Tailwind resets the size and weight of headings. Set `h1`, `h2` and the other headings in your own CSS. Shop Default Theme loads the same file. Load it in a Tailwind theme too, because your own Tailwind build contains only the classes that your templates use.
+Tailwind resets the size and weight of headings. Set `h1`, `h2` and the other headings in your own CSS. Load the file in a Tailwind theme too, because your own Tailwind build contains only the classes that your templates use.
 
 ## Next steps
 

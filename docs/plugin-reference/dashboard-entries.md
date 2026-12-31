@@ -171,7 +171,7 @@ bench --site <site> install-app my_app
 From the bench folder itself, bench reads `init` as its own `bench init` and stops with `No such command 'commera'`.
 :::
 
-The command adds `required_apps = ["commera"]`, `commera_api_version = [1]` and `commera_plugin_title` to `hooks.py`. `commera_plugin_title` is the name Commera shows for your plugin: the sidebar group of a plugin with two or more pages or sidebar actions, **Settings → Plugins** and the search palette. A plugin with one page or one sidebar action shows that entry's `label` in the sidebar instead. It starts as your `app_title`. Without it, Commera uses `app_title`. It writes `package.json`, `commera/vite.config.js`, a starter page, `my_app/api.py` and `commera/README.md`, and then runs `yarn install`.
+The command adds `required_apps = ["commera"]`, `commera_api_version = [1]` and `commera_plugin_title` to `hooks.py`. `commera_plugin_title` is the name Commera shows for your plugin: the sidebar group of a plugin with two or more pages or sidebar actions, **Settings → Plugins** and the search palette. A plugin with one page or one sidebar action shows that entry's `label` in the sidebar instead. It starts as your `app_title`. Without it, Commera uses `app_title`. It writes `package.json` and `my_app/api.py`, runs `yarn install`, and then writes `commera/vite.config.js`, `commera/plugin-icon.svg`, a starter page, and `commera/README.md`.
 
 ```
 my_app/
@@ -210,7 +210,7 @@ The command never overwrites: it stops when the placement or the method already 
 
 | Folder under `commera/` | Where it shows | Required fields | Optional fields |
 | --- | --- | --- | --- |
-| `pages/<name>/index.vue` | `/commera/plugins/<app>/<name>`, plus a sidebar row | `label` | `icon`, `requires`, `condition`, `sidebar`, `order` |
+| `pages/<name>/index.vue` | `/commera/plugins/<app>/<name>`, plus a sidebar row | `label` | `icon`, `requires`, `condition`, `sidebar`, `order`, `fullscreen`, `collapseSidebar` |
 | `{order,product,customer}/cards/<name>/index.vue` | A card on that record's page | `label` | `requires`, `condition`, `order` |
 | `{order,product,customer}/actions/<name>/index.vue` | A row in that page's **More actions** menu | `label` | `icon`, `requires`, `condition`, `method`, `confirm`, `order` |
 | `commands/<name>/index.vue` | A row in the search palette's **Plugins** group | `label`, `method` | `icon`, `keywords`, `requires`, `condition`, `confirm`, `order` |
@@ -243,6 +243,8 @@ export const plugin = {
 | `requires` | A DocType name. Only users who can read it see the entry |
 | `condition` | A dotted path to a function in your plugin that returns a bool. A page, command or settings condition takes no arguments. A card or action condition gets `(doctype, name)` |
 | `sidebar` | Pages only. `false` hides the sidebar row |
+| `fullscreen` | Pages only. `true` hides the dashboard's top bar and navigation. `'mobile'` does that only on a phone |
+| `collapseSidebar` | Pages only. `true` opens the page with the dashboard sidebar collapsed |
 | `order` | A number that sorts entries of the same kind |
 | `method` | Actions and commands. A dotted path to a whitelisted method that Commera runs |
 | `confirm` | Actions and commands. A question that Commera asks before it runs `method` |
@@ -316,7 +318,7 @@ import { definePlugin } from '@commera/plugin-kit'
 export default definePlugin({
 	sidebar: [
 		{ name: 'settings', label: 'Settings', icon: 'settings', order: 9, run: ({ openSettings }) => openSettings() },
-		{ name: 'help', label: 'Help', icon: 'circle-help', run: ({ openUrl }) => openUrl('https://example.com/help') },
+		{ name: 'help', label: 'Help', icon: 'book-open', run: ({ openUrl }) => openUrl('https://example.com/help') },
 	],
 })
 ```
@@ -369,16 +371,18 @@ const jobs = useMethodRead('my_app.api.get_jobs', {
 const send = useMethodAction('my_app.api.send_order');
 
 async function sendOrder() {
-	const message = await send.submit({ name: record.value.name });
-	if (send.error) return;
-	toast.success(message);
-	jobs.reload();
+	try {
+		toast.success(await send.submit({ name: record.value.name }));
+		jobs.reload();
+	} catch {
+		// Commera has already shown the error as a toast.
+	}
 }
 ```
 
 - `useMethodRead` sends a GET request and loads on mount. Frappe does not commit a GET request, so never write data in a read method.
-- `useMethodAction` sends a POST request when you call `submit(params)`. `submit` resolves to the method's return value, or to `null` on an error. Check `request.error` after it.
-- Both show a toast for an error. Inside an action dialog, `useMethodAction` does not. Throw `request.error` from `onSubmit` and the dialog shows it once.
+- `useMethodAction` sends a POST request when you call `submit(params)`. `submit` resolves to the method's return value, and throws on an error. Catch it, or the code after it does not run and the browser logs an unhandled error.
+- Both show a toast for an error. Inside an action dialog, `useMethodAction` does not. Do not catch the error in `onSubmit`: the dialog stays open and shows it under the form.
 
 ## Plugin logo
 

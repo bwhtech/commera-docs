@@ -35,6 +35,13 @@ Register them in `commera_events`. Each handler gets a `CommeraEvent`. See [Even
 | `order_refunded` | A refund for a store order is submitted |
 | `order_updated` | A submitted store order or its status changes |
 | `discount_used` | A store order uses a discount |
+| `gift_card_issued` | A gift card becomes active |
+| `gift_card_updated` | A gift card is edited, frozen, or unfrozen |
+| `gift_card_redeemed` | A gift card pays for an order |
+| `gift_card_credited` | Balance is added to a gift card |
+| `gift_card_debited` | Balance is taken off a gift card by hand |
+| `gift_card_disabled` | A gift card is disabled |
+| `gift_card_expired` | A gift card expires |
 | `cart_created` | A shopper's cart is created |
 | `product_updated` | A product on the storefront changes |
 | `inventory_changed` | Stock of a product on the storefront changes in the store warehouse |
