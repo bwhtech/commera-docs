@@ -7,9 +7,9 @@ A Commera theme controls how your storefront looks. It is a **Shop Theme** recor
 
 ```mermaid
 flowchart TD
-    A[Shopper opens /en/products/blue-shirt] --> B{A Themed Routes row matches?}
+    A[Shopper opens /products/blue-shirt] --> B{A Themed Routes row matches?}
     B -->|yes| C[Template Path, for example pages/products/details.html]
-    B -->|no, and Enable Dynamic Pages is on| D[pages/en/products/blue-shirt.html]
+    B -->|no, and Enable Dynamic Pages is on| D[pages/products/blue-shirt.html]
     B -->|no| G[Commera core page serves the URL]
     C --> E{Active theme has the file?}
     D --> E
@@ -31,8 +31,7 @@ The same lookup applies to every `components/...` file that a page includes or i
 | Theme | What it is | Use it as |
 | --- | --- | --- |
 | Shop Base Theme | The foundation. It has no pages. It ships the HTML skeleton, `components/base.html`, and the brand logo macros. | The parent of a new theme that you design from zero |
-| Shop Default Theme | A Tailwind CSS storefront | A reference for a Tailwind build setup only. Its `components/base.html` is an older copy. Do not use it as a model for your layout. |
-| Commera Standard | A full storefront, built from sections. A new Commera site uses it. | The parent of a theme that changes only a few parts |
+| Commera Standard | A full storefront, built from sections. A new Commera site uses it. | The parent of a theme that changes only a few parts, and a reference for a Tailwind build |
 
 ## Always set a parent theme
 
@@ -40,11 +39,11 @@ For a **Classic** theme like Acme, set **Parent Theme** to **Shop Base Theme**. 
 
 Shop Base Theme gives every page of a Classic theme these parts:
 
-- The HTML skeleton, with the `lang` and `dir` attributes for English and Arabic
+- The HTML skeleton, with the `lang` and `dir` attributes for the page's language
 - The SEO meta tags and the JSON-LD structured data
 - The analytics tags that the merchant sets up
 - The favicon and the merchant's colours, as `--ls-*` CSS variables
-- Alpine.js, and the cart, wishlist, translation and toast stores that the storefront scripts use
+- Alpine.js, and the cart, wishlist, and toast stores that the storefront scripts use
 
 Your layout extends `components/base.html` and fills its blocks. Do not copy `base.html` into your theme. A copy stops getting Commera's fixes to SEO, analytics and the cart.
 
@@ -58,7 +57,7 @@ Both themes live in one app, `acme_theme`.
 ## Requirements
 
 - A Frappe bench with Commera installed on a site
-- Developer mode on for the site. Commera makes the theme folders and writes the theme record to your app only in developer mode:
+- Developer mode on for the site. In developer mode, Commera makes the theme folders and writes the theme record to your app when you save it in Desk:
 
     ```bash
     bench --site your.site set-config developer_mode 1

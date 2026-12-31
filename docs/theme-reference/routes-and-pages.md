@@ -9,38 +9,49 @@ Open **Shop Theme Settings** at `/desk/shop-theme-settings`. The **Routes** sect
 
 | Column | What it holds |
 | --- | --- |
-| URL Pattern | A Python regular expression. Commera matches it against the path without the first `/`, for example `en/products`. |
+| URL Pattern | A Python regular expression. Commera matches it against the path without the first `/` and without the language, for example `products` for both `/products` and `/ar/products`. |
 | Template Path | The page file, relative to the theme folder, for example `pages/products/list.html` |
-| Requires Auth | When ticked, a guest gets a "not permitted" error before the page runs |
+| Requires Auth | When ticked, a guest goes to the theme's login page, `pages/account/login.html`, and comes back after signing in. If no theme in the chain has that page, the guest gets a "not permitted" error |
 
 Commera tries the rows in order and uses the first match. It checks each pattern when you save, and refuses an invalid regular expression.
 
-Commera matches from the start of the path only. End each pattern with `$`. Without it, `^(?P<lang>en|ar)/lookbook` also matches `en/lookbook/anything`.
+Commera matches from the start of the path only. End each pattern with `$`. Without it, `^lookbook` also matches `lookbook/anything`.
 
 A named group in a pattern, such as `(?P<route>.+)`, becomes a context variable and a request parameter with that name. The product controller reads `route` to find the product.
 
-Commera matches the path of the request as the shopper typed it. Website route rules from other apps do not change it.
+Website route rules from other apps do not change the path that Commera matches.
 
 ## Default routes
 
-Commera adds these rows when you install it, and adds any missing row on each `bench migrate`. `<lang>` is `(?P<lang>en|ar)`.
+Commera adds these rows when you install it, and adds any missing row on each `bench migrate`. An old row that starts with `^(?P<lang>en|ar)/` still works.
 
 | URL Pattern | Template Path | Requires Auth |
 | --- | --- | --- |
-| `^<lang>$` | `pages/index.html` | No |
-| `^<lang>/products$` | `pages/products/list.html` | No |
-| `^<lang>/products/(?P<route>.+)$` | `pages/products/details.html` | No |
-| `^<lang>/cart$` | `pages/cart/cart.html` | No |
-| `^<lang>/cart/checkout$` | `pages/cart/checkout.html` | No |
-| `^<lang>/account/dashboard$` | `pages/account/dashboard.html` | Yes |
-| `^<lang>/account/profile$` | `pages/account/profile.html` | Yes |
-| `^<lang>/account/orders$` | `pages/account/orders/index.html` | Yes |
-| `^<lang>/account/orders/detail$` | `pages/account/orders/detail.html` | No |
-| `^<lang>/track-order$` | `pages/track_order.html` | No |
-| `^<lang>/account/orders/confirmation$` | `pages/account/orders/confirmation.html` | No |
-| `^<lang>/account/wishlist$` | `pages/account/wishlist.html` | Yes |
-| `^<lang>/account/address$` | `pages/account/address.html` | Yes |
-| `^<lang>/page/(?P<route>.+)$` | `pages/shop_web_page.html` | No |
+| `^$` | `pages/index.html` | No |
+| `^products$` | `pages/products/list.html` | No |
+| `^products/(?P<route>.+)$` | `pages/products/details.html` | No |
+| `^cart$` | `pages/cart/cart.html` | No |
+| `^cart/checkout$` | `pages/cart/checkout.html` | No |
+| `^cart/recover$` | `pages/cart/recover.html` | No |
+| `^cart/(?!checkout$\|recover$)(?P<codes>.+)$` | `pages/cart/permalink.html` | No |
+| `^account/dashboard$` | `pages/account/dashboard.html` | Yes |
+| `^account/profile$` | `pages/account/profile.html` | Yes |
+| `^account/orders$` | `pages/account/orders/index.html` | Yes |
+| `^account/orders/detail$` | `pages/account/orders/detail.html` | No |
+| `^track-order$` | `pages/track_order.html` | No |
+| `^gift-cards/balance$` | `pages/gift_card_balance.html` | No |
+| `^gift-cards/(?P<token>[A-Za-z0-9_-]+)$` | `pages/gift_card.html` | No |
+| `^account/gift-cards$` | `pages/account/gift_cards.html` | Yes |
+| `^abandoned-checkout-unsubscribe$` | `pages/abandoned_checkout_unsubscribe.html` | No |
+| `^account/orders/confirmation$` | `pages/account/orders/confirmation.html` | No |
+| `^account/wishlist$` | `pages/account/wishlist.html` | Yes |
+| `^account/address$` | `pages/account/address.html` | Yes |
+| `^b2b/apply$` | `pages/b2b/apply.html` | Yes |
+| `^account/quotes$` | `pages/account/quotes/index.html` | Yes |
+| `^account/quotes/detail$` | `pages/account/quotes/detail.html` | Yes |
+| `^account/login$` | `pages/account/login.html` | No |
+| `^account/signup$` | `pages/account/signup.html` | No |
+| `^page/(?P<route>.+)$` | `pages/shop_web_page.html` | No |
 
 Some pages are open to guests on purpose. Their controllers check access themselves:
 
@@ -54,30 +65,30 @@ Do not tick **Requires Auth** on these rows. The check runs before the controlle
 ## Add a page with a new route
 
 1. Create the page in your theme, for example `pages/lookbook.html`.
-2. In **Themed Routes**, add a row: **URL Pattern** `^(?P<lang>en|ar)/lookbook$`, **Template Path** `pages/lookbook.html`.
+2. In **Themed Routes**, add a row: **URL Pattern** `^lookbook$`, **Template Path** `pages/lookbook.html`.
 3. Save **Shop Theme Settings**.
 
 The route table belongs to the site, not to a theme. A row that you add applies to every theme. Themes without the file fall back to Commera's core page, or return "not found".
 
 ## Dynamic pages
 
-When **Enable Dynamic Pages** is ticked, a URL that no route matches maps straight to a file. The file path includes the language:
+When **Enable Dynamic Pages** is ticked, a URL that no route matches maps straight to a file. The file path does not include the language:
 
 | URL | File |
 | --- | --- |
-| `/en/about` | `pages/en/about.html` |
-| `/ar/about` | `pages/ar/about.html` |
-| `/en/help/returns` | `pages/en/help/returns.html` |
+| `/about` | `pages/about.html` |
+| `/ar/about` | `pages/about.html` |
+| `/help/returns` | `pages/help/returns.html` |
 
-:::caution[Put dynamic pages under pages/en/ and pages/ar/]
+:::caution[Do not make a folder for each language]
 
-A file at `pages/about.html` does not answer `/en/about`. Make one file for each language, under `pages/en/` and `pages/ar/`.
+One file answers every language. Wrap its text in `_()`, and use `frappe.lang` when a page must differ by language.
 
 :::
 
 A new Commera site has **Enable Dynamic Pages** ticked. The route table is the main way to add pages. Use dynamic pages for simple content pages.
 
-Dynamic pages answer only paths that start with `en/` or `ar/`, and never a path that contains `..`.
+Dynamic pages never answer a path that contains `..`, or one that starts with a name Frappe uses, such as `api`, `app`, `assets`, `desk`, `files`, `login`, or `private`.
 
 ## When Commera's core page answers
 
@@ -89,7 +100,7 @@ Commera's core page serves the URL when:
 
 ## Languages
 
-Routes and dynamic pages support two languages: English, `en`, and Arabic, `ar`. For `ar`, the context variable `is_rtl` is true, and `base.html` sets `dir="rtl"` on the page.
+Routes and dynamic pages work in every language that the store publishes. The default language has no prefix: `/products`. Another language has one: `/ar/products`. If a shopper opens the default language with a prefix, such as `/en/products`, Commera redirects to `/products`. For a right-to-left language such as Arabic, the context variable `is_rtl` is true, and `base.html` sets `dir="rtl"` on the page.
 
 ## Next steps
 

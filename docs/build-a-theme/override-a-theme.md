@@ -34,7 +34,7 @@ A template override removes the price from the HTML.
     | --- | --- |
     | Theme Name | `Acme Catalog` |
     | Theme Type | `Sections`, the same type as Commera Standard |
-    | Module | `Acme Theme`, not the default `Shop Themes` |
+    | Module | `Acme Theme` |
     | Is Standard | Ticked |
     | Parent Theme | `Commera Standard` |
     | Theme Settings | Leave it empty. The theme then uses Commera Standard's settings: the store's logo, colours and fonts. |
@@ -75,9 +75,10 @@ Commera Standard's files are in the Commera app, in `apps/commera/commera/themes
 -{%- if product.price is none -%}
 -<span class="text-ink-gray-6">{{ _("Unavailable") }}</span>
 -{%- else -%}
+-{%- set amount = commera.format.money_html(product.price, product.currency) -%}
 -{%- set on_sale = product.compare_at_price and product.compare_at_price > product.price -%}
 -<span class="tabular inline-flex flex-wrap items-baseline gap-x-2">
--	<span class="{{ 'font-semibold' if on_sale else 'font-medium' }} text-ink-gray-9">{% if on_sale %}<span class="sr-only">{{ _("Sale price") }}</span>{% endif %}{{ commera.format.money_html(product.price, product.currency) }}</span>
+-	<span class="{{ 'font-semibold' if on_sale else 'font-medium' }} text-ink-gray-9">{% if on_sale %}<span class="sr-only">{{ _("Sale price") }}</span>{% endif %}{{ _("From {0}").format(amount) if product.price_varies else amount }}</span>
 -	{%- if product.unit %}
 -	<span class="text-base text-ink-gray-6">{{ _("per {0}").format(_(product.unit)) }}</span>
 -	{%- endif %}
@@ -96,9 +97,10 @@ Keep the macro and its argument, and keep the `discount_percent` macro above it.
 ## 4. Override the product page
 
 1. Copy Commera Standard's `sections/main_product.html` to `acme_theme/themes/acme_catalog/sections/main_product.html`.
-2. Remove the price block and the tax line under the product title. Then remove the price in the bar at the bottom of the file:
+2. Remove the price block and the tax line under the product title. Keep the lines for gift cards, because the rest of the file needs `gc_context`. Then remove the price in the bar at the bottom of the file:
 
 ```diff
+-			{% if not product.is_gift_card or b2b.wholesale_available or product.variants | selectattr("compare_at_price") | list %}
 -			<p class="tabular mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
 -				<span class="text-4xl font-semibold text-ink-gray-9"><span x-show="compare_at_price" class="sr-only">{{ _("Sale price") }}</span><span x-show="!compare_at_price" class="sr-only">{{ _("Price") }}</span><span x-html="money(price)">{{ commera.format.money_html(shown_price, product.currency) if shown_price is not none }}</span></span>
 -				{% if b2b.wholesale_available %}<span x-show="price !== null">{{ wholesale_pill(_("Wholesale price")) }}</span>{% endif %}
@@ -106,10 +108,16 @@ Keep the macro and its argument, and keep the `discount_percent` macro above it.
 -				<span x-cloak x-show="compare_at_price" class="text-lg text-ink-gray-6 line-through"><span class="sr-only">{{ _("Regular price") }}</span><span x-html="money(compare_at_price)"></span></span>
 -				<span x-cloak x-show="compare_at_price" x-text="'−' + discount + '%'" dir="ltr" class="inline-flex h-6 items-center rounded-full bg-surface-red-2 px-2 text-xs font-semibold text-ink-red-7"></span>
 -			</p>
+-			{% endif %}
 -			{% set store_tax = get_store_tax_context() %}
+ 			{% if product.is_gift_card %}
+ 			{% set gc_context = get_gift_card_context() if get_gift_card_context is defined else {"recipient_email_enabled": True} %}
+ 			<p class="mt-1.5 text-base text-ink-gray-6">{{ _("Delivered by email") if gc_context.recipient_email_enabled else _("Digital gift card. No shipping required.") }}</p>
+-			{% else %}
 -			<p class="mt-1.5 text-base text-ink-gray-6">{% if store_tax.prices_include_tax %}{{ _("Inclusive of all taxes. Shipping calculated at checkout.") }}{% elif store_tax.taxes_enabled %}{{ _("Shipping and taxes calculated at checkout.") }}{% else %}{{ _("Shipping calculated at checkout.") }}{% endif %}</p>
+ 			{% endif %}
 …
--			<p class="tabular text-md font-semibold text-ink-gray-9" x-html="money(price)">{{ commera.format.money_html(shown_price, product.currency) if shown_price is not none }}</p>
+-			<p class="tabular text-md font-semibold text-ink-gray-9" x-html="{{ 'format_denomination(variant)' if product.is_gift_card else 'money(price)' }}">{{ commera.format.money_html(shown_price, product.currency) if shown_price is not none }}</p>
 ```
 
 Keep `price` in the `payload` line at the top of the file. The page's script needs it.
@@ -120,9 +128,9 @@ Keep `price` in the `payload` line at the top of the file. The page's script nee
 2. Remove the two lines that print the price. One is for phones and one is for wider screens:
 
 ```diff
--					<span class="tabular block text-base font-medium text-ink-gray-9 sm:hidden" x-html="money(product)"></span>
+-					<span class="tabular block text-base font-medium text-ink-gray-9 sm:hidden" x-html='money(product, {{ _("From {0}") | tojson }})'></span>
 …
--				<span class="tabular hidden whitespace-nowrap text-md font-medium text-ink-gray-9 sm:block" x-html="money(product)"></span>
+-				<span class="tabular hidden whitespace-nowrap text-md font-medium text-ink-gray-9 sm:block" x-html='money(product, {{ _("From {0}") | tojson }})'></span>
 ```
 
 ## 6. Remove the price from the page head
@@ -207,6 +215,7 @@ After, with Acme Catalog:
 These overrides remove every price that a shopper sees on product cards, on the product page and in search. They do not remove:
 
 - **The price in the product page's script and analytics events.** The page still sends the price in the `view_item` and `ViewContent` events.
+- **Gift card amounts.** A gift card's product page still shows its amounts, because the shopper picks one.
 - **The Price filter in the product list.** It shows the lowest and highest price in the store. To remove it, override `components/product_grid.html`.
 - **The pages for AI tools and shopping feeds.** Add `.md` to a product address, or open `/llms-full.txt` or `/feeds/google-merchant.xml`, and the price is there.
 - **The cart, checkout and order pages.** These still show prices, because a shopper must see what they pay.

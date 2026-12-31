@@ -84,7 +84,7 @@ The editor does not know any other `type`. It stops with `Unknown section settin
 
 The editor shows each `select` option with its first letter in capitals and `_` or `-` changed to a space. So `on_sale` shows as On sale.
 
-A text value can also be saved for each language, for example `{"en": "Sale", "ar": "..."}`. The template gets the one that matches the page language. If there is none, it gets the English one, or the first one.
+A text value can also be saved for each language, for example `{"en": "Sale", "ar": "..."}`. The template gets the one that matches the page language. If there is none, it gets the one in the store's default language, then the English one, then the first one.
 
 ### Images
 

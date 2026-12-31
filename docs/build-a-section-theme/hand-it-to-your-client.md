@@ -55,7 +55,7 @@ Your client needs a login to `/commera`. Then:
      <img src="../images/section-theme-desktop-and-mobile.png" alt="The editor showing the desktop preview and the phone preview side by side">
    </picture>
 
-6. Click **Save draft**. The badge at the top says **Draft saved**, and shoppers do not see the changes yet. Then click **Publish**, and **Publish page** to confirm. The changes are on the store.
+6. Click **Save draft**. The badge at the top says **Draft saved**, and shoppers do not see the changes yet. Then click **Publish**, and **Publish page** to confirm. With unsaved changes, that button says **Save and publish**. The changes are on the store.
 
    <picture>
      <source srcset="../images/section-theme-after-publish-dark.png" media="(prefers-color-scheme: dark)">
@@ -64,17 +64,17 @@ Your client needs a login to `/commera`. Then:
 
 ## Colours and fonts are separate
 
-Colours and fonts are not in a section. The client opens **Theme settings**, at the bottom left, and changes **Brand Colour** or a font. This panel has its own **Save theme settings** button at the bottom, apart from **Save draft** and **Publish** at the top.
+Colours and fonts are not in a section. The client opens **Theme settings**, at the bottom left, and changes **Brand colour** or a font. This panel has its own **Save theme settings** button at the bottom, apart from **Save draft** and **Publish** at the top.
 
 <picture>
   <source srcset="../images/section-theme-theme-settings-saved-dark.png" media="(prefers-color-scheme: dark)">
-  <img src="../images/section-theme-theme-settings-saved.png" alt="Theme settings with Brand Colour changed to a plum colour; the preview buttons and sale banner are plum">
+  <img src="../images/section-theme-theme-settings-saved.png" alt="Theme settings with Brand colour changed to a plum colour; the preview buttons and sale banner are plum">
 </picture>
 
 The change reaches the store as soon as you click **Save theme settings**. **Publish** is not needed.
 
 :::note[Theme settings need the live theme]
-The panel is for the live theme. If the theme is not live, the panel says "Activate Diwali to change its settings."
+The panel is for the live theme. If the theme is not live, the panel says "Switch to Diwali to edit its theme settings."
 :::
 
 ## What to tell your client
