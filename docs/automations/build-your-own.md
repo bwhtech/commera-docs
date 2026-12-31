@@ -17,7 +17,7 @@ Read [What automations do](what-automations-do.md). If a template is close to wh
 
 2. Click **Untitled automation** at the top and type a name. Meera types "Thank-you after delivery".
 
-3. Click the **Start from scratch** box. In **Search triggers**, type "custom" and pick **Custom event**.
+3. In the **Start from scratch** box, click **Trigger**. In **Search triggers**, type "custom" and pick **Custom event**.
 
    <picture>
      <source srcset="../images/automations-pick-trigger-dark.png" media="(prefers-color-scheme: dark)">
@@ -26,7 +26,7 @@ Read [What automations do](what-automations-do.md). If a template is close to wh
 
 4. On the right, click **DocType** and pick **Sales Order**. That is the name used here for an order.
 
-5. Under **Event**, click the row that says **Custom event**. A list opens. Under **Activity**, pick **Order delivered**.
+5. Under **Custom Event**, pick **Order delivered**. If you click the **Custom event** row under **Event** instead, the same events are in the list under **Activity**, as in this picture.
 
    <picture>
      <source srcset="../images/automations-pick-event-dark.png" media="(prefers-color-scheme: dark)">

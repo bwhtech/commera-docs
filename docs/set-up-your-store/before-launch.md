@@ -27,7 +27,15 @@ Customers trust a store more when they can read its rules. Add these pages:
 - About us
 - Contact us
 
-For each page:
+Your store already has two of them, **Return Policy** and **Privacy Policy**. They are templates, and customers cannot see them yet. For each one:
+
+1. In the sidebar, under **Storefront**, click **Info pages**, then click the page.
+
+2. Replace the text in [square brackets] with your own, and check the rest against the rules where you sell. Delete the note at the top.
+
+3. Click **Save page**, then turn on **Visible on store**.
+
+For each of the other pages:
 
 1. In the sidebar, under **Storefront**, click **Info pages**, then **Create page**.
 

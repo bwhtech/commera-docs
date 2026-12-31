@@ -71,7 +71,7 @@ A prepaid-only discount does not apply when the shopper chooses cash on delivery
 :::
 
 :::note[Pause a discount]
-To stop a discount without deleting it, open it and click **Deactivate** at the top right. To remove it for good, click **⋯** and then **Delete discount**.
+To stop a discount without deleting it, open it and click **Deactivate** at the top right. To remove it for good, click **⋯** and then **Delete discount**. You cannot delete a discount that an order has used, only deactivate it.
 :::
 
 ## Next

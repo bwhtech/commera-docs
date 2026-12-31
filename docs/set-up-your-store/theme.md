@@ -38,7 +38,7 @@ In the sidebar, under **Storefront**, click **Themes**.
      <img src="../images/setup-theme-hero-image.png" alt="Adding a photo to the banner">
    </picture>
 
-6. Click **Publish**, then **Publish page**. Customers see the new page right away.
+6. Click **Publish**, then **Publish page**. If you have unsaved changes, that button says **Save and publish**. Customers see the new page right away.
 
 To add another part, click **+** next to **Home page**.
 
@@ -48,7 +48,7 @@ To add another part, click **+** next to **Home page**.
 
 2. Under **Brand**, upload your **Logo**. Under **Social links**, add your links.
 
-3. Scroll down to **Style** and choose your **Brand Colour**. It fills your main buttons.
+3. Scroll down to **Style** and choose your **Brand colour**. It fills your main buttons.
 
 4. Click **Save theme settings**.
 

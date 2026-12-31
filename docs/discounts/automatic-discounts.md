@@ -17,9 +17,9 @@ Read [Discounts overview](discounts-overview.md).
 
 2. Under **How shoppers get it**, click **Automatic**. In **Name**, type the name shoppers will see, such as "New Year: spend more, save more".
 
-3. Under **Value**, keep **Percentage** and tick **Spend more, save more**. Click **Add tier** to add another row.
+3. Under **Value**, keep **Percentage** and tick **Spend more, save more**. Two example tiers are filled in. Click **Add tier** if you need another row.
 
-4. Fill in each tier. In **Spend from**, type the amount. In **Percentage off**, type the percentage. Meera adds two tiers: 5% from ₹5,000 and 10% from ₹10,000.
+4. Change each tier to your own. In **Spend from**, type the amount. In **Percentage off**, type the percentage. Meera changes the two tiers to: 5% from ₹5,000 and 10% from ₹10,000.
 
    Only the best tier applies. A ₹11,997 cart gets 10%, not 5% plus 10%.
 

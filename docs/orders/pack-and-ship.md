@@ -31,11 +31,11 @@ Meera is packing Rahul's two shirts and jeans. They all fit in one bag, and Delh
 
 1. On the package, click **Print shipping label**.
 
-2. Choose the paper: **4 × 6 in** for a label printer, or **A4, 2 per page** for a normal printer.
+2. Choose the paper: **4 × 6 in** for a label printer, or **A4** for a normal printer. A4 prints one label on each page.
 
 3. Click **Print label** and stick it on the package.
 
-The label shows your address, Rahul's address and the cash to collect.
+The label shows your store name, Rahul's address, and the cash to collect. It also shows your address, if your company has one in ERPNext.
 
 **If your courier needs a barcode:** the barcode only appears after you add the tracking number. Do the steps in **Ship it** first. Then click **⋯** on the package, click **Print shipping label** (or **Reprint shipping label** if you printed one before), and stick the label on before you hand over the package.
 
@@ -91,7 +91,7 @@ If you have already packed everything together, click **Split package**, tick th
 
 ## Good to know
 
-**Not ready to send it?** Click **⋯** on the package. **Put on hold** pauses the package. **Unpack** moves its items back to **To ship**.
+**Not ready to send it?** Click **⋯** on the package. **Put on hold** pauses the package. **Unpack package** moves its items back to **To ship**. To unpack a package that is on hold, click **Release hold** first.
 
 **Typed the wrong tracking number?** Click **⋯** on the package, then **Edit tracking**. Tick **Email Rahul the tracking link** to send the new number.
 
