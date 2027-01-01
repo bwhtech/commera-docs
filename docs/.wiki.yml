@@ -18,6 +18,12 @@ sidebar:
       - orders/returns.md
       - orders/refunds-and-cancellations.md
       - orders/guest-checkout.md
+  - label: "Customers and reports"
+    slug: customers
+    items:
+      - customers/customers.md
+      - customers/reviews.md
+      - customers/analytics.md
   - label: "Discounts"
     slug: discounts
     items:
