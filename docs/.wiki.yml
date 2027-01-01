@@ -48,6 +48,14 @@ sidebar:
       - automations/abandoned-checkouts.md
       - automations/build-your-own.md
       - automations/test-and-check.md
+  - label: "Store settings"
+    slug: store-settings
+    items:
+      - store-settings/languages.md
+      - store-settings/markets.md
+      - store-settings/users.md
+      - store-settings/plugins.md
+      - store-settings/webhooks.md
   - label: "Self-host Commera"
     slug: self-host
     items:
