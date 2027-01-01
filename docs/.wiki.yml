@@ -9,6 +9,13 @@ sidebar:
       - set-up-your-store/theme.md
       - set-up-your-store/test-order.md
       - set-up-your-store/before-launch.md
+  - label: "Products and stock"
+    slug: products
+    items:
+      - products/collections.md
+      - products/options.md
+      - products/stock.md
+      - products/import-products.md
   - label: "Orders"
     slug: orders
     items:
