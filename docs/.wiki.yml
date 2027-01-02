@@ -22,6 +22,7 @@ sidebar:
       - orders/your-orders.md
       - orders/pack-and-ship.md
       - orders/deliver-and-collect-cash.md
+      - orders/store-pickup.md
       - orders/returns.md
       - orders/refunds-and-cancellations.md
       - orders/guest-checkout.md

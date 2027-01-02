@@ -3,7 +3,7 @@ title: "See and confirm your orders"
 ---
 Find every order in one place, and confirm new ones so you can start packing.
 
-Rahul buys two shirts and a pair of jeans from Meera Store and chooses cash on delivery. His order, ORD-01006, is waiting for Meera. The next pages follow this same order until it is delivered, returned and refunded.
+Rahul buys two shirts and a pair of jeans from Meera Store and chooses cash on delivery. His order, ORD-01006, is waiting for Meera. The next pages follow this same order until it is delivered and returned.
 
 ## Find an order
 
@@ -20,7 +20,7 @@ Use the tabs to see fewer orders:
 - **To ship**: orders you still need to confirm, pack or ship. The number shows how many are waiting.
 - **Unpaid**: online orders where the payment has not come through. Cash on delivery orders do not show here.
 - **Shipped**: orders on their way.
-- **Closed**: orders that were delivered, returned or cancelled.
+- **Closed**: orders that are finished, such as delivered, returned, or cancelled ones.
 
 You can also type an order number or a customer's name in **Search orders**.
 
@@ -57,6 +57,9 @@ The label next to the order number changes from **Confirmation pending** to **To
 | **Partially returned** | Some items came back to you. |
 | **Returned** | All the items came back to you. |
 | **Cancelled** | The order was stopped. |
+| **Closed** | You refunded the full amount before shipping, so there is nothing left to pack. |
+
+Orders that customers collect from your shop use a few different words. See [Hand over a store pickup order](store-pickup.md).
 
 ## Good to know
 

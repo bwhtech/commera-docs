@@ -49,4 +49,4 @@ To find these orders, go to **Orders** and look at the **Payment** column. A del
 
 ## Next
 
-[Take back returned items](returns.md)
+[Hand over a store pickup order](store-pickup.md)
