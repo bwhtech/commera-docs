@@ -89,6 +89,30 @@ Do this when the items do not fit together, or when one item is ready before the
 
 If you have already packed everything together, click **Split package**, tick the items to move, then click **Move to new package**.
 
+## If you do not have enough stock
+
+Rahul ordered two pairs of jeans, but Meera has only one. When she clicks **Start packing**, Commera tells her which item is short, how many the order needs, and how many she has.
+
+<picture>
+  <source srcset="../images/orders-short-stock-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-short-stock.png" alt="The message that two pairs of jeans are needed and one is available">
+</picture>
+
+If you have more in your shop, [add the stock](../products/stock.md) and click **Start packing** again. If not, send what you have now:
+
+1. Click **Split into packages**.
+
+2. Tick the items you can send. If you have only some of an item, use **−** and **+** to set how many.
+
+3. Click **Pack selected**.
+
+<picture>
+  <source srcset="../images/orders-short-split-dark.png" media="(prefers-color-scheme: dark)">
+  <img src="../images/orders-short-split.png" alt="Packing one of the two pairs of jeans with the shirt">
+</picture>
+
+The rest stays in **To ship**. Pack it when the stock arrives.
+
 ## Good to know
 
 **Not ready to send it?** Click **⋯** on the package. **Put on hold** pauses the package. **Unpack package** moves its items back to **To ship**. To unpack a package that is on hold, click **Release hold** first.
