@@ -42,13 +42,30 @@ After some days, the link hides the address and payment details to keep them pri
 
 They get a new link by email. The old link stops working.
 
+## If a guest wants to cancel or return
+
+The email link only shows the order. To cancel it or return items, the customer signs in. They do not need to create an account first.
+
+1. They click the person icon at the top of your store.
+
+2. They type the same email they used for the order, and click **Send code**.
+
+   <picture>
+     <source srcset="../images/orders-guest-sign-in-dark.png" media="(prefers-color-scheme: dark)">
+     <img src="../images/orders-guest-sign-in.png" alt="Rahul signing in with the email from his order">
+   </picture>
+
+3. They type the code from the email, and click **Log in**. The code works for 5 minutes.
+
+They now have an account, and the orders they placed with that email are in it.
+
+If they see **Invalid code**, ask them to check the newest email, or to click **Resend code**.
+
 ## Check it worked
 
 Open your store in a private browser window, add a product to the cart and go to checkout. If you can type your email and address without signing in, guest checkout is on.
 
 ## Good to know
-
-**Guests must sign in to cancel or return.** The email link only shows the order. To cancel it or return items, the customer signs in with the same email. All their past guest orders are there too.
 
 **Add a link in your footer.** In **Menus**, add **/track-order** to your footer so customers can find it.
 

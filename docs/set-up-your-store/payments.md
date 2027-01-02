@@ -18,7 +18,7 @@ Meera starts with cash on delivery, because many of her customers in Jagdalpur l
   <img src="../images/setup-payments-payments.png" alt="The Payments settings, with cash on delivery turned on">
 </picture>
 
-Leave **Charge account** as it is. It is for your accounts.
+Leave **Charge account** as it is. Commera fills it in for you, so the charge is recorded in the right place in your accounts.
 
 ## Take online payments
 
