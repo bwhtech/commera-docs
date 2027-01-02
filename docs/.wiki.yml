@@ -40,6 +40,11 @@ sidebar:
       - discounts/free-shipping.md
       - discounts/limits-and-rules.md
       - discounts/see-how-a-discount-is-doing.md
+  - label: "Gift cards"
+    slug: gift-cards
+    items:
+      - gift-cards/sell-gift-cards.md
+      - gift-cards/give-and-manage-gift-cards.md
   - label: "Automations"
     slug: automations
     items:
@@ -51,6 +56,7 @@ sidebar:
   - label: "Store settings"
     slug: store-settings
     items:
+      - store-settings/taxes.md
       - store-settings/languages.md
       - store-settings/markets.md
       - store-settings/users.md
