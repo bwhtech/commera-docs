@@ -31,6 +31,11 @@ sidebar:
       - customers/customers.md
       - customers/reviews.md
       - customers/analytics.md
+  - label: "Wholesale"
+    slug: wholesale
+    items:
+      - wholesale/sell-to-businesses.md
+      - wholesale/answer-quote-requests.md
   - label: "Discounts"
     slug: discounts
     items:
@@ -53,6 +58,7 @@ sidebar:
     items:
       - store-settings/languages.md
       - store-settings/markets.md
+      - store-settings/emails.md
       - store-settings/users.md
       - store-settings/plugins.md
       - store-settings/webhooks.md
